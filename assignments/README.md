@@ -130,7 +130,7 @@
 **第 2 题**　为开覆盖 $`\{(n,n+2):n\in\mathbb{Z}\}`$ 构造光滑单位分解。  
 [解答](hw11/solution.pdf) · [解答源文件](hw11/solution.tex)
 
-**第 3 题**　将 $`u(x)=\operatorname{sgn}(x-1)`$ 在 $`(0,2)`$ 上作二周期延拓，计算 Fourier 部分和的过冲与一致误差。  
+**第 3 题**　将 $`u(x)=\mathrm{sgn}(x-1)`$ 在 $`(0,2)`$ 上作二周期延拓，计算 Fourier 部分和的过冲与一致误差。  
 [解答](hw11/solution.pdf) · [解答源文件](hw11/solution.tex)
 
 ## 作业12
