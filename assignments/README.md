@@ -162,9 +162,6 @@
 
 ## 作业15
 
-**第 1 题**　怎样比较不同类型的大模型在 Sobolev 空间问题上的表现？  
-[解答](hw15/question01.pdf) · [解答源文件](hw15/question01.tex)
-
 **第 2 题**　设 $`\Omega`$ 满足锥条件，$`1<p<\infty`$。由二阶估计推出 $`u\in W^{m,p}(\Omega)`$ 的各中间阶导数估计。  
 [解答](hw15/solution.pdf) · [解答源文件](hw15/solution.tex)
 

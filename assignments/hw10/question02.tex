@@ -34,7 +34,29 @@
 \subsection{问题}
 求解爱心区域 $G$ 上的 $-\Delta u=1$，$u|_{\partial G}=0$，比较数字孔洞 1314 与 520 的影响，并分析顶部凹角的奇性。
 \subsection{解答}
-\subsubsection{几何与边界条件}
+\subsubsection{稳态温度与区域的尺度}
+设薄板的导热系数和单位面积的产热率均为一。取板内任意光滑子域 $E$，热流密度为 $-\nabla u$。平衡时流出的热量等于内部产热量，即
+\[
+ |E|=-\int_{\partial E}\nabla u\cdot n\,d\sigma=-\int_E\Delta u\,dx.
+\]
+外缘与数字笔画的边缘均保持零温，故 $-\Delta u=1$，$u|_{\partial G}=0$。记
+\[
+ J(G)=\int_Gu\,dx,\qquad \bar u_G=J(G)/|G|.
+\]
+挖孔后板的面积也随之改变。下文比较温度积分 $J$，平均温度另由 $\bar u_G$ 给出。
+
+先取半径 $a$ 的圆盘。由旋转不变性及解的唯一性，$u(x)=U(|x|)$。于是
+\[
+ -(rU')'=r,\quad \lim_{r\downarrow0}rU'(r)=0,\quad U(a)=0,
+ \qquad U(r)=\frac{a^2-r^2}{4}.
+\]
+中心温度为 $a^2/4$，而
+\[
+ J(B_a)=2\pi\int_0^a\frac{a^2-r^2}{4}r\,dr=\frac{\pi a^4}{8}.
+\]
+一般地，将 $G$ 放大 $c$ 倍，$u_c(x)=c^2u(x/c)$ 满足同一方程，换元即得 $J(cG)=c^4J(G)$。因此比较凹角时先把各无孔区域的面积归一化。
+
+\subsubsection{爱心轮廓与数字孔洞}
 设顶部内角为 $\alpha\in(\pi,2\pi)$。取 $P=(0,0.45)$、$R=(1,0.30)$、$B=(0,-1)$，令 $\beta=2\pi-\alpha$，$d=(\sin(\beta/2),\cos(\beta/2))$，$Q=P+0.25d$。右半边由线段 $PQ$ 和控制点依次为
 \[
 (Q,Q+0.4d,R+(0,0.35),R),\qquad(R,R+(0,-0.5),B+(0.35,0.35),B)
@@ -42,12 +64,22 @@
 的两段三次 Bézier 曲线组成。关于纵轴反射后闭合，按比例缩放至面积一，记内部为 $\Omega_\alpha$。
 
 数字用七段式矩形笔画画出。横段长 $0.6$，位于高度 $0,\pm0.5$，竖段位于两端，上下各长 $0.5$。笔宽 $0.12$，字距按起点间隔 $0.85$ 计。将笔画并集按包围盒居中，乘尺度 $s$ 后移至 $(0,-0.10)$，记为 $D$。取 $G=\Omega_\alpha\setminus\overline D$，保留数字 0 内的岛。所有边界均维持零温。
-\subsubsection{弱解及比较原理}
-在 $H_0^1(G)$ 中求 $u$ 使
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.34\linewidth]{../../delivery/latex/figures/heart_angle.png}\par
+\small 图 1\quad 顶部内角在板内量取，两条直边间的缺口角为 $2\pi-\alpha$。
+\end{minipage}\end{center}
+\subsubsection{弱解、能量及区域比较}
+将方程乘以 $v\in C_c^\infty(G)$ 后分部积分。由 $C_c^\infty(G)$ 在 $H_0^1(G)$ 中的稠密性，得到
 \[
-\int_G\nabla u\cdot\nabla v=\int_G v,\qquad v\in H_0^1(G).
+ a(u,v):=\int_G\nabla u\cdot\nabla v=\ell(v):=\int_G v,\qquad v\in H_0^1(G).
 \]
-由 Poincaré 不等式及 Lax--Milgram 定理，弱解存在唯一。取 $v=u^-$ 得
+在 $H_0^1(G)$ 上，Poincaré 不等式给出
+\[
+ |\ell(v)|\le |G|^{1/2}\|v\|_2\le C_G|G|^{1/2}\|\nabla v\|_2,\qquad
+ a(v,v)=\|\nabla v\|_2^2\ge (1+C_G^2)^{-1}\|v\|_{H^1}^2 .
+\]
+由 Lax--Milgram 定理有唯一弱解。令 $u^-=\max\{-u,0\}$，取 $v=u^-$ 得
 \[
  -\|\nabla u^-\|_2^2=\int_G u^-\ge0,
 \]
@@ -60,7 +92,30 @@ J(G):=\int_G u=\int_G|\nabla u|^2 .
  0=\int_{G_1}\nabla(u_1-u_2)\cdot\nabla w=\|\nabla w\|_2^2.
 \]
 故 $u_1\le u_2$。但 1314 与 520 的孔洞互不包含，不能直接比较。
-\subsubsection{凹角附近的主导模态}
+
+再将 $2\ell(v)-a(v,v)$ 配方，得
+\[
+ 2\int_Gv-\int_G|\nabla v|^2=J(G)-\int_G|\nabla(u-v)|^2 .
+\]
+设 $u_0$ 为无孔解，$u_D$ 为挖孔解在孔内的零延拓。取 $G=\Omega_\alpha$，$v=u_D$，则
+\[
+ J(\Omega_\alpha)-J(\Omega_\alpha\setminus\overline D)
+ =\int_{\Omega_\alpha}|\nabla(u_0-u_D)|^2.
+\]
+等面积的两个孔也可能产生不同的积分损失。上式还包含孔外温度重新分布所引起的梯度变化。
+
+\subsubsection{顶部凹角与局部正则性}
+以凹角为极点，一条直边为极轴。先在扇形上求齐次调和函数 $S=r^\mu\Phi(\theta)$。代入极坐标下的 Laplace 算子，
+\[
+ \Delta S=r^{\mu-2}(\Phi''+\mu^2\Phi),\qquad \Phi(0)=\Phi(\alpha)=0 .
+\]
+正指数为 $\mu=k\pi/\alpha$，$k=1,2,\ldots$。记 $\lambda=\pi/\alpha$。首项 $S=r^\lambda\sin(\lambda\theta)$ 满足
+\[
+ |\nabla S|=\lambda r^{\lambda-1},\qquad
+ \int_0^\delta\int_0^\alpha|\nabla S|^2r\,d\theta\,dr
+ =\frac{\alpha\lambda}{2}\delta^{2\lambda}.
+\]
+例如 $\alpha=240^\circ$ 时，梯度按 $r^{-1/4}$ 发散，半径 $\delta$ 内的能量却按 $\delta^{3/2}$ 趋于零。实际解是否含有这一项，还要确定相应系数。
 在顶点附近取完全避开孔洞的扇形 $0<r<R_0$，$0<\theta<\alpha$。分离变量给出的首个 Dirichlet 角向特征函数为 $\sin(\lambda\theta)$，$\lambda=\pi/\alpha$。令
 \[
 U(r)=\frac2\alpha\int_0^\alpha u(r,\theta)\sin(\lambda\theta)\,d\theta .
@@ -92,16 +147,76 @@ U(r)=\frac2\alpha\int_0^\alpha u(r,\theta)\sin(\lambda\theta)\,d\theta .
  |U''(r)|^2r\sim A^2\lambda^2(1-\lambda)^2r^{2\lambda-3}\quad(r\downarrow0).
 \]
 若 $u\in H^2$，对 $u_{rr}=e_r^\top D^2u\,e_r$ 重复上面的估计应有 $\int_0^{R_0}|U''|^2r\,dr<\infty$，矛盾。
-\newpage
-\subsubsection{有限元近似与数值比较}
-在折线近似域上取连续分片一次元，令 $\phi_i$ 为内部节点基函数。组装 $K_{ij}=\int\nabla\phi_i\cdot\nabla\phi_j$，$b_i=\int\phi_i$，解正定方程 $KU=b$，即得 $u_h=\sum U_i\phi_i$ 和 $J_h=b^\top U$。每个三角形对相应三个载荷分量各贡献其面积的三分之一。在同一折线域上，连续和离散方程都可取 $u_h$ 作测试函数，故
+
+因此主项指数由两条直边的夹角决定。系数 $A$ 可由任一固定半径处的 $U(r)$ 算出，改变远处孔洞时该圆弧上的温度也会改变。
+
+\subsubsection{三角剖分与离散方程}
+将曲边用折线逼近，在所得多边形 $G_h$ 上作相容三角剖分 $\mathcal T_h$，孔洞轮廓也取为网格边。取
 \[
- \int\nabla u\cdot\nabla u_h=\int u_h=\|\nabla u_h\|_2^2=J_h.
+ V_h=\{v\in C(\overline{G_h}):v|_K\in\mathbb P_1(K),\ K\in\mathcal T_h,\ v|_{\partial G_h}=0\}.
 \]
-展开平方得 $\|\nabla(u-u_h)\|_2^2=J-2J_h+J_h=J-J_h$。若 $J$ 取原曲边域上的值，还需另计区域近似误差。
+内部顶点 $x_i$ 对应的基函数满足 $\phi_i(x_j)=\delta_{ij}$。写 $u_h=\sum_i U_i\phi_i$，依次取 $v_h=\phi_j$ 得
+\[
+ KU=b,\qquad K_{ij}=\int_{G_h}\nabla\phi_i\cdot\nabla\phi_j,\qquad b_i=\int_{G_h}\phi_i .
+\]
+例如参考三角形的顶点为 $(0,0),(1,0),(0,1)$，局部基函数为 $1-x-y,x,y$，相应的三个梯度依次为 $(-1,-1)$、$(1,0)$ 和 $(0,1)$。故
+\[
+ K_{\rm ref}=\frac12\begin{pmatrix}2&-1&-1\\-1&1&0\\-1&0&1\end{pmatrix},
+ \qquad b_{\rm ref}=\frac16\begin{pmatrix}1\\1\\1\end{pmatrix}.
+\]
+一般三角形 $K'$ 上以 $x=B\hat x+b_0$ 作仿射变换。设 $\hat g_i$ 为上列梯度，
+\[
+ K^{K'}_{ij}=|K'|(B^{-T}\hat g_i)\cdot(B^{-T}\hat g_j),\qquad b_i^{K'}=|K'|/3.
+\]
+按顶点组装，消去边界自由度。对任意非零向量 $z$，
+$z^\top Kz=\|\nabla\sum_i z_i\phi_i\|_2^2>0$，因而可唯一求出节点温度。保留的孤岛对应独立的矩阵块，其温度积分也计入 $J_h=b^\top U$。
+
+\subsubsection{能量误差与网格加密}
+记 $u^{(h)}$ 为同一多边形 $G_h$ 上的精确解，$e=u^{(h)}-u_h$。两弱方程相减得 $a(e,v_h)=0$，从而
+\[
+ \|\nabla(u^{(h)}-v_h)\|_2^2
+ =\|\nabla e\|_2^2+\|\nabla(u_h-v_h)\|_2^2,\qquad v_h\in V_h .
+\]
+取 $v_h=0$ 及 $v_h$ 为插值函数，分别得到
+\[
+ J(G_h)-J_h=\|\nabla e\|_2^2,\qquad
+ \|\nabla e\|_2\le Ch^s|u^{(h)}|_{H^{1+s}(G_h)}\quad(0<s\le1),
+\]
+后式要求相应正则性与形状正则的网格，$h$ 为最大单元直径。光滑解可取 $s=1$。在准均匀网格上，顶点相邻单元中的 $r^\lambda\sin(\lambda\theta)$ 经 $x=h\hat x$ 缩放，梯度误差的平方带因子 $h^{2\lambda-2}h^2=h^{2\lambda}$。这部分误差使全局一阶能量收敛受到限制。
+
+为选择加密位置，将 $\ell(v)-a(u_h,v)$ 逐单元分部积分。记内边集为 $\mathcal E_h^\circ$。因 $\Delta u_h|_{K'}=0$，每条内边 $e'$ 上只留下两侧外法向导数之和 $j_{e'}$，即
+\[
+ \ell(v)-a(u_h,v)=\sum_{K'}\int_{K'}v-\sum_{e'\in\mathcal E_h^\circ}\int_{e'}j_{e'}v .
+\]
+利用正交性可将 $v$ 换成 $v-I_hv$，其中 $I_h$ 是保持零边界的局部平均插值。其单元和边上的 $L^2$ 误差分别由邻域梯度范数乘 $Ch_{K'}$ 和 $Ch_{e'}^{1/2}$ 控制，故取指标
+\[
+ \eta_{K'}^2=h_{K'}^2|K'|+\tfrac12
+ \sum_{e'\subset\partial K'\cap G_h}h_{e'}\|j_{e'}\|_{L^2(e')}^2 .
+\]
+按指标平方从大到小标记，累加到总量的一半即停止，再作相容细化。内边在两侧各计一次，故系数为 $1/2$。对于原曲边域还需计入 $J(G)-J(G_h)$，代数残差 $\|KU-b\|$ 只能衡量线性系统的求解精度。
+
+\subsubsection{圆盘与凹角算例}
+单位圆盘的精确解为 $(1-r^2)/4$。在内接多边形上计算四级网格的误差，能量误差与 $L^2$ 误差对 $h$ 的对数斜率分别约为 $1$ 和 $2$。最细网格有 $12097$ 个自由度，能量误差约为 $4.87\times10^{-3}$。
+
+另在去掉第四象限的 L 形域上取 $u=r^{2/3}\sin(2\theta/3)$，$\theta$ 自正横轴逆时针量起。该算例取 $f=0$，边界值取解析解的迹，故残差指标中去掉体积项。均匀加密用 $14711$ 个自由度达到 $0.02864$ 的能量误差，自适应加密用 $932$ 个自由度得到 $0.02789$。两者误差接近，后者将细网格集中于原点附近。
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.48\linewidth]{../../delivery/latex/figures/disk_errors.png}\hfill
+\includegraphics[width=.48\linewidth]{../../delivery/latex/figures/corner_errors.png}\par
+\small 图 2\quad 圆盘上的误差随网格尺度的变化（左）与 L 形域上两种加密策略的比较（右）。
+\end{minipage}\end{center}
+\subsubsection{角度与数字孔洞的影响}
+无孔区域面积固定为一。取细网格单元面积上限 $3.75\times10^{-5}$，最后一列为相邻两级网格积分的绝对差。
+\begin{center}\begin{tabular}{cccc}\toprule
+内角 $\alpha$ & $\lambda$ & $J_h$ & 加密变化量\\\midrule
+$210^\circ$ & $6/7$ & 0.03167457 & $1.19\times10^{-5}$\\
+$240^\circ$ & $3/4$ & 0.03173885 & $1.75\times10^{-5}$\\
+$270^\circ$ & $2/3$ & 0.03156191 & $3.08\times10^{-5}$\\
+$300^\circ$ & $3/5$ & 0.03125447 & $4.81\times10^{-5}$\\\bottomrule
+\end{tabular}\end{center}
+从 $210^\circ$ 到 $300^\circ$，$\lambda$ 逐渐减小，局部梯度的奇性逐渐增强。积分在前两个角度间上升，此后下降。四个区域不具有包含关系，比较原理也不能给出随角度的单调性。加密变化量只反映这两级计算的差异。
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=.99\linewidth]{../../delivery/latex/figures/three_fields.png}\\
-\small 图 1\quad 顶角 $240^\circ$ 的有限元解，共用色标。单元面积上限为 $0.0006$。\end{minipage}\end{center}
+\small 图 3\quad 顶角 $240^\circ$ 的有限元解，共用色标。单元面积上限为 $0.0006$。\end{minipage}\end{center}
 固定顶角 $240^\circ$，以单元面积上限 $3.75\times10^{-5}$ 的加密网格计算，得到
 \begin{center}\begin{tabular}{lccc}\toprule
 图案&尺度 $s$&孔洞面积&$J_h$\\\midrule
@@ -118,4 +233,10 @@ U(r)=\frac2\alpha\int_0^\alpha u(r,\theta)\sin(\lambda\theta)\,d\theta .
 \end{cases}
 \]
 在表中网格上，同字高时 $J_h(520)<J_h(1314)$，同孔洞面积时 $J_h(520)>J_h(1314)$。
+
+同字高时，520 的孔洞面积比 1314 多约 $26.2\%$。将 520 的尺度改为
+\[
+ s_{520}=0.25\sqrt{0.050175/0.063300}\simeq0.222578
+\]
+后，保留面积均为 $0.949825$，平均温度之差约为 $0.00069444/0.949825=0.0007311$。此时 1314 对温度积分的削减更大。孔洞的跨度、各笔画的位置及封闭的内岛都随字形而变，单独给出挖孔面积无法决定降温幅度。
 \end{document}

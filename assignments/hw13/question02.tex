@@ -34,59 +34,82 @@
 \subsection{问题}
 结合偏微分方程的研究实例，讨论 Sobolev 空间的发展及其与谱 Barron 空间的联系。
 \subsection{解答}
-\subsubsection{从弱解到流体方程的正则性}
-20 世纪 30 年代 Leray 研究流体方程的有限能量弱解，Sobolev 引入广义导数并研究嵌入。对流体方程，能量估计直接给出的是 $L^2$ 范数和梯度的时空积分界。当速度集中在体积趋于零的区域内时，局部动能可以趋于零而速度峰值发散。
+\subsubsection{从变分问题到 Sobolev 空间}
+十九世纪的 Dirichlet 原理把调和函数与能量极小化联系起来。给定边界值，在所有取这些边界值的函数中寻找使
+\[
+ E(v)=\frac12\int_\Omega|\nabla v|^2\,dx
+\]
+最小的函数。若极小元 $u$ 存在，沿任意 $\varphi\in C_c^\infty(\Omega)$ 作变分，便有
+\[
+ 0=\left.\frac{d}{dt}E(u+t\varphi)\right|_{t=0}
+ =\int_\Omega\nabla u\cdot\nabla\varphi\,dx.
+\]
+对光滑函数再分部积分，就得到 $\Delta u=0$。困难在于从极小化序列中找到极限。能量有界只控制一阶导数的平方积分，无法保证导数逐点收敛，更难要求极限有连续的二阶导数。
 
-以 $\partial_tu+(u\cdot\nabla)u-\nu\Delta u+\nabla P=f$、$\nabla\cdot u=0$ 为例，OpenAI 的论文中定理 1.1 提出三维零初值、可选择光滑紧支撑外力下的有限时间爆破构造。若 $\tau=1-t$，其涡核径向、轴向和速度尺度分别为 $\tau^{1/2}$、$\tau^{1/2-h}$、$\tau^{-1/2-h}$，其中 $0<h<1/100$。局部动能量级为
+二十世纪初，Hilbert 对 Dirichlet 原理的研究推动了变分法的发展。到 20 世纪 30 年代，Leray 在研究黏性流体时，利用动能与耗散的估计构造弱解。以无外力、无滑移边界为例，光滑不可压缩流满足
 \[
-(\tau^{-1/2-h})^2(\tau^{1/2})^2\tau^{1/2-h}=\tau^{1/2-3h}\to0 .
+ \frac12\|u(t)\|_2^2+\nu\int_0^t\|\nabla u(\tau)\|_2^2\,d\tau
+ =\frac12\|u(0)\|_2^2.
 \]
-该估计仅涉及速度的大小与涡核体积。外力的光滑性还要求控制拼接残差的各阶导数。Bastounis 等指出，一处正文估计用到 $m+4$ 阶导数，所比较的 Lean 估计用到 $m+5$ 阶。若只有 $m+4$ 阶先验界，后一估计不能推出前者。
+用今天的记号，速度自然落在 $L^\infty(0,T;L^2)\cap L^2(0,T;H_0^1)$ 中。对一般有限能量弱解，通常保留相应的能量不等式。
 
-Barron 以 Fourier 变换的矩度量浅层网络的逼近误差。比较 Sobolev 正则性和谱 Barron 正则性，涉及加权 $L^2$ 与加权 $L^1$ 范数的关系。
-\subsubsection{Sobolev 正则性与谱 Barron 范数}
-记 $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$，$N_s(f)=\int_{\R^d}\langle\xi\rangle^s|\widehat f(\xi)|\,d\xi$。设 $s\ge0$，$a>s+d/2$。由 Cauchy--Schwarz 不等式，
+同一时期，Sobolev 系统研究了广义导数和嵌入定理。若对每个试验函数都有
 \[
- \begin{aligned}
- N_s(f)&\le\|\langle\xi\rangle^a\widehat f\|_2
- \left(\int_{\R^d}\langle\xi\rangle^{-2(a-s)}\,d\xi\right)^{1/2}\\
- &\le C\|f\|_{H^a}
- \left(1+\int_1^\infty r^{d-1-2(a-s)}\,dr\right)^{1/2}<\infty.
- \end{aligned}
+ \int_\Omega u\,\partial_j\varphi=-\int_\Omega g_j\varphi,
 \]
-临界情形 $a=s+d/2$，取
+就把 $g_j$ 看作 $u$ 的弱导数。例如 $|x|$ 在原点不可导，在 $(-1,1)$ 上的弱导数却是 $\operatorname{sgn}x$。要求直到 $m$ 阶的弱导数都属于 $L^p$，就得到 $W^{m,p}$，其中 $W^{m,2}=H^m$。1938 年 Sobolev 关于嵌入的工作把导数的积分控制与函数本身的可积性联系起来。典型的例子是 $d>2$ 时
 \[
- \widehat f(\xi)=\mathbf1_{\{|\xi|>e\}}\frac{|\xi|^{-s-d}}{\log|\xi|}.
+ \|v\|_{L^{2d/(d-2)}(\R^d)}\le C_d\|\nabla v\|_2,\qquad v\in C_c^\infty(\R^d).
 \]
-则
-\[
- \|f\|_{H^a}^2\asymp\int_e^\infty\frac{dr}{r(\log r)^2}<\infty,\qquad
- N_s(f)\asymp\int_e^\infty\frac{dr}{r\log r}=\infty.
-\]
-因此一般不能将条件 $a>s+d/2$ 放宽为等号。
+后来分布理论给弱导数提供了统一的表述，迹定理、紧嵌入与椭圆正则性理论又分别处理边界值、取极限及弱解的光滑性。回到最初的变分问题，边界值可以由迹指定，能量有界的序列可以在适当的 Sobolev 空间里取弱极限，最后由能量的弱下半连续性得到极小元。
 
-\subsubsection{单位圆盘上的径向数据}
-设 $D=B_1(0)\subset\R^2$，$N_{s,D}(f)=\inf_{F|_D=f} N_s(F)$。对径向 $f$，$N_{0,D}(f)<\infty$，考虑
+\subsubsection{两种 Fourier 正则性}
+1993 年，Barron 在研究单隐层神经网络逼近时，用 Fourier 变换的一阶绝对矩控制逼近误差。把频率权重推广到一般阶数，就得到常用的一类谱 Barron 空间。与 Sobolev 空间对照时，最直观的是把两个范数都写到频率域中。记 $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$，则
+\[
+ \|F\|_{H^s(\R^d)}\asymp
+ \left(\int_{\R^d}\langle\xi\rangle^{2s}|\widehat F(\xi)|^2\,d\xi\right)^{1/2},
+ \qquad
+ N_s(F)=\int_{\R^d}\langle\xi\rangle^s|\widehat F(\xi)|\,d\xi .
+\]
+前者由 Plancherel 公式把导数的能量转到频率域，后者直接累加各频率的振幅。若加权频谱分散在 $M$ 个互不相交、体积为一的频带中，每个频带上的振幅都约为 $a$，则两个量分别约为 $\sqrt M\,a$ 和 $Ma$。即使总能量接近，频率成分的分布仍会影响谱 Barron 范数。
+
+二者可以用 Cauchy--Schwarz 不等式联系起来。若 $r>d/2$，则
+\[
+ N_s(F)\le
+ \left(\int_{\R^d}\langle\xi\rangle^{-2r}\,d\xi\right)^{1/2}
+ \|\langle\xi\rangle^{s+r}\widehat F\|_2
+ \le C_{d,r}\|F\|_{H^{s+r}} .
+\]
+反过来，若 $N_s(F)<\infty$，Fourier 反演给出
+$\|\partial^\beta F\|_\infty\le(2\pi)^{-d}N_s(F)$，$|\beta|\le s$。限制到有界区域后，这些导数也平方可积。例如在二维有界光滑域上，整数 $m\ge0$ 时有
+\[
+ H^{m+1+\varepsilon}(\Omega)\hookrightarrow B^m(\Omega)\hookrightarrow H^m(\Omega),
+ \qquad \varepsilon>0,
+\]
+其中第一步先用 Sobolev 延拓定理，$B^m(\Omega)$ 的范数按全空间延拓的 $N_m$ 取下确界。
+
+\subsubsection{圆盘上的 Dirichlet 问题}
+取单位圆盘 $D$，考虑
 \[
  (1-\Delta)u=f\quad\text{于 }D,\qquad u|_{\partial D}=0 .
 \]
-任取 $N_0(F)<\infty$ 的延拓。记 $R_\theta$ 为旋转角 $\theta$ 的矩阵，令
-\[
- F_0(x)=\frac1{2\pi}\int_0^{2\pi}F(R_\theta x)\,d\theta,\qquad
- \widehat v(\xi)=\langle\xi\rangle^{-2}\widehat F_0(\xi).
-\]
-由旋转不变性，$F_0|_D=f$，$N_2(v)=N_0(F_0)\le N_0(F)$。Fourier 反演给出 $v\in C^2$，且 $v$ 径向。因此 $v|_{\partial D}=b$ 为常数，
-$|b|\le(2\pi)^{-2}N_0(F)$。
+经典椭圆正则性给出 $\|u\|_{H^2(D)}\le C\|f\|_{L^2(D)}$。如果用谱 Barron 范数度量，能否也多得两阶？
 
-令 $\omega_t=(\cos t,\sin t)$，
+在全空间，$\widehat u(\xi)=\langle\xi\rangle^{-2}\widehat f(\xi)$，故 $N_{t+2}(u)=N_t(f)$。在圆盘上还要消去边界值。以 $f_N(x)=\cos(Nx_1)$ 为例，一个特解及其边界值分别为
 \[
- h(x)=\frac{\int_0^{2\pi} e^{x\cdot\omega_t}\,dt}
- {\int_0^{2\pi}e^{\cos t}\,dt}.
+ v_N(x)=\frac{\cos(Nx_1)}{1+N^2},\qquad
+ v_N(\cos\theta,\sin\theta)=\frac{\cos(N\cos\theta)}{1+N^2}.
 \]
-由 $\Delta e^{x\cdot\omega_t}=e^{x\cdot\omega_t}$ 及旋转不变性，$(1-\Delta)h=0$，$h|_{\partial D}=1$。取 $\chi\in C_c^\infty(\R^2)$ 在 $\overline D$ 的邻域中等于一，令 $U=v-b\chi h$。则 $u=U|_D$ 满足方程及边界条件。任意两解之差 $w$ 满足 $\int_D(|w|^2+|\nabla w|^2)=0$，故 $u$ 唯一。于是
+令 $(1-\Delta)w_N=0$，$w_N|_{\partial D}=v_N|_{\partial D}$，则 $u_N=v_N-w_N$。若右端径向，取径向特解后，边界值只是一个常数，乘上一个固定的径向齐次解就能消去它。平面波的边界值却沿圆周振荡。在圆盘顶部令 $\theta=\pi/2+\tau$，有 $N\cos\theta=-N\tau+O(N\tau^3)$。局部把圆周看成直线，切向频率为 $N$ 的边界波在半平面中的齐次延拓为
 \[
- N_{2,D}(u)\le N_2(U)\le N_2(v)+|b|N_2(\chi h)
- \le\big(1+(2\pi)^{-2}N_2(\chi h)\big)N_0(F).
+ \frac{\cos(Nx)}{1+N^2}\exp(-\sqrt{1+N^2}\,y),\qquad y>0 .
 \]
-对所有延拓取下确界得 $N_{2,D}(u)\le C N_{0,D}(f)$。非径向数据的边界值一般非常数，相应的边界修正估计尚未证明。
+因此离边界约 $N^{-1}$ 的距离内，修正项已发生明显变化。半平面计算说明了边界层的厚度，圆弧的弯曲对频谱的影响还需另行估计。
+
+随附英文论文在限制范数 $\|f\|_{B^t(D)}=\inf_{F|_D=f}N_t(F)$ 下给出的结果为
+\[
+ \|u\|_{B^{t+3/2}(D)}\le C_t\|f\|_{B^t(D)}\quad(t\ge0),\qquad
+ \|u_N\|_{B^s(D)}\asymp_s N^{s-3/2}\quad(s>0).
+\]
+以 $t=0$ 为例，取固定的光滑紧支撑函数 $\chi$ 在圆盘上等于一。$\chi\cos(Nx_1)$ 的 Fourier 变换是 $\widehat\chi$ 左右平移后的平均，故输入的 $B^0(D)$ 范数一致有界。输出的 $B^{3/2}(D)$ 范数仍有界，而 $B^2(D)$ 范数约为 $\sqrt N$。同一族解在 $H^2(D)$ 中却一致有界。两种范数对边界修正的不同反应，在这个例子中恰好相差半阶。
 \end{document}
