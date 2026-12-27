@@ -12,7 +12,7 @@
 \newtheorem{proposition}{命题}[section]
 \renewcommand{\proofname}{证明}
 \title{作业1}
-\author{}
+\author{Yu Xu}
 \date{2026 年 9 月 8 日}
 \ctexset{
   section={beforeskip=1.1em,afterskip=.5em},
@@ -20,12 +20,13 @@
 \makeatletter
 \renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
   {\Large\bfseries\@title\par}
-  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+  \ifx\@date\@empty\else\smallskip{\small\@author\quad\@date\par}\fi
 \end{center}}
 \makeatother
 \setcounter{secnumdepth}{0}
 \hypersetup{bookmarksdepth=1,pdftitle={作业1}}
 \pagestyle{plain}
+\hypersetup{pdfauthor={Yu Xu}}
 \begin{document}
 \maketitle
 \section{第 2 题}

@@ -180,3 +180,9 @@
 
 **第 2 题**　设 $`1\le p\le q\le\infty`$。估计 $`\|\chi_r*|D^\alpha u|\|_q`$ 并确定半径的幂次。  
 [解答](assignments/hw16/solution.pdf) · [解答源文件](assignments/hw16/solution.tex)
+
+## 版权说明
+
+© 2026 Yu Xu. All rights reserved.
+
+本项目中的原创解答、学习笔记及配套材料仅供学习与交流。未经作者许可，请勿复制、转载或分发。请勿将本项目的解答作为自己的作业提交。课程题目及引用材料的版权归原权利人所有。
