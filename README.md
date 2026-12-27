@@ -164,10 +164,10 @@
 
 ## 作业15
 
-**第 2 题**　设 $`\Omega`$ 满足锥条件，$`1<p<\infty`$。由二阶估计推出 $`u\in W^{m,p}(\Omega)`$ 的各中间阶导数估计。  
+**第 1 题**　设 $`\Omega`$ 满足锥条件，$`1<p<\infty`$。由二阶估计推出 $`u\in W^{m,p}(\Omega)`$ 的各中间阶导数估计。  
 [解答](assignments/hw15/solution.pdf) · [解答源文件](assignments/hw15/solution.tex)
 
-**第 3 题**　不预用内插不等式，求定理 5.8 和 5.9 中的指数 $`\theta`$。  
+**第 2 题**　不预用内插不等式，求定理 5.8 和 5.9 中的指数 $`\theta`$。  
 [解答](assignments/hw15/solution.pdf) · [解答源文件](assignments/hw15/solution.tex)
 
 ## 作业16
