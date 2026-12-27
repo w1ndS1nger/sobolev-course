@@ -1,0 +1,30 @@
+# Python and local configuration
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.runtime/
+.env
+.env.*
+.pytest_cache/
+.ipynb_checkpoints/
+# LaTeX build products (the PDFs and figures are part of the repository)
+.qa/
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

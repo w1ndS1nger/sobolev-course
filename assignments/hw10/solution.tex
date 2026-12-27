@@ -1,0 +1,59 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业10}
+\author{}
+\date{2026 年 11 月 10 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业10}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+设 $\Omega\subset\R^n$ 为开集，$m\in\mathbb N_0$，$1\le p\le\infty$。证明 $W^{m,p}(\Omega)$ 是 Banach 空间。
+\subsection{解答}
+设 $(u_j)$ 为 $W^{m,p}(\Omega)$ 中的 Cauchy 列。对 $|\alpha|\le m$，
+\[
+ \|D^\alpha u_j-D^\alpha u_k\|_p\le\|u_j-u_k\|_{m,p}\longrightarrow0
+ \qquad(j,k\to\infty).
+\]
+由 $L^p$ 的完备性，存在 $g_\alpha\in L^p$ 使 $D^\alpha u_j\to g_\alpha$ 于 $L^p$。令 $u=g_0$。对任意 $\varphi\in C_c^\infty(\Omega)$，
+\[
+\int_\Omega g_\alpha\varphi
+=\lim_j\int_\Omega D^\alpha u_j\,\varphi
+=(-1)^{|\alpha|}\lim_j\int_\Omega u_jD^\alpha\varphi
+=(-1)^{|\alpha|}\int_\Omega uD^\alpha\varphi .
+\]
+由 Hölder 不等式，
+\[
+\begin{aligned}
+ \left|\int_\Omega(D^\alpha u_j-g_\alpha)\varphi\right|
+ &\le\|D^\alpha u_j-g_\alpha\|_p\|\varphi\|_{p'}\to0,\\
+ \left|\int_\Omega(u_j-u)D^\alpha\varphi\right|
+ &\le\|u_j-u\|_p\|D^\alpha\varphi\|_{p'}\to0.
+\end{aligned}
+\]
+当 $p=\infty$ 时，测试函数及其导数都有紧支撑，仍可取 $p'=1$。故 $D^\alpha u=g_\alpha\in L^p$，于是
+$\|u_j-u\|_{m,p}=\sum_{|\alpha|\le m}\|D^\alpha u_j-g_\alpha\|_p\to0$。
+\end{document}

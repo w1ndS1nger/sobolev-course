@@ -1,0 +1,129 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业3}
+\author{}
+\date{2026 年 9 月 20 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业3}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+设 $[x,y]\subset\Omega$，$u\in C^1(\Omega;\R)$。证明多元中值公式并讨论其适用范围。
+\subsection{解答}
+令 $g(t)=u(x+t(y-x))$，则 $g'(t)=\nabla u(x+t(y-x))\cdot(y-x)$。由一元中值定理，存在 $\theta\in(0,1)$ 使
+\[
+\begin{aligned}
+u(y)-u(x)&=\int_0^1\nabla u(x+t(y-x))\cdot(y-x)\,dt\\
+&=g'(\theta)=\nabla u(x+\theta(y-x))\cdot(y-x).
+\end{aligned}
+\]
+若 $\Omega$ 凸，则任意 $x,y\in\Omega$ 都满足 $[x,y]\subset\Omega$。对向量值函数，积分等式逐分量成立，但各分量的中值点未必相同。例如 $g(t)=(\cos t,\sin t)$ 满足
+\[
+ g(2\pi)-g(0)=0,\qquad |g'(t)|=1\quad(0<t<2\pi).
+\]
+\section{第 2 题}
+\subsection{问题}
+比较 $C^{m+1}([0,1])$ 到 $C^m([0,1])$ 和 $C^{m,1}([0,1])$ 的嵌入。若去掉区域限制，结论如何？
+\subsection{解答}
+设 $\|u_j\|_{C^{m+1}}\le M$。对 $0\le k\le m$，
+\[
+ |u_j^{(k)}(x)-u_j^{(k)}(y)|\le M|x-y|.
+\]
+各阶导数又都一致有界，逐次用 Arzelà--Ascoli 定理取公共子列，使 $u_j^{(k)}\rightrightarrows v_k$（$0\le k\le m$）。对 $k<m$，
+\[
+\begin{aligned}
+ v_k(x)-v_k(0)&=\lim_j\big(u_j^{(k)}(x)-u_j^{(k)}(0)\big)\\
+ &=\lim_j\int_0^x u_j^{(k+1)}(t)\,dt=\int_0^x v_{k+1}(t)\,dt.
+\end{aligned}
+\]
+故 $v_k'=v_{k+1}$，从而 $\|u_j-v_0\|_{C^m}=\sum_{k=0}^m\|u_j^{(k)}-v_k\|_\infty\to0$。
+
+若 $f\in C^1[0,1]$，由中值定理 $[f]_1\le\|f'\|_\infty$。又
+\[
+ |f'(x)|=\lim_{h\to0}\frac{|f(x+h)-f(x)|}{|h|}\le[f]_1,
+\]
+所以 $[u^{(m)}]_1=\|u^{(m+1)}\|_\infty$。故 $C^{m+1}([0,1])\hookrightarrow C^{m,1}([0,1])$。
+
+取 $u_j(x)=j^{-m-1}\sin(jx)$。则
+\[
+ u_j^{(k)}(x)=j^{k-m-1}\sin(jx+k\pi/2),\qquad
+ \|u_j^{(k)}\|_\infty\le j^{k-m-1}\quad(0\le k\le m+1).
+\]
+故 $(u_j)$ 在 $C^{m+1}$ 中有界，且 $u_j\to0$ 于 $C^m$。若有 $C^{m,1}$ 收敛子列，其极限只能为零。但
+\[
+ [u_j^{(m)}]_1=\sup_{0<x<1}|\cos(jx+m\pi/2)|=1\quad(j>\pi).
+\]
+故不存在 $C^{m,1}$ 收敛子列，第二个嵌入不紧。
+
+若去掉区域条件，考察 $C_B^{m+1}(\Omega)$ 到 $C_B^m(\Omega)$ 的嵌入。
+
+(1) 在 $\R$ 上平移一个非零光滑紧支撑函数，使支撑两两不交，则 $C_B^{m+1}$ 范数不变，任意两项的距离至少为原函数的一致范数。
+
+(2) 即使开集有界，若取 $\Omega=\bigcup_{j\ge1}(2^{-j},3\cdot2^{-j-1})$，记第 $j$ 个区间为 $I_j$，令 $v_j=\mathbf1_{I_j}$。由于每个端点都不在 $\Omega$ 内，
+\[
+ v_j^{(k)}=0\quad(k\ge1),\qquad
+ \|v_j\|_{C_B^{m+1}}=1,\qquad \|v_j-v_l\|_\infty=1\quad(j\ne l).
+\]
+故此时嵌入 $C_B^{m+1}(\Omega)\hookrightarrow C_B^m(\Omega)$ 也不紧。
+\section{第 3 题}
+\subsection{问题}
+设 $a\in\Omega$，证明 $\delta_a(\varphi)=\varphi(a)$ 定义了 $\mathcal D'(\Omega)$ 中的元素。
+\subsection{解答}
+记 $\mathcal D(\Omega)=C_c^\infty(\Omega)$，广义函数为 $\mathcal D(\Omega)$ 上的连续线性泛函。
+
+\noindent (1) 良定义。对每个 $\varphi\in\mathcal D(\Omega)$，因 $a\in\Omega$ 且 $\varphi$ 光滑，$\varphi(a)$ 是唯一确定的有限值。故
+\[
+ \delta_a:\mathcal D(\Omega)\to\mathbb F,\qquad
+ \varphi\mapsto\varphi(a)
+\]
+良定义，其中 $\mathbb F=\R$ 或 $\mathbb C$。
+
+\noindent (2) 线性。任取 $\varphi,\psi\in\mathcal D(\Omega)$，$c,d\in\mathbb F$。因
+$\operatorname{supp}(c\varphi+d\psi)\subset\operatorname{supp}\varphi\cup\operatorname{supp}\psi\Subset\Omega$，
+故 $c\varphi+d\psi\in\mathcal D(\Omega)$，且
+\[
+ \langle\delta_a,c\varphi+d\psi\rangle
+ =(c\varphi+d\psi)(a)
+ =c\langle\delta_a,\varphi\rangle+d\langle\delta_a,\psi\rangle .
+\]
+
+\noindent (3) 连续性。设 $\varphi_j\to0$ 于 $\mathcal D(\Omega)$，则存在公共紧集 $K\Subset\Omega$，使得
+\[
+ \operatorname{supp}\varphi_j\subset K,\qquad
+ \sup_{x\in K}|D^\alpha\varphi_j(x)|\to0\quad(\forall\alpha).
+\]
+若 $a\notin K$，则 $\varphi_j(a)=0$。若 $a\in K$，取 $\alpha=0$ 即得
+\[
+ |\langle\delta_a,\varphi_j\rangle|=|\varphi_j(a)|
+ \le\sup_{x\in K}|\varphi_j(x)|\longrightarrow0.
+\]
+一般地，对每个 $K\Subset\Omega$ 及 $\operatorname{supp}\varphi\subset K$，均有
+\[
+ |\langle\delta_a,\varphi\rangle|\le p_{K,0}(\varphi),\qquad
+ p_{K,0}(\varphi)=\sup_{x\in K}|\varphi(x)|.
+\]
+故 $\delta_a\in\mathcal D'(\Omega)$，且为零阶分布。
+\end{document}

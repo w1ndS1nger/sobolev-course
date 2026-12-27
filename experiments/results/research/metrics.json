@@ -1,0 +1,3709 @@
+{
+  "config": {
+    "angles_deg": [
+      210,
+      240,
+      270,
+      300
+    ],
+    "target_curved_area": 1.0,
+    "samples_per_curve": 128,
+    "max_triangle_area": 0.0006,
+    "digits": [
+      "1314",
+      "520"
+    ],
+    "digit_size": 0.25,
+    "digit_thickness": 0.12,
+    "digit_center": [
+      0.0,
+      -0.1
+    ],
+    "variant_angle": 240,
+    "variant_sizes": [
+      0.18,
+      0.3
+    ],
+    "variant_centers": [
+      [
+        -0.12,
+        -0.1
+      ],
+      [
+        0.12,
+        -0.1
+      ]
+    ],
+    "convergence_triangle_areas": [
+      0.0024,
+      0.0006,
+      0.00015
+    ],
+    "confirmation_triangle_areas": [
+      0.00015,
+      3.75e-05
+    ],
+    "boundary_check_samples": [
+      64,
+      128,
+      256
+    ],
+    "adaptive_steps": 5,
+    "marking_theta": 0.5,
+    "output_directory": "experiments/results/research"
+  },
+  "cases": [
+    {
+      "params": {
+        "alpha": 210,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1701,
+        "triangles": 3921,
+        "area": 0.9999833495477172,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06609429517419706,
+        "max_location": [
+          0.005677273097687598,
+          -0.07803222162366649
+        ],
+        "T": 0.031623403908801986,
+        "mean": 0.031623930461547135,
+        "energy": 0.031623403908802014,
+        "energy_identity_relative_residual": 8.776909562194059e-16,
+        "estimator": 0.04397113022012895,
+        "corner_fit": {
+          "expected_exponent": 0.8571428571428571,
+          "fitted_exponent": 0.8543357030112401,
+          "fitted_coefficient": 0.26490014570062065,
+          "fixed_exponent_coefficient": 0.2662671843119779,
+          "r_range": [
+            0.017346741378703907,
+            0.06938696551481563
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 9.375333699568018e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.2567317724048178
+          ],
+          "radius": 0.055509572411852504,
+          "gradient": [
+            -0.012134800773212828,
+            -0.29908484936332225
+          ],
+          "norm": 0.29933092140386486,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 210.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.077036889748164,
+        "normalization_scale": 0.6938696551481562,
+        "polygon_area": 0.9999833495477175,
+        "top_corner": [
+          0.0,
+          0.3122413448166703
+        ],
+        "straight_length_scaled": 0.17346741378703906,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 2.220446049250313e-16,
+        "components": 1,
+        "boundary_nodes": 521,
+        "triangles": 3921,
+        "min_area": 8.492237738854464e-06
+      },
+      "id": "a210_none"
+    },
+    {
+      "params": {
+        "alpha": 210,
+        "digits": "1314",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1577,
+        "triangles": 3794,
+        "area": 0.9498083495477185,
+        "hole_area": 0.050174999999999956,
+        "components": 1,
+        "max": 0.018368710652417655,
+        "max_location": [
+          0.4108458550293583,
+          0.16781389595590052
+        ],
+        "T": 0.007535230500828787,
+        "mean": 0.007933422047107636,
+        "energy": 0.007535230500828784,
+        "energy_identity_relative_residual": 3.453225768845441e-16,
+        "estimator": 0.055904426503917706,
+        "corner_fit": {
+          "expected_exponent": 0.8571428571428571,
+          "fitted_exponent": 0.8259331991154917,
+          "fitted_coefficient": 0.09820892970530294,
+          "fixed_exponent_coefficient": 0.10759709261046929,
+          "r_range": [
+            0.017346741378703907,
+            0.06938696551481563
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.1847010282051415e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.2567317724048178
+          ],
+          "radius": 0.055509572411852504,
+          "gradient": [
+            -0.010864615055395432,
+            -0.11604840151372997
+          ],
+          "norm": 0.11655587224243064,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 210.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.077036889748164,
+        "normalization_scale": 0.6938696551481562,
+        "polygon_area": 0.9999833495477175,
+        "top_corner": [
+          0.0,
+          0.3122413448166703
+        ],
+        "straight_length_scaled": 0.17346741378703906,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 9.992007221626409e-16,
+        "components": 1,
+        "boundary_nodes": 634,
+        "triangles": 3794,
+        "min_area": 8.499420673562785e-06
+      },
+      "id": "a210_1314"
+    },
+    {
+      "params": {
+        "alpha": 210,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1556,
+        "triangles": 3781,
+        "area": 0.9366833495477185,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.01869580231317726,
+        "max_location": [
+          -0.4240558739761318,
+          0.15787044640478923
+        ],
+        "T": 0.00712873862372939,
+        "mean": 0.007610617427086253,
+        "energy": 0.007128738623729387,
+        "energy_identity_relative_residual": 4.866845503922512e-16,
+        "estimator": 0.04964526470771326,
+        "corner_fit": {
+          "expected_exponent": 0.8571428571428571,
+          "fitted_exponent": 0.7623943564589232,
+          "fitted_coefficient": 0.07283041395582397,
+          "fixed_exponent_coefficient": 0.09736772203316753,
+          "r_range": [
+            0.017346741378703907,
+            0.06938696551481563
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.1682744390481901e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.2567317724048178
+          ],
+          "radius": 0.055509572411852504,
+          "gradient": [
+            -0.0063229680801218935,
+            -0.09031564436516382
+          ],
+          "norm": 0.09053670825934079,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 210.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.077036889748164,
+        "normalization_scale": 0.6938696551481562,
+        "polygon_area": 0.9999833495477175,
+        "top_corner": [
+          0.0,
+          0.3122413448166703
+        ],
+        "straight_length_scaled": 0.17346741378703906,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 8.881784197001252e-16,
+        "components": 2,
+        "boundary_nodes": 667,
+        "triangles": 3781,
+        "min_area": 8.492237738854464e-06
+      },
+      "id": "a210_520"
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1690,
+        "triangles": 3899,
+        "area": 0.9999809222751787,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06566843796565873,
+        "max_location": [
+          -0.00800681483374877,
+          -0.03939471961705108
+        ],
+        "T": 0.03166111422460907,
+        "mean": 0.03166171825815737,
+        "energy": 0.03166111422460895,
+        "energy_identity_relative_residual": 3.944905077700951e-15,
+        "estimator": 0.04699146544691202,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7637280594356106,
+          "fitted_coefficient": 0.23656728853353814,
+          "fixed_exponent_coefficient": 0.22611859928144706,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 8.664540592149967e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            0.013519088615737362,
+            -0.33281513422913933
+          ],
+          "norm": 0.33308959654867665,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 1.2212453270876722e-15,
+        "components": 1,
+        "boundary_nodes": 521,
+        "triangles": 3899,
+        "min_area": 1.224134981870978e-05
+      },
+      "id": "a240_none"
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "1314",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1587,
+        "triangles": 3814,
+        "area": 0.9498059222751805,
+        "hole_area": 0.050174999999999956,
+        "components": 1,
+        "max": 0.020304528072502714,
+        "max_location": [
+          0.3660311715341019,
+          0.22204023935730097
+        ],
+        "T": 0.007989654820631738,
+        "mean": 0.008411881452047793,
+        "energy": 0.007989654820631738,
+        "energy_identity_relative_residual": 0.0,
+        "estimator": 0.055501347038245344,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7593876338536018,
+          "fitted_coefficient": 0.09614487744337967,
+          "fixed_exponent_coefficient": 0.09293959135539237,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.4110967789706293e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.015712068893977554,
+            -0.145460274407102
+          ],
+          "norm": 0.14630639268165457,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 4.440892098500626e-16,
+        "components": 1,
+        "boundary_nodes": 634,
+        "triangles": 3814,
+        "min_area": 1.223938552475508e-05
+      },
+      "id": "a240_1314"
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1554,
+        "triangles": 3779,
+        "area": 0.9366809222751804,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.0201408676779604,
+        "max_location": [
+          -0.379178672625878,
+          0.21046381153075583
+        ],
+        "T": 0.0075292368473827784,
+        "mean": 0.008038208816183,
+        "energy": 0.00752923684738278,
+        "energy_identity_relative_residual": 2.303983140840908e-16,
+        "estimator": 0.04978959794975954,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.6986720873727553,
+          "fitted_coefficient": 0.07221474662231735,
+          "fixed_exponent_coefficient": 0.08453618835950048,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.2985769958200126e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.00887866665978021,
+            -0.11609200141347348
+          ],
+          "norm": 0.116431024704936,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 5.551115123125783e-16,
+        "components": 2,
+        "boundary_nodes": 669,
+        "triangles": 3779,
+        "min_area": 1.223938552475508e-05
+      },
+      "id": "a240_520"
+    },
+    {
+      "params": {
+        "alpha": 270,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1688,
+        "triangles": 3895,
+        "area": 0.9999785939870218,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06513494953740231,
+        "max_location": [
+          0.010282273329577499,
+          -0.04219554572089952
+        ],
+        "T": 0.03144371270250259,
+        "mean": 0.03144438580143315,
+        "energy": 0.031443712702502534,
+        "energy_identity_relative_residual": 1.7654133834787176e-15,
+        "estimator": 0.051317789414261385,
+        "corner_fit": {
+          "expected_exponent": 0.6666666666666666,
+          "fitted_exponent": 0.7912568264298744,
+          "fitted_coefficient": 0.291498864563479,
+          "fixed_exponent_coefficient": 0.19527958411614557,
+          "r_range": [
+            0.01647687306327981,
+            0.06590749225311925
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 8.647148015565978e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24385772133654124
+          ],
+          "radius": 0.0527259938024954,
+          "gradient": [
+            0.04011093574370972,
+            -0.36106188566568675
+          ],
+          "norm": 0.3632830472877828,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 270.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.302133080376491,
+        "normalization_scale": 0.6590749225311925,
+        "polygon_area": 0.9999785939870224,
+        "top_corner": [
+          0.0,
+          0.29658371513903664
+        ],
+        "straight_length_scaled": 0.16476873063279812,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 5.551115123125783e-16,
+        "components": 1,
+        "boundary_nodes": 521,
+        "triangles": 3895,
+        "min_area": 1.5527376800931008e-05
+      },
+      "id": "a270_none"
+    },
+    {
+      "params": {
+        "alpha": 270,
+        "digits": "1314",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1569,
+        "triangles": 3775,
+        "area": 0.9498035939870227,
+        "hole_area": 0.050174999999999956,
+        "components": 1,
+        "max": 0.021815407590616807,
+        "max_location": [
+          0.3291901098843037,
+          0.223649664769228
+        ],
+        "T": 0.008323949593399736,
+        "mean": 0.008763864072632122,
+        "energy": 0.008323949593399736,
+        "energy_identity_relative_residual": 0.0,
+        "estimator": 0.05669754813529515,
+        "corner_fit": {
+          "expected_exponent": 0.6666666666666666,
+          "fitted_exponent": 0.7151971341697351,
+          "fitted_coefficient": 0.09749333934934576,
+          "fixed_exponent_coefficient": 0.08310416419379386,
+          "r_range": [
+            0.01647687306327981,
+            0.06590749225311925
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.4925220007744125e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24385772133654124
+          ],
+          "radius": 0.0527259938024954,
+          "gradient": [
+            -0.004585244098121277,
+            -0.11197764452083972
+          ],
+          "norm": 0.11207148315193702,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 270.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.302133080376491,
+        "normalization_scale": 0.6590749225311925,
+        "polygon_area": 0.9999785939870224,
+        "top_corner": [
+          0.0,
+          0.29658371513903664
+        ],
+        "straight_length_scaled": 0.16476873063279812,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 3.3306690738754696e-16,
+        "components": 1,
+        "boundary_nodes": 631,
+        "triangles": 3775,
+        "min_area": 1.552618492949589e-05
+      },
+      "id": "a270_1314"
+    },
+    {
+      "params": {
+        "alpha": 270,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1568,
+        "triangles": 3807,
+        "area": 0.9366785939870227,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.02127052236094297,
+        "max_location": [
+          -0.3475302708505944,
+          0.2282147520099156
+        ],
+        "T": 0.007828860204272956,
+        "mean": 0.008358107310800167,
+        "energy": 0.00782886020427295,
+        "energy_identity_relative_residual": 8.863223665840925e-16,
+        "estimator": 0.050259299124018504,
+        "corner_fit": {
+          "expected_exponent": 0.6666666666666666,
+          "fitted_exponent": 0.5995900594693039,
+          "fitted_coefficient": 0.06092639342972825,
+          "fixed_exponent_coefficient": 0.07533845842917598,
+          "r_range": [
+            0.01647687306327981,
+            0.06590749225311925
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.524419947676396e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24385772133654124
+          ],
+          "radius": 0.0527259938024954,
+          "gradient": [
+            -0.015209790522673041,
+            -0.07486488731093649
+          ],
+          "norm": 0.0763943000479932,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 270.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.302133080376491,
+        "normalization_scale": 0.6590749225311925,
+        "polygon_area": 0.9999785939870224,
+        "top_corner": [
+          0.0,
+          0.29658371513903664
+        ],
+        "straight_length_scaled": 0.16476873063279812,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 3.3306690738754696e-16,
+        "components": 2,
+        "boundary_nodes": 669,
+        "triangles": 3807,
+        "min_area": 1.5527376800931008e-05
+      },
+      "id": "a270_520"
+    },
+    {
+      "params": {
+        "alpha": 300,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1704,
+        "triangles": 3928,
+        "area": 0.9999764458917326,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06464233440155492,
+        "max_location": [
+          0.0003911140116098985,
+          -0.03347783572925729
+        ],
+        "T": 0.03110374262271978,
+        "mean": 0.031104475260897674,
+        "energy": 0.031103742622719813,
+        "energy_identity_relative_residual": 1.1154435638299524e-15,
+        "estimator": 0.05367684551607236,
+        "corner_fit": {
+          "expected_exponent": 0.6,
+          "fitted_exponent": 0.6367068764749897,
+          "fitted_coefficient": 0.19681609518731916,
+          "fixed_exponent_coefficient": 0.17459963297454612,
+          "r_range": [
+            0.016190295771466866,
+            0.06476118308586747
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 9.270319354575968e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.23961637741770966
+          ],
+          "radius": 0.051808946468693974,
+          "gradient": [
+            0.030938695814452633,
+            -0.32528985644485986
+          ],
+          "norm": 0.32675785163422894,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 300.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.3843524478543747,
+        "normalization_scale": 0.6476118308586747,
+        "polygon_area": 0.9999764458917324,
+        "top_corner": [
+          0.0,
+          0.29142532388640363
+        ],
+        "straight_length_scaled": 0.16190295771466867,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 2.220446049250313e-16,
+        "components": 1,
+        "boundary_nodes": 522,
+        "triangles": 3928,
+        "min_area": 1.5428066078885536e-05
+      },
+      "id": "a300_none"
+    },
+    {
+      "params": {
+        "alpha": 300,
+        "digits": "1314",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1581,
+        "triangles": 3803,
+        "area": 0.949801445891732,
+        "hole_area": 0.050174999999999956,
+        "components": 1,
+        "max": 0.022731443231721903,
+        "max_location": [
+          0.3107372244583328,
+          0.23808884088581966
+        ],
+        "T": 0.008522316587618754,
+        "mean": 0.008972734906312424,
+        "energy": 0.008522316587618754,
+        "energy_identity_relative_residual": 0.0,
+        "estimator": 0.057471240561227904,
+        "corner_fit": {
+          "expected_exponent": 0.6,
+          "fitted_exponent": 0.552439662236539,
+          "fitted_coefficient": 0.06465902629220903,
+          "fixed_exponent_coefficient": 0.07525170799844388,
+          "r_range": [
+            0.016190295771466866,
+            0.06476118308586747
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.619112037864457e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.23961637741770966
+          ],
+          "radius": 0.051808946468693974,
+          "gradient": [
+            0.029023952206441717,
+            -0.09909245729631788
+          ],
+          "norm": 0.10325553202954502,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 300.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.3843524478543747,
+        "normalization_scale": 0.6476118308586747,
+        "polygon_area": 0.9999764458917324,
+        "top_corner": [
+          0.0,
+          0.29142532388640363
+        ],
+        "straight_length_scaled": 0.16190295771466867,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 3.3306690738754696e-16,
+        "components": 1,
+        "boundary_nodes": 635,
+        "triangles": 3803,
+        "min_area": 1.5426469529891944e-05
+      },
+      "id": "a300_1314"
+    },
+    {
+      "params": {
+        "alpha": 300,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1564,
+        "triangles": 3801,
+        "area": 0.9366764458917319,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.021805688380620747,
+        "max_location": [
+          -0.3254136978690556,
+          0.24949259493491885
+        ],
+        "T": 0.007987954058193872,
+        "mean": 0.008527975794874614,
+        "energy": 0.007987954058193875,
+        "energy_identity_relative_residual": 4.3433486555856313e-16,
+        "estimator": 0.05041083497683242,
+        "corner_fit": {
+          "expected_exponent": 0.6,
+          "fitted_exponent": 0.5182352593836778,
+          "fitted_coefficient": 0.051830623359029285,
+          "fixed_exponent_coefficient": 0.0673963015729383,
+          "r_range": [
+            0.016190295771466866,
+            0.06476118308586747
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.6612643598728447e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.23961637741770966
+          ],
+          "radius": 0.051808946468693974,
+          "gradient": [
+            0.03546335642853993,
+            -0.08259087072508947
+          ],
+          "norm": 0.08988271010770706,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 300.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.3843524478543747,
+        "normalization_scale": 0.6476118308586747,
+        "polygon_area": 0.9999764458917324,
+        "top_corner": [
+          0.0,
+          0.29142532388640363
+        ],
+        "straight_length_scaled": 0.16190295771466867,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 4.440892098500626e-16,
+        "components": 2,
+        "boundary_nodes": 671,
+        "triangles": 3801,
+        "min_area": 1.5426469529891944e-05
+      },
+      "id": "a300_520"
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "1314",
+        "size": 0.18,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1636,
+        "triangles": 3891,
+        "area": 0.9739702022751805,
+        "hole_area": 0.02601071999999998,
+        "components": 1,
+        "max": 0.025166922330644766,
+        "max_location": [
+          0.3536744070785382,
+          0.17557727038103285
+        ],
+        "T": 0.010904438379257728,
+        "mean": 0.011195864466679901,
+        "energy": 0.010904438379257734,
+        "energy_identity_relative_residual": 4.772524954453154e-16,
+        "estimator": 0.05855873338080791,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7514427513657135,
+          "fitted_coefficient": 0.10939260235421357,
+          "fixed_exponent_coefficient": 0.10846407053137884,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 3.121065104113772e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.014287475746144696,
+            -0.11853100147461706
+          ],
+          "norm": 0.11938898723823879,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 6.661338147750939e-16,
+        "components": 1,
+        "boundary_nodes": 613,
+        "triangles": 3891,
+        "min_area": 1.2254904406970391e-05
+      },
+      "id": "a240_1314_s18"
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "1314",
+        "size": 0.3,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1549,
+        "triangles": 3749,
+        "area": 0.9277289222751804,
+        "hole_area": 0.07225199999999996,
+        "components": 1,
+        "max": 0.017789768531193566,
+        "max_location": [
+          0.34466252752327825,
+          0.2264624201054157
+        ],
+        "T": 0.006587468053154152,
+        "mean": 0.007100638877355378,
+        "energy": 0.00658746805315415,
+        "energy_identity_relative_residual": 2.633369091097455e-16,
+        "estimator": 0.05407698316158444,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7105868514696054,
+          "fitted_coefficient": 0.07596731444350055,
+          "fixed_exponent_coefficient": 0.08574247523175639,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.0148081664926868e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            0.004970875177426559,
+            -0.09360887008239355
+          ],
+          "norm": 0.09374076038806166,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 5.551115123125783e-16,
+        "components": 1,
+        "boundary_nodes": 645,
+        "triangles": 3749,
+        "min_area": 1.223938552475508e-05
+      },
+      "id": "a240_1314_s30"
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "1314",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          -0.12,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1568,
+        "triangles": 3782,
+        "area": 0.9498059222751805,
+        "hole_area": 0.050174999999999956,
+        "components": 1,
+        "max": 0.02442809405442401,
+        "max_location": [
+          0.36288839943094736,
+          0.1537738719722958
+        ],
+        "T": 0.008736199807548684,
+        "mean": 0.009197878853631328,
+        "energy": 0.008736199807548684,
+        "energy_identity_relative_residual": 0.0,
+        "estimator": 0.05641775221146352,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.822357470853864,
+          "fitted_coefficient": 0.11922765882216385,
+          "fixed_exponent_coefficient": 0.09444147166685316,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.6890322138549056e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.014791380345307026,
+            -0.12382435098356079
+          ],
+          "norm": 0.1247046704378773,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 4.440892098500626e-16,
+        "components": 1,
+        "boundary_nodes": 640,
+        "triangles": 3782,
+        "min_area": 1.223938552475508e-05
+      },
+      "id": "a240_1314_x-12"
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "1314",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.12,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1573,
+        "triangles": 3786,
+        "area": 0.9498059222751805,
+        "hole_area": 0.050174999999999956,
+        "components": 1,
+        "max": 0.024055445708464518,
+        "max_location": [
+          -0.3604859371056702,
+          0.1673927808687174
+        ],
+        "T": 0.008574040840868609,
+        "mean": 0.009027150325963658,
+        "energy": 0.008574040840868605,
+        "energy_identity_relative_residual": 4.046454893725623e-16,
+        "estimator": 0.0559628332689585,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7490907914538175,
+          "fitted_coefficient": 0.09242205435147322,
+          "fixed_exponent_coefficient": 0.09222476695388018,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.7956491149091847e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.0026693812275783713,
+            -0.10700988167255113
+          ],
+          "norm": 0.10704317059818222,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 6.661338147750939e-16,
+        "components": 1,
+        "boundary_nodes": 634,
+        "triangles": 3786,
+        "min_area": 1.2243363953212058e-05
+      },
+      "id": "a240_1314_x12"
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "520",
+        "size": 0.18,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1600,
+        "triangles": 3840,
+        "area": 0.9671662022751805,
+        "hole_area": 0.032814719999999985,
+        "components": 2,
+        "max": 0.025456760112820408,
+        "max_location": [
+          -0.3722801103108387,
+          0.15575918508322095
+        ],
+        "T": 0.01090671300295135,
+        "mean": 0.01127697905209486,
+        "energy": 0.01090671300295134,
+        "energy_identity_relative_residual": 7.9525493863613725e-16,
+        "estimator": 0.05318599648486489,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7839198076077223,
+          "fitted_coefficient": 0.11657639848332618,
+          "fixed_exponent_coefficient": 0.1042169630615874,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 3.2999792284205785e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.0009877420854089158,
+            -0.1468690559513179
+          ],
+          "norm": 0.1468723773568694,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 5.551115123125783e-16,
+        "components": 2,
+        "boundary_nodes": 638,
+        "triangles": 3840,
+        "min_area": 1.223811717779333e-05
+      },
+      "id": "a240_520_s18"
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "520",
+        "size": 0.3,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1530,
+        "triangles": 3745,
+        "area": 0.9088289222751805,
+        "hole_area": 0.09115199999999998,
+        "components": 2,
+        "max": 0.016702173100769345,
+        "max_location": [
+          -0.3768999182442703,
+          0.23634712244252673
+        ],
+        "T": 0.005698193018732773,
+        "mean": 0.006269819191567762,
+        "energy": 0.0056981930187327695,
+        "energy_identity_relative_residual": 6.088679236641914e-16,
+        "estimator": 0.04760710546875885,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.5966877996367069,
+          "fitted_coefficient": 0.044805260790522695,
+          "fixed_exponent_coefficient": 0.07263720317152494,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.8164404095174766e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.005369630092158087,
+            -0.08411792023585504
+          ],
+          "norm": 0.08428912997612611,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 6.661338147750939e-16,
+        "components": 2,
+        "boundary_nodes": 683,
+        "triangles": 3745,
+        "min_area": 1.223938552475508e-05
+      },
+      "id": "a240_520_s30"
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          -0.12,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1550,
+        "triangles": 3771,
+        "area": 0.9366809222751804,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.02533313644435984,
+        "max_location": [
+          0.3728549356778874,
+          0.15076043920023308
+        ],
+        "T": 0.008254991917166894,
+        "mean": 0.008813024500505117,
+        "energy": 0.008254991917166887,
+        "energy_identity_relative_residual": 8.405694364736156e-16,
+        "estimator": 0.0495574324750324,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7854896793920715,
+          "fitted_coefficient": 0.09646645113846872,
+          "fixed_exponent_coefficient": 0.08576465731272633,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.6092874448981985e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            0.014377553101022539,
+            -0.11262379534441425
+          ],
+          "norm": 0.11353780564619534,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 5.551115123125783e-16,
+        "components": 2,
+        "boundary_nodes": 669,
+        "triangles": 3771,
+        "min_area": 1.223938552475508e-05
+      },
+      "id": "a240_520_x-12"
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.12,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1556,
+        "triangles": 3783,
+        "area": 0.9366809222751804,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.02544835502247371,
+        "max_location": [
+          -0.3661803759777655,
+          0.14633247912381067
+        ],
+        "T": 0.008335450323441409,
+        "mean": 0.008898921847575111,
+        "energy": 0.008335450323441407,
+        "energy_identity_relative_residual": 2.0811394809688002e-16,
+        "estimator": 0.0507596752253169,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7122024592582996,
+          "fitted_coefficient": 0.0774491761961265,
+          "fixed_exponent_coefficient": 0.08684201305159914,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.707789765574911e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            0.0017240977939793622,
+            -0.12813388313112295
+          ],
+          "norm": 0.12814548185349134,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 5.551115123125783e-16,
+        "components": 2,
+        "boundary_nodes": 669,
+        "triangles": 3783,
+        "min_area": 1.223811717779333e-05
+      },
+      "id": "a240_520_x12"
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "520",
+        "size": 0.2225777993809157,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1581,
+        "triangles": 3829,
+        "area": 0.9498059222751805,
+        "hole_area": 0.05017499999999997,
+        "components": 2,
+        "max": 0.02215942128847942,
+        "max_location": [
+          -0.37679104679810765,
+          0.19295765596804423
+        ],
+        "T": 0.0087378302901366,
+        "mean": 0.009199595501790366,
+        "energy": 0.008737830290136596,
+        "energy_identity_relative_residual": 5.955906964461155e-16,
+        "estimator": 0.050808051102761397,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.6740447937861015,
+          "fitted_coefficient": 0.07288871766243714,
+          "fixed_exponent_coefficient": 0.09231836204351311,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.7722959466101473e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.0010687317784452421,
+            -0.09997113985979852
+          ],
+          "norm": 0.09997685228332434,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 4.440892098500626e-16,
+        "components": 2,
+        "boundary_nodes": 665,
+        "triangles": 3829,
+        "min_area": 1.2247394173199285e-05
+      },
+      "id": "a240_520_equal_area"
+    }
+  ],
+  "convergence": [
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 923,
+        "triangles": 2364,
+        "area": 0.9999809222751787,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06547802736237616,
+        "max_location": [
+          -0.01651123966993595,
+          -0.07482166495739717
+        ],
+        "T": 0.031487313744787485,
+        "mean": 0.0314879144625548,
+        "energy": 0.031487313744787485,
+        "energy_identity_relative_residual": 0.0,
+        "estimator": 0.0846815996476346,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.9663157420629875,
+          "fitted_coefficient": 0.4095693537154998,
+          "fixed_exponent_coefficient": 0.20760000596372716,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 4.4770864329809e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.0393680231763629,
+            -0.29559114215978166
+          ],
+          "norm": 0.2982012149072148,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 1.2212453270876722e-15,
+        "components": 1,
+        "boundary_nodes": 520,
+        "triangles": 2364,
+        "min_area": 1.224134981870978e-05
+      },
+      "id": "a240_none",
+      "max_triangle_area": 0.0024
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1690,
+        "triangles": 3899,
+        "area": 0.9999809222751787,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06566843796565873,
+        "max_location": [
+          -0.00800681483374877,
+          -0.03939471961705108
+        ],
+        "T": 0.03166111422460907,
+        "mean": 0.03166171825815737,
+        "energy": 0.03166111422460895,
+        "energy_identity_relative_residual": 3.944905077700951e-15,
+        "estimator": 0.04699146544691202,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7637280594356106,
+          "fitted_coefficient": 0.23656728853353814,
+          "fixed_exponent_coefficient": 0.22611859928144706,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 8.664540592149967e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            0.013519088615737362,
+            -0.33281513422913933
+          ],
+          "norm": 0.33308959654867665,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 1.2212453270876722e-15,
+        "components": 1,
+        "boundary_nodes": 521,
+        "triangles": 3899,
+        "min_area": 1.224134981870978e-05
+      },
+      "id": "a240_none",
+      "max_triangle_area": 0.0006
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 5211,
+        "triangles": 10948,
+        "area": 0.9999809222751787,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06576964580827262,
+        "max_location": [
+          -0.002119552995455659,
+          -0.05404041036141472
+        ],
+        "T": 0.031721315932947955,
+        "mean": 0.03172192111502979,
+        "energy": 0.03172131593294795,
+        "energy_identity_relative_residual": 2.1874546183943185e-16,
+        "estimator": 0.024732706252615956,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7324460814728326,
+          "fitted_coefficient": 0.2196949946389222,
+          "fixed_exponent_coefficient": 0.23191739007368836,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.902522849313225e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            0.0019615992135937343,
+            -0.31826755406176055
+          ],
+          "norm": 0.3182735990306617,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 1.3322676295501878e-15,
+        "components": 1,
+        "boundary_nodes": 528,
+        "triangles": 10948,
+        "min_area": 1.224134981870978e-05
+      },
+      "id": "a240_none",
+      "max_triangle_area": 0.00015
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 895,
+        "triangles": 2406,
+        "area": 0.9366809222751804,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.019777179339271086,
+        "max_location": [
+          0.3803255615556085,
+          0.1793586566651079
+        ],
+        "T": 0.007334474768278214,
+        "mean": 0.007830280935436277,
+        "energy": 0.007334474768278214,
+        "energy_identity_relative_residual": 0.0,
+        "estimator": 0.08417868626094396,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.9342649414007294,
+          "fitted_coefficient": 0.13630900724456038,
+          "fixed_exponent_coefficient": 0.07619342496516637,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.250479714124071e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            0.009350024425430176,
+            -0.05752184939155375
+          ],
+          "norm": 0.058276805970992725,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 5.551115123125783e-16,
+        "components": 2,
+        "boundary_nodes": 614,
+        "triangles": 2406,
+        "min_area": 1.223938552475508e-05
+      },
+      "id": "a240_520",
+      "max_triangle_area": 0.0024
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1554,
+        "triangles": 3779,
+        "area": 0.9366809222751804,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.0201408676779604,
+        "max_location": [
+          -0.379178672625878,
+          0.21046381153075583
+        ],
+        "T": 0.0075292368473827784,
+        "mean": 0.008038208816183,
+        "energy": 0.00752923684738278,
+        "energy_identity_relative_residual": 2.303983140840908e-16,
+        "estimator": 0.04978959794975954,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.6986720873727553,
+          "fitted_coefficient": 0.07221474662231735,
+          "fixed_exponent_coefficient": 0.08453618835950048,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.2985769958200126e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.00887866665978021,
+            -0.11609200141347348
+          ],
+          "norm": 0.116431024704936,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 5.551115123125783e-16,
+        "components": 2,
+        "boundary_nodes": 669,
+        "triangles": 3779,
+        "min_area": 1.223938552475508e-05
+      },
+      "id": "a240_520",
+      "max_triangle_area": 0.0006
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 4763,
+        "triangles": 10329,
+        "area": 0.9366809222751804,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.020223737173007163,
+        "max_location": [
+          -0.38498821962556135,
+          0.19910531792539954
+        ],
+        "T": 0.007619019401481149,
+        "mean": 0.008134060617968704,
+        "energy": 0.007619019401481145,
+        "energy_identity_relative_residual": 5.692082486492862e-16,
+        "estimator": 0.02894259191717848,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.6462346031865738,
+          "fitted_coefficient": 0.06295414722572402,
+          "fixed_exponent_coefficient": 0.08710888125021293,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 4.635293567043622e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            0.000426071708702791,
+            -0.08650880080908185
+          ],
+          "norm": 0.08650985004336996,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 5.551115123125783e-16,
+        "components": 2,
+        "boundary_nodes": 801,
+        "triangles": 10329,
+        "min_area": 1.223938552475508e-05
+      },
+      "id": "a240_520",
+      "max_triangle_area": 0.00015
+    },
+    {
+      "params": {
+        "alpha": 210,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 5234,
+        "triangles": 10994,
+        "area": 0.9999833495477172,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06607971178359787,
+        "max_location": [
+          -0.005757983988006572,
+          -0.07599519671828123
+        ],
+        "T": 0.031662700982140315,
+        "mean": 0.0316632281892104,
+        "energy": 0.03166270098214023,
+        "energy_identity_relative_residual": 2.629804920744261e-15,
+        "estimator": 0.022930601815320466,
+        "corner_fit": {
+          "expected_exponent": 0.8571428571428571,
+          "fitted_exponent": 0.8267169562452445,
+          "fitted_coefficient": 0.2441342547374999,
+          "fixed_exponent_coefficient": 0.26781693043133864,
+          "r_range": [
+            0.017346741378703907,
+            0.06938696551481563
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.8652261743766268e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.2567317724048178
+          ],
+          "radius": 0.055509572411852504,
+          "gradient": [
+            -0.012133348047671966,
+            -0.3309355943883112
+          ],
+          "norm": 0.331157946859185,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 210.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.077036889748164,
+        "normalization_scale": 0.6938696551481562,
+        "polygon_area": 0.9999833495477175,
+        "top_corner": [
+          0.0,
+          0.3122413448166703
+        ],
+        "straight_length_scaled": 0.17346741378703906,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 2.220446049250313e-16,
+        "components": 1,
+        "boundary_nodes": 528,
+        "triangles": 10994,
+        "min_area": 8.492237738854464e-06
+      },
+      "id": "a210_none",
+      "max_triangle_area": 0.00015
+    },
+    {
+      "params": {
+        "alpha": 210,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 20280,
+        "triangles": 41115,
+        "area": 0.9999833495477172,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06609132490626937,
+        "max_location": [
+          0.0015105332782676352,
+          -0.06888975989472348
+        ],
+        "T": 0.03167457038959056,
+        "mean": 0.03167509779429494,
+        "energy": 0.03167457038959043,
+        "energy_identity_relative_residual": 4.162297469315149e-15,
+        "estimator": 0.011830834953808973,
+        "corner_fit": {
+          "expected_exponent": 0.8571428571428571,
+          "fitted_exponent": 0.8135551579029343,
+          "fitted_coefficient": 0.23526133420689416,
+          "fixed_exponent_coefficient": 0.2689480132664575,
+          "r_range": [
+            0.017346741378703907,
+            0.06938696551481563
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 3.922313642140174e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.2567317724048178
+          ],
+          "radius": 0.055509572411852504,
+          "gradient": [
+            0.001240580430661442,
+            -0.32357832709685663
+          ],
+          "norm": 0.32358070524461946,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 210.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.077036889748164,
+        "normalization_scale": 0.6938696551481562,
+        "polygon_area": 0.9999833495477175,
+        "top_corner": [
+          0.0,
+          0.3122413448166703
+        ],
+        "straight_length_scaled": 0.17346741378703906,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 3.3306690738754696e-16,
+        "components": 1,
+        "boundary_nodes": 557,
+        "triangles": 41115,
+        "min_area": 8.492237738854464e-06
+      },
+      "id": "a210_none",
+      "max_triangle_area": 3.75e-05
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 20404,
+        "triangles": 41354,
+        "area": 0.9999809222751787,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06577477780017553,
+        "max_location": [
+          0.00035277520377460965,
+          -0.056883085945867204
+        ],
+        "T": 0.031738846088368064,
+        "mean": 0.031739451604891764,
+        "energy": 0.03173884608836781,
+        "energy_identity_relative_residual": 8.089111801032347e-15,
+        "estimator": 0.013320653569899907,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7176159384527093,
+          "fitted_coefficient": 0.2110899073365846,
+          "fixed_exponent_coefficient": 0.23358444877140336,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 3.978468686762628e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.0025735501410624195,
+            -0.3370522511557814
+          ],
+          "norm": 0.33706207613659017,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 1.1102230246251565e-15,
+        "components": 1,
+        "boundary_nodes": 548,
+        "triangles": 41354,
+        "min_area": 1.221455189289638e-05
+      },
+      "id": "a240_none",
+      "max_triangle_area": 3.75e-05
+    },
+    {
+      "params": {
+        "alpha": 270,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 5239,
+        "triangles": 11005,
+        "area": 0.9999785939870218,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06525368198870711,
+        "max_location": [
+          0.0007127366417471123,
+          -0.04550608214519577
+        ],
+        "T": 0.031531071561794674,
+        "mean": 0.031531746530770136,
+        "energy": 0.03153107156179472,
+        "energy_identity_relative_residual": 1.5404569182546988e-15,
+        "estimator": 0.030005921486383768,
+        "corner_fit": {
+          "expected_exponent": 0.6666666666666666,
+          "fitted_exponent": 0.6864805378580261,
+          "fitted_coefficient": 0.2166950886838609,
+          "fixed_exponent_coefficient": 0.20309870820171796,
+          "r_range": [
+            0.01647687306327981,
+            0.06590749225311925
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.9211128897299982e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24385772133654124
+          ],
+          "radius": 0.0527259938024954,
+          "gradient": [
+            0.025830372182545247,
+            -0.3523771235486852
+          ],
+          "norm": 0.35332257970236514,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 270.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.302133080376491,
+        "normalization_scale": 0.6590749225311925,
+        "polygon_area": 0.9999785939870224,
+        "top_corner": [
+          0.0,
+          0.29658371513903664
+        ],
+        "straight_length_scaled": 0.16476873063279812,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 4.440892098500626e-16,
+        "components": 1,
+        "boundary_nodes": 529,
+        "triangles": 11005,
+        "min_area": 1.5527376800931008e-05
+      },
+      "id": "a270_none",
+      "max_triangle_area": 0.00015
+    },
+    {
+      "params": {
+        "alpha": 270,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 20279,
+        "triangles": 41101,
+        "area": 0.9999785939870218,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06530231283900007,
+        "max_location": [
+          0.0004947801777668631,
+          -0.04253161114026879
+        ],
+        "T": 0.03156190774059296,
+        "mean": 0.031562583369662195,
+        "energy": 0.031561907740593136,
+        "energy_identity_relative_residual": 5.496256722611585e-15,
+        "estimator": 0.016347191992141408,
+        "corner_fit": {
+          "expected_exponent": 0.6666666666666666,
+          "fitted_exponent": 0.6465472714151063,
+          "fitted_coefficient": 0.19372449619454354,
+          "fixed_exponent_coefficient": 0.20645079852940879,
+          "r_range": [
+            0.01647687306327981,
+            0.06590749225311925
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 3.877673626846235e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24385772133654124
+          ],
+          "radius": 0.0527259938024954,
+          "gradient": [
+            -5.767273788848115e-05,
+            -0.34350227439513964
+          ],
+          "norm": 0.3435022792366573,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 270.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.302133080376491,
+        "normalization_scale": 0.6590749225311925,
+        "polygon_area": 0.9999785939870224,
+        "top_corner": [
+          0.0,
+          0.29658371513903664
+        ],
+        "straight_length_scaled": 0.16476873063279812,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 5.551115123125783e-16,
+        "components": 1,
+        "boundary_nodes": 545,
+        "triangles": 41101,
+        "min_area": 1.222960501470995e-05
+      },
+      "id": "a270_none",
+      "max_triangle_area": 3.75e-05
+    },
+    {
+      "params": {
+        "alpha": 300,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 5192,
+        "triangles": 10912,
+        "area": 0.9999764458917326,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06476645534749909,
+        "max_location": [
+          -0.007700960611786217,
+          -0.026578038053277193
+        ],
+        "T": 0.03120641395827626,
+        "mean": 0.03120714901484287,
+        "energy": 0.031206413958276336,
+        "energy_identity_relative_residual": 2.445902084264847e-15,
+        "estimator": 0.03279802063194822,
+        "corner_fit": {
+          "expected_exponent": 0.6,
+          "fitted_exponent": 0.6189298083689472,
+          "fitted_coefficient": 0.19282517121487563,
+          "fixed_exponent_coefficient": 0.18125871922554362,
+          "r_range": [
+            0.016190295771466866,
+            0.06476118308586747
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.9278774695822916e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.23961637741770966
+          ],
+          "radius": 0.051808946468693974,
+          "gradient": [
+            0.017966906085020717,
+            -0.34585083938279526
+          ],
+          "norm": 0.3463172141491843,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 300.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.3843524478543747,
+        "normalization_scale": 0.6476118308586747,
+        "polygon_area": 0.9999764458917324,
+        "top_corner": [
+          0.0,
+          0.29142532388640363
+        ],
+        "straight_length_scaled": 0.16190295771466867,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 3.3306690738754696e-16,
+        "components": 1,
+        "boundary_nodes": 530,
+        "triangles": 10912,
+        "min_area": 1.5428066078885536e-05
+      },
+      "id": "a300_none",
+      "max_triangle_area": 0.00015
+    },
+    {
+      "params": {
+        "alpha": 300,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 20281,
+        "triangles": 41108,
+        "area": 0.9999764458917326,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06485144269640981,
+        "max_location": [
+          0.004279065067878046,
+          -0.029025748290545
+        ],
+        "T": 0.03125447490931338,
+        "mean": 0.0312552110979395,
+        "energy": 0.03125447490931364,
+        "energy_identity_relative_residual": 8.436486906708597e-15,
+        "estimator": 0.01945281048977508,
+        "corner_fit": {
+          "expected_exponent": 0.6,
+          "fitted_exponent": 0.591984242000744,
+          "fitted_coefficient": 0.17983938079856954,
+          "fixed_exponent_coefficient": 0.18447112471714616,
+          "r_range": [
+            0.016190295771466866,
+            0.06476118308586747
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 3.8255023684180474e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.23961637741770966
+          ],
+          "radius": 0.051808946468693974,
+          "gradient": [
+            -0.007310378171270671,
+            -0.32723725905830525
+          ],
+          "norm": 0.32731890465568797,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 300.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.3843524478543747,
+        "normalization_scale": 0.6476118308586747,
+        "polygon_area": 0.9999764458917324,
+        "top_corner": [
+          0.0,
+          0.29142532388640363
+        ],
+        "straight_length_scaled": 0.16190295771466867,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 2.220446049250313e-16,
+        "components": 1,
+        "boundary_nodes": 548,
+        "triangles": 41108,
+        "min_area": 1.2410521008122362e-05
+      },
+      "id": "a300_none",
+      "max_triangle_area": 3.75e-05
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "1314",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 4863,
+        "triangles": 10485,
+        "area": 0.9498059222751805,
+        "hole_area": 0.050174999999999956,
+        "components": 1,
+        "max": 0.020537523514375232,
+        "max_location": [
+          0.36736431790034924,
+          0.20290023633402252
+        ],
+        "T": 0.008124890748588704,
+        "mean": 0.008554264148117975,
+        "energy": 0.008124890748588706,
+        "energy_identity_relative_residual": 2.135072987016015e-16,
+        "estimator": 0.033333515170331604,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.6632387378700217,
+          "fitted_coefficient": 0.07405679619375678,
+          "fixed_exponent_coefficient": 0.09713748425922929,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 5.099174449247047e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            0.003328321732062628,
+            -0.10426284391054919
+          ],
+          "norm": 0.10431595441670302,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 6.661338147750939e-16,
+        "components": 1,
+        "boundary_nodes": 753,
+        "triangles": 10485,
+        "min_area": 1.223938552475508e-05
+      },
+      "id": "a240_1314",
+      "max_triangle_area": 0.00015
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "1314",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 19157,
+        "triangles": 39322,
+        "area": 0.9498059222751805,
+        "hole_area": 0.050174999999999956,
+        "components": 1,
+        "max": 0.02060748651087378,
+        "max_location": [
+          0.3616291027557989,
+          0.20650763866788516
+        ],
+        "T": 0.008178386900964887,
+        "mean": 0.008610587393869103,
+        "energy": 0.008178386900964884,
+        "energy_identity_relative_residual": 4.2422142581005657e-16,
+        "estimator": 0.019480332101225382,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.6498792339431875,
+          "fitted_coefficient": 0.07183512578884041,
+          "fixed_exponent_coefficient": 0.09831466706011831,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.0715199079081508e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.0004946795046423258,
+            -0.11481201894596742
+          ],
+          "norm": 0.11481308463002593,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 6.661338147750939e-16,
+        "components": 1,
+        "boundary_nodes": 1002,
+        "triangles": 39322,
+        "min_area": 1.123317253105978e-05
+      },
+      "id": "a240_1314",
+      "max_triangle_area": 3.75e-05
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 18756,
+        "triangles": 38601,
+        "area": 0.9366809222751804,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.020277522456734264,
+        "max_location": [
+          -0.38677020198363804,
+          0.19823849079108474
+        ],
+        "T": 0.007657716186800817,
+        "mean": 0.008175373283145736,
+        "energy": 0.007657716186800789,
+        "energy_identity_relative_residual": 3.624523936192578e-15,
+        "estimator": 0.017257035836978348,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.6330675588173532,
+          "fitted_coefficient": 0.06099220386121294,
+          "fixed_exponent_coefficient": 0.08800886196917908,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.0201317446008955e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.00013545231792277956,
+            -0.0932028068636257
+          ],
+          "norm": 0.09320290529049373,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 4.440892098500626e-16,
+        "components": 2,
+        "boundary_nodes": 1087,
+        "triangles": 38601,
+        "min_area": 1.223938552475508e-05
+      },
+      "id": "a240_520",
+      "max_triangle_area": 3.75e-05
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "520",
+        "size": 0.2225777993809157,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 4819,
+        "triangles": 10424,
+        "area": 0.9498059222751805,
+        "hole_area": 0.05017499999999997,
+        "components": 2,
+        "max": 0.022239948142971158,
+        "max_location": [
+          -0.37894472016488295,
+          0.17786224493776048
+        ],
+        "T": 0.008830039201164899,
+        "mean": 0.00929667734647651,
+        "energy": 0.008830039201164892,
+        "energy_identity_relative_residual": 7.85828210478592e-16,
+        "estimator": 0.030429025601222022,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.6557347358521622,
+          "fitted_coefficient": 0.07059179676917579,
+          "fixed_exponent_coefficient": 0.0948007201788877,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 5.464696362448826e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            0.0005714509898606668,
+            -0.09804761432175735
+          ],
+          "norm": 0.09804927960174868,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 5.551115123125783e-16,
+        "components": 2,
+        "boundary_nodes": 784,
+        "triangles": 10424,
+        "min_area": 1.2247394173199285e-05
+      },
+      "id": "a240_520_equal_area",
+      "max_triangle_area": 0.00015
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "520",
+        "size": 0.2225777993809157,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 19109,
+        "triangles": 39268,
+        "area": 0.9498059222751805,
+        "hole_area": 0.05017499999999997,
+        "components": 2,
+        "max": 0.0223003328651704,
+        "max_location": [
+          -0.38025894049029824,
+          0.18515593147013856
+        ],
+        "T": 0.008872827931430667,
+        "mean": 0.009341727318541614,
+        "energy": 0.008872827931430634,
+        "energy_identity_relative_residual": 3.714683334137965e-15,
+        "estimator": 0.018213666593955534,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.6465417610653174,
+          "fitted_coefficient": 0.06924134070476484,
+          "fixed_exponent_coefficient": 0.09574215434122232,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.1730737505991766e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            0.0010032600236109523,
+            -0.1062562529918798
+          ],
+          "norm": 0.10626098922252389,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 6.661338147750939e-16,
+        "components": 2,
+        "boundary_nodes": 1048,
+        "triangles": 39268,
+        "min_area": 1.2140344571470751e-05
+      },
+      "id": "a240_520_equal_area",
+      "max_triangle_area": 3.75e-05
+    }
+  ],
+  "geometry_checks": [
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 5027,
+        "triangles": 10325,
+        "area": 0.9999236910737682,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06574379019200476,
+        "max_location": [
+          -0.006586801134182842,
+          -0.05333346755089796
+        ],
+        "T": 0.031714701035039254,
+        "mean": 0.031717121334511454,
+        "energy": 0.03171470103503929,
+        "energy_identity_relative_residual": 1.0939554335134598e-15,
+        "estimator": 0.0251880280832389,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7338431786246473,
+          "fitted_coefficient": 0.22017322494934927,
+          "fixed_exponent_coefficient": 0.23142675330136409,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.9378339025260536e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.007002922625000352,
+            -0.33588944671842347
+          ],
+          "norm": 0.3359624403740698,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999236910737692,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 64
+      },
+      "mesh_checks": {
+        "area_error": 8.881784197001252e-16,
+        "components": 1,
+        "boundary_nodes": 273,
+        "triangles": 10325,
+        "min_area": 4.864369239373117e-05
+      },
+      "samples_per_curve": 64
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 5211,
+        "triangles": 10948,
+        "area": 0.9999809222751787,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06576964580827262,
+        "max_location": [
+          -0.002119552995455659,
+          -0.05404041036141472
+        ],
+        "T": 0.031721315932947955,
+        "mean": 0.03172192111502979,
+        "energy": 0.03172131593294795,
+        "energy_identity_relative_residual": 2.1874546183943185e-16,
+        "estimator": 0.024732706252615956,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.7324460814728326,
+          "fitted_coefficient": 0.2196949946389222,
+          "fixed_exponent_coefficient": 0.23191739007368836,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.902522849313225e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            0.0019615992135937343,
+            -0.31826755406176055
+          ],
+          "norm": 0.3182735990306617,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999809222751799,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 1.3322676295501878e-15,
+        "components": 1,
+        "boundary_nodes": 528,
+        "triangles": 10948,
+        "min_area": 1.224134981870978e-05
+      },
+      "samples_per_curve": 128
+    },
+    {
+      "params": {
+        "alpha": 240,
+        "digits": "",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 5965,
+        "triangles": 12972,
+        "area": 0.9999952305379652,
+        "hole_area": 0.0,
+        "components": 1,
+        "max": 0.06574509276672295,
+        "max_location": [
+          0.009286320443594901,
+          -0.05483174918402993
+        ],
+        "T": 0.03172085044458478,
+        "mean": 0.03172100173669827,
+        "energy": 0.031720850444584864,
+        "energy_identity_relative_residual": 2.6249840618980506e-15,
+        "estimator": 0.024451609721818014,
+        "corner_fit": {
+          "expected_exponent": 0.75,
+          "fitted_exponent": 0.731801322640514,
+          "fitted_coefficient": 0.21926418688723326,
+          "fixed_exponent_coefficient": 0.23197779396554805,
+          "r_range": [
+            0.016865297249421946,
+            0.06746118899768778
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.9051302170407266e-15,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24960639929144482
+          ],
+          "radius": 0.053968951198150227,
+          "gradient": [
+            -0.00924979958026495,
+            -0.3390352483250193
+          ],
+          "norm": 0.33916140464251315,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 240.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.1973134665205265,
+        "normalization_scale": 0.6746118899768778,
+        "polygon_area": 0.9999952305379662,
+        "top_corner": [
+          0.0,
+          0.30357535048959505
+        ],
+        "straight_length_scaled": 0.16865297249421946,
+        "samples_per_curve": 256
+      },
+      "mesh_checks": {
+        "area_error": 7.771561172376096e-16,
+        "components": 1,
+        "boundary_nodes": 1044,
+        "triangles": 12972,
+        "min_area": 3.1243264029079513e-06
+      },
+      "samples_per_curve": 256
+    }
+  ],
+  "adaptive": [
+    {
+      "params": {
+        "alpha": 270,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 882,
+        "triangles": 2382,
+        "area": 0.9366785939870227,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.021161274032157958,
+        "max_location": [
+          -0.3554120661658563,
+          0.2410349539600457
+        ],
+        "T": 0.007602950375246907,
+        "mean": 0.0081169255111132,
+        "energy": 0.007602950375246907,
+        "energy_identity_relative_residual": 0.0,
+        "estimator": 0.08620598064944313,
+        "corner_fit": {
+          "expected_exponent": 0.6666666666666666,
+          "fitted_exponent": 1.000000000000002,
+          "fitted_coefficient": 0.16198293793100155,
+          "fixed_exponent_coefficient": 0.056374737510359825,
+          "r_range": [
+            0.01647687306327981,
+            0.06590749225311925
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.1829576508596325e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24385772133654124
+          ],
+          "radius": 0.0527259938024954,
+          "gradient": [
+            -0.034111384190532085,
+            -0.16198293793100055
+          ],
+          "norm": 0.16553567202313965,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 270.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.302133080376491,
+        "normalization_scale": 0.6590749225311925,
+        "polygon_area": 0.9999785939870224,
+        "top_corner": [
+          0.0,
+          0.29658371513903664
+        ],
+        "straight_length_scaled": 0.16476873063279812,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 3.3306690738754696e-16,
+        "components": 2,
+        "boundary_nodes": 616,
+        "triangles": 2382,
+        "min_area": 1.5527376800931008e-05
+      },
+      "step": 0,
+      "marked": 129
+    },
+    {
+      "params": {
+        "alpha": 270,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1073,
+        "triangles": 2793,
+        "area": 0.9366785939870227,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.02120047218688643,
+        "max_location": [
+          -0.3554120661658563,
+          0.2410349539600457
+        ],
+        "T": 0.00775994631748191,
+        "mean": 0.008284534703041822,
+        "energy": 0.00775994631748191,
+        "energy_identity_relative_residual": 0.0,
+        "estimator": 0.06756319715639039,
+        "corner_fit": {
+          "expected_exponent": 0.6666666666666666,
+          "fitted_exponent": 0.7557181174681501,
+          "fitted_coefficient": 0.09799735309383334,
+          "fixed_exponent_coefficient": 0.07336260480956151,
+          "r_range": [
+            0.01647687306327981,
+            0.06590749225311925
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 1.684150949422151e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24385772133654124
+          ],
+          "radius": 0.0527259938024954,
+          "gradient": [
+            -0.006307588945871023,
+            -0.07432672879239985
+          ],
+          "norm": 0.07459388910151445,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 270.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.302133080376491,
+        "normalization_scale": 0.6590749225311925,
+        "polygon_area": 0.9999785939870224,
+        "top_corner": [
+          0.0,
+          0.29658371513903664
+        ],
+        "straight_length_scaled": 0.16476873063279812,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 2.220446049250313e-16,
+        "components": 2,
+        "boundary_nodes": 645,
+        "triangles": 2793,
+        "min_area": 1.5527376800931008e-05
+      },
+      "step": 1,
+      "marked": 227
+    },
+    {
+      "params": {
+        "alpha": 270,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 1387,
+        "triangles": 3444,
+        "area": 0.9366785939870227,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.021269261437690576,
+        "max_location": [
+          0.3442191750653964,
+          0.2260477660848234
+        ],
+        "T": 0.0078501200668098,
+        "mean": 0.008380804383919293,
+        "energy": 0.007850120066809803,
+        "energy_identity_relative_residual": 4.419610047268434e-16,
+        "estimator": 0.05369650511032197,
+        "corner_fit": {
+          "expected_exponent": 0.6666666666666666,
+          "fitted_exponent": 0.6349626642249501,
+          "fitted_coefficient": 0.06786936026950358,
+          "fixed_exponent_coefficient": 0.07486413626556111,
+          "r_range": [
+            0.01647687306327981,
+            0.06590749225311925
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.163147415574642e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24385772133654124
+          ],
+          "radius": 0.0527259938024954,
+          "gradient": [
+            0.01822871726908537,
+            -0.08279640636872493
+          ],
+          "norm": 0.08477930785782156,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 270.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.302133080376491,
+        "normalization_scale": 0.6590749225311925,
+        "polygon_area": 0.9999785939870224,
+        "top_corner": [
+          0.0,
+          0.29658371513903664
+        ],
+        "straight_length_scaled": 0.16476873063279812,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 1.1102230246251565e-16,
+        "components": 2,
+        "boundary_nodes": 668,
+        "triangles": 3444,
+        "min_area": 1.5527376800931008e-05
+      },
+      "step": 2,
+      "marked": 438
+    },
+    {
+      "params": {
+        "alpha": 270,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 2024,
+        "triangles": 4752,
+        "area": 0.9366785939870227,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.021349836220688784,
+        "max_location": [
+          0.3442191750653964,
+          0.2260477660848234
+        ],
+        "T": 0.00790714527243621,
+        "mean": 0.008441684611131147,
+        "energy": 0.007907145272436213,
+        "energy_identity_relative_residual": 4.387736449016409e-16,
+        "estimator": 0.04227456246926493,
+        "corner_fit": {
+          "expected_exponent": 0.6666666666666666,
+          "fitted_exponent": 0.562331292428945,
+          "fitted_coefficient": 0.05613313358548941,
+          "fixed_exponent_coefficient": 0.0782532133903893,
+          "r_range": [
+            0.01647687306327981,
+            0.06590749225311925
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 2.7648666301940425e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24385772133654124
+          ],
+          "radius": 0.0527259938024954,
+          "gradient": [
+            -0.004700985354545328,
+            -0.09519157424032298
+          ],
+          "norm": 0.09530758138602916,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 270.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.302133080376491,
+        "normalization_scale": 0.6590749225311925,
+        "polygon_area": 0.9999785939870224,
+        "top_corner": [
+          0.0,
+          0.29658371513903664
+        ],
+        "straight_length_scaled": 0.16476873063279812,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 3.3306690738754696e-16,
+        "components": 2,
+        "boundary_nodes": 702,
+        "triangles": 4752,
+        "min_area": 7.031249999999909e-06
+      },
+      "step": 3,
+      "marked": 767
+    },
+    {
+      "params": {
+        "alpha": 270,
+        "digits": "520",
+        "size": 0.25,
+        "thickness": 0.12,
+        "center": [
+          0.0,
+          -0.1
+        ]
+      },
+      "metrics": {
+        "dofs": 3126,
+        "triangles": 7033,
+        "area": 0.9366785939870227,
+        "hole_area": 0.06329999999999997,
+        "components": 2,
+        "max": 0.02137651283316716,
+        "max_location": [
+          0.3442191750653964,
+          0.2260477660848234
+        ],
+        "T": 0.00793838270023321,
+        "mean": 0.0084750337535131,
+        "energy": 0.007938382700233209,
+        "energy_identity_relative_residual": 2.1852353829273626e-16,
+        "estimator": 0.03323656097357728,
+        "corner_fit": {
+          "expected_exponent": 0.6666666666666666,
+          "fitted_exponent": 0.5545125035688284,
+          "fitted_coefficient": 0.055315301467292896,
+          "fixed_exponent_coefficient": 0.07906805140878839,
+          "r_range": [
+            0.01647687306327981,
+            0.06590749225311925
+          ],
+          "note": "Diagnostic finite-radius fit only; includes regular terms and interpolation error, not verified asymptotic coefficient."
+        },
+        "algebraic_residual": 3.9756525986028557e-16,
+        "fixed_distance_gradient": {
+          "point": [
+            0.0,
+            0.24385772133654124
+          ],
+          "radius": 0.0527259938024954,
+          "gradient": [
+            -0.004968832425351399,
+            -0.09525102425751858
+          ],
+          "norm": 0.09538053741606627,
+          "note": "Piecewise-constant P1 gradient at a fixed distance; not a global maximum or asymptotic limit."
+        }
+      },
+      "geometry": {
+        "alpha_deg": 270.0,
+        "target_curved_area": 1.0,
+        "unscaled_curved_area": 2.302133080376491,
+        "normalization_scale": 0.6590749225311925,
+        "polygon_area": 0.9999785939870224,
+        "top_corner": [
+          0.0,
+          0.29658371513903664
+        ],
+        "straight_length_scaled": 0.16476873063279812,
+        "samples_per_curve": 128
+      },
+      "mesh_checks": {
+        "area_error": 3.3306690738754696e-16,
+        "components": 2,
+        "boundary_nodes": 779,
+        "triangles": 7033,
+        "min_area": 3.5156250000000063e-06
+      },
+      "step": 4
+    }
+  ],
+  "discrete_comparison_checks": [
+    {
+      "id": "a210_1314",
+      "max_nodal_hole_minus_baseline": 4.163336342344337e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a210_520",
+      "max_nodal_hole_minus_baseline": 4.163336342344337e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a240_1314",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a240_520",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a270_1314",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a270_520",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a300_1314",
+      "max_nodal_hole_minus_baseline": 5.551115123125783e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a300_520",
+      "max_nodal_hole_minus_baseline": 5.551115123125783e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a240_1314_s18",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a240_1314_s30",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a240_1314_x-12",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a240_1314_x12",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a240_520_s18",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a240_520_s30",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a240_520_x-12",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a240_520_x12",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    },
+    {
+      "id": "a240_520_equal_area",
+      "max_nodal_hole_minus_baseline": 2.7755575615628914e-17,
+      "T_below_baseline": true
+    }
+  ],
+  "package_versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "triangle": "20250106",
+    "shapely": "2.2.0"
+  },
+  "interpretation": "P1 FEM on constrained polygon mesh. T/max differences require mesh-convergence interpretation. Outer smooth heart has area 1; inscribed/sample polygon has small area discrepancy. Every digit-stroke complement island is retained and solved. Residual indicator is not a calibrated certified error bound.",
+  "equal_area_comparison": {
+    "reference": "a240_1314",
+    "matched": "a240_520_equal_area",
+    "matched_size": 0.2225777993809157
+  }
+}

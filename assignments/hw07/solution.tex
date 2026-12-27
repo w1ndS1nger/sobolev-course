@@ -1,0 +1,98 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业7}
+\author{}
+\date{2026 年 10 月 20 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业7}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+设 $1\le p,q,r\le\infty$，$1/p+1/q=1+1/r$。将光滑紧支撑函数的卷积估计推广到 $L^p(\R^n)\times L^q(\R^n)$。
+\subsection{解答}
+若 $r=\infty$，则 $1/p+1/q=1$。对每个 $x$，Hölder 不等式给出
+\[
+\int_{\R^n}|f(x-y)g(y)|\,dy\le\|f\|_p\|g\|_q.
+\]
+
+若 $r<\infty$，则 $p,q\le r$。将 $|f|,|g|$ 截断后磨光，取非负的 $F_j,G_j\in C_c^\infty$，使
+\[
+ F_j\to |f|\ \text{于 }L^p,\qquad G_j\to|g|\ \text{于 }L^q.
+\]
+取公共子列使两者分别在零测集 $E,F$ 外逐点收敛。固定 $x$，只要 $y\notin (x-E)\cup F$，就有 $x-y\notin E$ 且 $y\notin F$。平移与反射保持零测集，故对几乎处处的 $y$ 有 $F_j(x-y)G_j(y)\to |f(x-y)g(y)|$。先对 $y$ 用 Fatou 引理，
+\[
+(|f|*|g|)(x)\le\liminf_j(F_j*G_j)(x).
+\]
+再对 $x$ 用 Fatou 引理，并代入光滑情形的估计，
+\[
+\int_{\R^n}(|f|*|g|)^r
+\le\liminf_j\|F_j*G_j\|_r^r
+\le\lim_j\|F_j\|_p^r\|G_j\|_q^r=\|f\|_p^r\|g\|_q^r .
+\]
+故卷积积分几乎处处绝对收敛。由 $|f*g|\le|f|*|g|$ 得 $\|f*g\|_r\le\|f\|_p\|g\|_q$。
+\section{第 2 题}
+\subsection{问题}
+设 $1\le p_0<p_1\le\infty$，$1/p=(1-\theta)/p_0+\theta/p_1$，$0<\theta<1$。证明 $\|u\|_p\le\|u\|_{p_0}^{1-\theta}\|u\|_{p_1}^\theta$。
+\subsection{解答}
+令 $a=p_0/((1-\theta)p)$，$b=p_1/(\theta p)$，则
+\[
+ \frac1a+\frac1b=p\left(\frac{1-\theta}{p_0}+\frac\theta{p_1}\right)=1.
+\]
+由 Hölder 不等式，
+\[
+\begin{aligned}
+ \|u\|_p^p&=\int |u|^{(1-\theta)p}|u|^{\theta p}\\
+ &\le\big\||u|^{(1-\theta)p}\big\|_a\big\||u|^{\theta p}\big\|_b
+ =\|u\|_{p_0}^{(1-\theta)p}\|u\|_{p_1}^{\theta p}.
+\end{aligned}
+\]
+当 $p_1=\infty$ 时，$a=1,b=\infty$。取 $p$ 次根得
+$\|u\|_p\le\|u\|_{p_0}^{1-\theta}\|u\|_{p_1}^\theta$。
+\section{第 3 题}
+\subsection{问题}
+设 $J\in C_c^\infty(\R^n)$，$\int J=1$。证明 $J_\varepsilon(x)=\varepsilon^{-n}J(x/\varepsilon)\to\delta_0$ 于 $\mathcal D'$。
+\subsection{解答}
+对 $\varphi\in\mathcal D(\R^n)$，换元 $x=\varepsilon y$ 得
+\[
+ \langle J_\varepsilon,\varphi\rangle
+ =\int J(y)\varphi(\varepsilon y)\,dy
+ \longrightarrow\varphi(0)\int J(y)\,dy=\varphi(0).
+\]
+因 $|J(y)\varphi(\varepsilon y)|\le\|\varphi\|_\infty|J(y)|\in L^1$，可用控制收敛定理。
+\section{第 4 题}
+\subsection{问题}
+画出 $\mathbf1_{[-1,1]}*J_\varepsilon$ 在 $\varepsilon=1,2,1/2,1/4$ 时的图像。
+\subsection{解答}
+取 $J(t)=c\exp(-1/(1-t^2))$ 于 $|t|<1$，其余处取零，常数 $c$ 使积分为一。令 $H(s)=\int_{-\infty}^sJ(t)\,dt$，则
+\[
+(\mathbf1_{[-1,1]}*J_\varepsilon)(x)
+=\int_{(x-1)/\varepsilon}^{(x+1)/\varepsilon}J(t)\,dt
+=H((x+1)/\varepsilon)-H((x-1)/\varepsilon).
+\]
+\begin{center}\includegraphics[width=.88\linewidth]{smooth.pdf}\\
+\small 图 1\quad 虚线为原脉冲，实线由核的累积分布数值积分得到。\end{center}
+当 $|x|\ge1+\varepsilon$ 时卷积为零，$|x|\le1-\varepsilon$ 时为一。$\varepsilon=2$ 时核的支撑宽于脉冲，峰值严格小于一。对 $0<\varepsilon\le1$，两跳点处均为 $1/2$，故不会一致收敛到原脉冲。
+\end{document}

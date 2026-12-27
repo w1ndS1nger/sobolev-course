@@ -1,0 +1,125 @@
+{
+  "config": {
+    "radius": 1.0,
+    "radial_levels": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "nodes_per_ring_unit": 6,
+    "output_directory": "experiments/results/disk_validation"
+  },
+  "mesh": "Concentric rings: m*k equally spaced nodes on ring k; scipy Delaunay; inscribed polygon.",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "matplotlib": "3.9.2"
+  },
+  "interpretation": "Errors are measured against the disk exact solution on the inscribed polygon only. They combine discretization and polygon-domain effects; omitted circular slivers are not integrated. No separate exact polygon solution is available.",
+  "quadrature": "Degree-4 six-point Dunavant; exact for squared error against this quadratic solution.",
+  "exact_disk": {
+    "area": 3.141592653589793,
+    "maximum": 0.25,
+    "torsion_integral": 0.39269908169872414
+  },
+  "linear_patch_max_error": 2.6645352591003757e-15,
+  "records": [
+    {
+      "radial_level": 8,
+      "vertices": 217,
+      "triangles": 384,
+      "free_dofs": 169,
+      "hmax": 0.17491853131052731,
+      "polygon_area": 3.132628613281238,
+      "missing_disk_area": 0.00896404030855491,
+      "boundary_sagitta": 0.002141076761396521,
+      "l2_error_on_polygon": 0.002198552258085794,
+      "h1_seminorm_error_on_polygon": 0.038601814000818586,
+      "maximum": 0.25025306865451846,
+      "maximum_location": [
+        0.0,
+        0.0
+      ],
+      "torsion_integral": 0.3889718069472099,
+      "mean": 0.1241678650632593,
+      "energy": 0.3889718069472099,
+      "energy_identity_relative_residual": 0.0,
+      "linear_system_residual_l2": 1.270250006735293e-15,
+      "l2_error_on_polygon_rate": null,
+      "h1_seminorm_error_on_polygon_rate": null
+    },
+    {
+      "radial_level": 16,
+      "vertices": 817,
+      "triangles": 1536,
+      "free_dofs": 721,
+      "hmax": 0.08899870183108555,
+      "polygon_area": 3.1393502030468667,
+      "missing_disk_area": 0.0022424505429263775,
+      "boundary_sagitta": 0.0005354125236343155,
+      "l2_error_on_polygon": 0.0005526874450598646,
+      "h1_seminorm_error_on_polygon": 0.019432592374616902,
+      "maximum": 0.2500802412213116,
+      "maximum_location": [
+        0.0,
+        0.0
+      ],
+      "torsion_integral": 0.3917610834942261,
+      "mean": 0.1247905006309924,
+      "energy": 0.3917610834942268,
+      "energy_identity_relative_residual": 1.700357291320672e-15,
+      "linear_system_residual_l2": 2.8051755884291152e-15,
+      "l2_error_on_polygon_rate": 2.043458169371401,
+      "h1_seminorm_error_on_polygon_rate": 1.0157600572490784
+    },
+    {
+      "radial_level": 32,
+      "vertices": 3169,
+      "triangles": 6144,
+      "free_dofs": 2977,
+      "hmax": 0.04487676753668422,
+      "polygon_area": 3.1410319508905093,
+      "missing_disk_area": 0.000560702699283766,
+      "boundary_sagitta": 0.00013386209043819708,
+      "l2_error_on_polygon": 0.00013839347949750876,
+      "h1_seminorm_error_on_polygon": 0.00973657666379736,
+      "maximum": 0.25002426579633114,
+      "maximum_location": [
+        0.0,
+        0.0
+      ],
+      "torsion_integral": 0.39246412010936527,
+      "mean": 0.12494750968645778,
+      "energy": 0.3924641201093656,
+      "energy_identity_relative_residual": 8.48655686779045e-16,
+      "linear_system_residual_l2": 5.5407373803887694e-15,
+      "l2_error_on_polygon_rate": 2.0223288752368305,
+      "h1_seminorm_error_on_polygon_rate": 1.009289510627397
+    },
+    {
+      "radial_level": 64,
+      "vertices": 12481,
+      "triangles": 24576,
+      "free_dofs": 12097,
+      "hmax": 0.022531791219303144,
+      "polygon_area": 3.141452472285462,
+      "missing_disk_area": 0.00014018130433113285,
+      "boundary_sagitta": 3.346608259890971e-05,
+      "l2_error_on_polygon": 3.461405185856015e-05,
+      "h1_seminorm_error_on_polygon": 0.00487130654032535,
+      "maximum": 0.25000711545018733,
+      "maximum_location": [
+        0.0,
+        0.0
+      ],
+      "torsion_integral": 0.39264030768348107,
+      "mean": 0.12498686870084282,
+      "energy": 0.39264030768348107,
+      "energy_identity_relative_residual": 0.0,
+      "linear_system_residual_l2": 1.1288084605019752e-14,
+      "l2_error_on_polygon_rate": 2.0114010565210347,
+      "h1_seminorm_error_on_polygon_rate": 1.005129835184917
+    }
+  ]
+}

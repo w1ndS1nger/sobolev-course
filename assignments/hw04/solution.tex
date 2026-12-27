@@ -1,0 +1,98 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业4}
+\author{}
+\date{2026 年 9 月 22 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业4}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+证明 $G_\sigma(x)=(2\pi\sigma^2)^{-n/2}e^{-|x|^2/(2\sigma^2)}$ 在 $\sigma\downarrow0$ 时于 $\mathcal D'(\R^n)$ 中趋于 $\delta_0$。
+\subsection{解答}
+对 $\varphi\in\mathcal D(\R^n)$，令 $x=\sigma y$，
+\[
+\langle G_\sigma,\varphi\rangle=\int_{\R^n}G_1(y)\varphi(\sigma y)\,dy
+\longrightarrow\varphi(0)\int_{\R^n}G_1(y)\,dy=\varphi(0).
+\]
+因 $|G_1(y)\varphi(\sigma y)|\le\|\varphi\|_\infty G_1(y)\in L^1$，上式由控制收敛定理成立。故 $G_\sigma\to\delta_0$。
+\section{第 2 题}
+\subsection{问题}
+证明 $u\mapsto T_u$，$\langle T_u,\varphi\rangle=\int_\Omega u\varphi$，是从 $L^1_{\rm loc}(\Omega)$ 到 $\mathcal D'(\Omega)$ 的线性单射。
+\subsection{解答}
+固定 $u\in L^1_{\rm loc}(\Omega)$。若 $\operatorname{supp}\varphi\subset K\Subset\Omega$，则
+\[
+ |\langle T_u,\varphi\rangle|\le\int_K |u\varphi|\le\|u\|_{L^1(K)}\|\varphi\|_\infty.
+\]
+若 $u=v$ a.e.，则 $\int_\Omega(u-v)\varphi=0$，因而 $T_u$ 与代表元的选取无关。由积分的线性，
+\[
+ \langle T_u,a\varphi+b\psi\rangle
+ =a\langle T_u,\varphi\rangle+b\langle T_u,\psi\rangle.
+\]
+当 $\varphi_j\to0$ 于 $\mathcal D(\Omega)$ 时，取包含各支撑的公共紧集 $K$，则
+\[
+ |\langle T_u,\varphi_j\rangle|\le\|u\|_{L^1(K)}\|\varphi_j\|_\infty\to0.
+\]
+故 $T_u\in\mathcal D'(\Omega)$。
+
+对任意测试函数 $\varphi$，
+\[
+ \langle T_{au+bv},\varphi\rangle=\int_\Omega(au+bv)\varphi
+ =\langle aT_u+bT_v,\varphi\rangle .
+\]
+故 $u\mapsto T_u$ 线性。
+
+设 $T_u=0$，取标准磨光核 $\eta_\varepsilon=\varepsilon^{-n}\eta(\cdot/\varepsilon)$，$\operatorname{supp}\eta\subset B_1$。固定 $u$ 的 Lebesgue 点 $x$。当 $\varepsilon<d(x,\partial\Omega)$ 时，$\eta_\varepsilon(x-\cdot)$ 可作测试函数，故
+\[
+\begin{aligned}
+ |u(x)|&=|u(x)-\langle T_u,\eta_\varepsilon(x-\cdot)\rangle|\\
+ &\le\int_{B_\varepsilon(x)}|u(x)-u(y)|\eta_\varepsilon(x-y)\,dy\\
+ &\le\frac{\|\eta\|_\infty}{\varepsilon^n}
+ \int_{B_\varepsilon(x)}|u(x)-u(y)|\,dy\to0.
+\end{aligned}
+\]
+几乎处处为 Lebesgue 点，故 $u=0$ a.e.，即 $\ker(u\mapsto T_u)=\{0\}$。
+
+\section{第 3 题}
+\subsection{问题}
+求 $u(x)=|x|$ 在 $\R$ 上的二阶分布导数。
+\subsection{解答}
+取 $\varphi\in\mathcal D(\R)$，在 $0$ 两侧分别分部积分，
+\[
+\begin{aligned}
+\langle Du,\varphi\rangle
+&=\int_{-\infty}^0 x\varphi'(x)\,dx-\int_0^\infty x\varphi'(x)\,dx\\
+&=-\int_{-\infty}^0\varphi(x)\,dx+\int_0^\infty\varphi(x)\,dx .
+\end{aligned}
+\]
+故 $Du=\operatorname{sgn}x$。再求一次导数，
+\[
+\langle D^2u,\varphi\rangle
+=\int_{-\infty}^0\varphi'(x)\,dx-\int_0^\infty\varphi'(x)\,dx
+=2\varphi(0).
+\]
+因此 $D^2|x|=2\delta_0$。其中系数 $2=u'(0+)-u'(0-)$。
+\end{document}

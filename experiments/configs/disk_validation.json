@@ -1,0 +1,6 @@
+{
+  "radius": 1.0,
+  "radial_levels": [8, 16, 32, 64],
+  "nodes_per_ring_unit": 6,
+  "output_directory": "experiments/results/disk_validation"
+}

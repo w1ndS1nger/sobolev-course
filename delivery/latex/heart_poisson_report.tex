@@ -1,0 +1,699 @@
+% Run XeLaTeX twice from the project root. Figures and results already exist.
+\documentclass[12pt,a4paper,UTF8,fontset=windows]{ctexart}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref,fancyhdr,enumitem,microtype}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\linespread{1.24}
+\setlist{itemsep=3pt,topsep=5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{爱心区域上的泊松方程}\fancyhead[R]{数学模型、证明与数值方法}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{说明}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\left(#1,#2\right)}
+\newcommand{\grad}{\nabla}
+\newcommand{\Hone}{H_0^1}
+\title{爱心区域上的泊松方程：\\弱解、凹角奇异性与数字孔洞的有限元研究}
+\author{面向数学专业高年级本科生的研究讲义}
+\date{2026年11月16日}
+\begin{document}
+\maketitle
+\begin{abstract}
+本文研究具有顶部凹角及数字形孔洞的二维区域上的零 Dirichlet 泊松方程 $-\Delta u=1$。为使数值结果有可解释的数学基础，先从分部积分建立弱形式，验证能量空间中的存在唯一性，再证明非负性、孔洞比较和尺度律。通过局部扇形的分离变量计算得到指数 $\pi/\alpha$，并用积分说明凹角奇异项可以属于 $H^1$ 而不属于 $H^2$。在固定折线计算域上，推导一次有限元局部矩阵、Galerkin 正交和能量最佳逼近，并证明源项一与齐次边界条件下积分误差等于能量误差的平方。随后从误差泛函导出残差和通量跳跃指标，解释自适应标记。圆盘与 L 形验证支持当前实现；爱心计算显示，整体积分不由角度单独决定，同尺度与等孔洞面积条件下“1314”和“520”的排序可以反转。文中明确区分数学证明、引用的正则性结论与有限网格上的观察，供高年级本科生连续阅读和课堂讨论。
+\end{abstract}
+\noindent\textbf{关键词：}泊松方程；弱解；有限元；凹角奇异性；数字孔洞；自适应加密。
+\tableofcontents
+
+\section{问题、几何与研究思路}\label{sec:model}
+\subsection{由一个边值问题提出的三个问题}
+设 $\Omega_\alpha\subset\R^2$ 是一个有界爱心形开集，$\alpha$ 表示其顶部的内部凹角。我们首先考虑边值问题
+\begin{equation}\label{eq:strong}
+\begin{cases}
+-\Delta u=1,&x\in\Omega_\alpha,\\
+u=0,&x\in\partial\Omega_\alpha,
+\end{cases}
+\qquad
+\Delta=\dfrac{\partial^2}{\partial x_1^2}+\dfrac{\partial^2}{\partial x_2^2}.
+\end{equation}
+右端恒为一，算子也是最常见的拉普拉斯算子，但复杂边界通常使显式解难以获得。更重要的是，边界中的凹角会限制解的光滑程度。因此，困难并不主要来自方程的非线性，而来自几何以及几何与数值近似之间的关系。
+
+本文围绕三个问题展开：如何构造并验证一个数值解；改变顶部凹角后，解的局部行为与整体大小分别怎样变化；在区域内部挖去数字形孔洞后，哪些变化可以用定理解释，哪些需要通过计算研究。我们的思路是先建立弱解与能量框架，再用比较原理和局部角点分析提出可检验的判断，最后构造与这一框架一致的有限元方法。
+
+为统一无孔与有孔情况，记数字笔画占据的开集为 $D$，并令
+\begin{equation}\label{eq:domain}
+G=\Omega_\alpha\setminus\overline D.
+\end{equation}
+无孔时取 $D=\varnothing$。正式研究的方程始终是 $-\Delta u=1$ 于 $G$、$u=0$ 于全部 $\partial G$。这里的“全部”包含外边界和每一条数字笔画的边界。可将其理解为一个无量纲稳态导热模型：区域内均匀产热，所有边缘保持零温。数字不是画在热图上的标签，也不是绝热障碍；若改用 $\partial_nu=0$，将得到另一个数学问题。
+
+\subsection{几何假设与可重复的参数变化}
+本文的具体区域具有分段光滑边界，只有有限个角点，且孔洞与外边界保持正距离。对存在唯一性与弱比较论证，只需相应的有界 Lipschitz 区域假设。区域可以不连通：数字“0”的封闭笔画被挖去后，其内部仍是一个保留的小岛，我们在每个保留分量上求解，并把各分量的积分相加。
+
+顶部内角满足 $\pi<\alpha<2\pi$；上方空白缺口的张角为 $\beta=2\pi-\alpha$。因此，缺口越尖窄，内部角反而越大。角点附近保留两条真正的直线段，而不以小圆弧将它们磨平。其余边界由分段三次 Bézier 曲线连接。连续无孔区域的面积归一化为一，确切控制点与数字笔画的定义见附录\ref{app:geometry}。图\ref{fig:geometry}只说明几何，不表示数值解。
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.50\textwidth]{delivery/latex/figures/heart_angle.png}
+\caption{几何示意：$\alpha$ 从区域内部量取，$\beta=2\pi-\alpha$。顶部保留直边凹角，连续无孔区域面积归一化为一。}\label{fig:geometry}
+\end{figure}
+
+固定面积的目的是减少整体尺寸的影响，却不能保证只改变了一个局部角。在本形状族中，$\alpha$ 改变时，邻近控制点随之移动，随后还进行全局面积归一化。于是，不同角度的区域通常没有包含关系。后文不会仅凭角度大小推断整个解的单调性。
+
+数字采用七段式矩形笔画并集，默认尺度为 $0.25$、笔画厚度参数为 $0.12$，中心为 $(0,-0.10)$。两组数字可以按相同字高和笔画宽度比较，也可以按相同总挖孔面积比较。这两种设计控制的量不同，因而必须分别解释结果。本文保留这一差别，因为它会实际改变数字方案的积分排序。
+
+\subsection{本文使用的量与论证层次}
+未知函数依赖区域，必要时写作 $u_G$。我们用
+\begin{equation}\label{eq:metrics}
+M(G)=\operatorname*{ess\,sup}_{x\in G}u_G(x),\qquad
+T(G)=\int_Gu_G\dd x,\qquad \overline u(G)=\frac{T(G)}{|G|}
+\end{equation}
+分别表示峰值、整体积分与平均值。在本文的具体区域中，解有自然的连续代表，可把 $M$ 理解为通常的最大值。先写本质上确界，是为了不让定义依赖弱解在零测集上的取值。文献中 $u_G$ 常称为扭转函数，$T(G)$ 称为扭转刚度泛函\cite{berg}；这里使用这一数学名称，不由此自动建立多连通截面的完整工程扭转模型。
+
+下文的证明尽量从所需的基本事实出发。对于角点展开等较深的正则性结果，我们明确给出引用范围，而不把分离变量计算当作完整正则性定理。数值部分只使用项目已保存的结果，参数和网格条件与结论同时列出。这样可以区分：已证明的模型性质、为解释这些性质进行的局部推导，以及有限网格上的数值观察。
+
+\section{弱解与能量结构}\label{sec:weak}
+\subsection{分部积分为什么改变了问题的要求}
+如果 $u$ 足够光滑，取光滑测试函数 $v$，并要求 $v$ 在边界为零。方程乘以 $v$ 后积分，再用 Green 公式，得到
+\begin{align}
+\int_G(-\Delta u)v\dd x
+&=\int_G\grad u\cdot\grad v\dd x
+-\int_{\partial G}\partial_nu\,v\dd s\\
+&=\int_G\grad u\cdot\grad v\dd x.
+\end{align}
+边界项消失是因为测试函数的边界值为零，而不是因为法向导数为零。于是方程转化为 $\int_G\grad u\cdot\grad v=\int_Gv$。这个形式只含一阶导数。即使解在角点附近缺乏经典二阶导数，只要一阶导数仍平方可积，积分关系就可能有意义。
+
+为了把这个观察变成定义，需要说明弱导数。若 $u,g_i\in L^2(G)$，且对每个 $\varphi\in C_c^\infty(G)$ 都有
+\[
+\int_Gu\,\partial_i\varphi\dd x=-\int_Gg_i\varphi\dd x,
+\]
+则称 $g_i$ 是 $u$ 的第 $i$ 个弱偏导数，记为 $\partial_i u$。它通过积分关系定义，不要求 $u$ 处处可微。Sobolev 空间 $H^1(G)$ 由函数本身和两个弱偏导数均属于 $L^2(G)$ 的函数组成，范数为
+\[
+\norm{u}_{H^1(G)}^2=\int_G|u|^2\dd x+\int_G|\grad u|^2\dd x.
+\]
+这里 $L^2$ 表示平方可积；最后一项正是导热模型中的能量型量。
+
+\subsection{零边界条件与解空间}
+不能简单地给每个 $H^1$ 函数任意指定边界点值，因为这一空间中的函数首先是按“几乎处处相等”识别的。严谨的零边界空间定义为
+\[
+\Hone(G)=\overline{C_c^\infty(G)}^{\,H^1(G)}.
+\]
+对本文的 Lipschitz 区域，存在连续的边界迹算子，光滑函数的迹就是通常的边界限制；$\Hone(G)$ 正好是零迹函数构成的子空间。因此，可以把它直观地理解为“具有有限能量且边界值为零”的函数空间，但应记住这个说法背后的迹意义。
+
+\begin{definition}[弱解]
+记
+\[
+a_G(w,v)=\int_G\grad w\cdot\grad v\dd x,
+\qquad \ell_G(v)=\int_Gv\dd x.
+\]
+若 $u\in\Hone(G)$ 满足
+\begin{equation}\label{eq:weak}
+a_G(u,v)=\ell_G(v)\qquad\text{对所有 }v\in\Hone(G),
+\end{equation}
+则称 $u$ 为该零 Dirichlet 泊松问题的弱解。
+\end{definition}
+
+弱形式仍然保留了微分方程：若只取紧支撑测试函数，就得到 $-\Delta u=1$ 的分布意义；若弱解后来被证明足够光滑，这个分布等式又恢复为经典方程。因而弱形式并不是随意更换了原问题，而是降低了对解的先验光滑性要求。
+
+\subsection{存在性、唯一性及其条件}
+在有界区域上，零边界函数满足 Poincaré 不等式
+\begin{equation}\label{eq:poincare}
+\norm{v}_{L^2(G)}\le C_P\norm{\grad v}_{L^2(G)},\qquad v\in\Hone(G).
+\end{equation}
+这个不等式在零边界情况下可以直接用微积分说明。取包含 $G$ 的矩形 $Q=(a,b)\times(c,d)$，先令 $v\in C_c^\infty(G)$ 并在矩形中零延拓。对固定的 $y$，
+\[
+v(x,y)=\int_a^x\partial_1v(t,y)\dd t,\qquad
+|v(x,y)|^2\le(b-a)\int_a^b|\partial_1v(t,y)|^2\dd t.
+\]
+再对 $x,y$ 积分，得到 $\norm{v}_{L^2(G)}^2\le(b-a)^2\norm{\partial_1v}_{L^2(G)}^2$，故可取 $C_P=b-a$。最后利用 $C_c^\infty(G)$ 在 $\Hone(G)$ 中的密度把结论延拓。这个证明同时说明了有界性和零边界条件为何重要：积分的起点值为零，矩形宽度又是有限的。
+
+因此 $\norm{v}_a:=\norm{\grad v}_{L^2(G)}$ 在 $\Hone(G)$ 上是范数，并与 $H^1$ 范数等价。常数函数虽然梯度为零，但非零常数不满足全零边界条件，这正是 $\norm{\cdot}_a$ 能成为范数的原因。区域有多个分量时，对每个分量的零迹条件同样排除了常数自由度。
+
+我们引用 Hilbert 空间的 Riesz 表示定理\cite{schoeberl-riesz}：若 $H$ 是实 Hilbert 空间，$L:H\to\R$ 是有界线性泛函，则存在唯一 $z\in H$，使 $L(v)=(z,v)_H$ 对所有 $v\in H$ 成立。此处不证明该泛函分析定理，而逐项验证其假设。
+
+\begin{theorem}[存在唯一弱解]\label{thm:wellposed}
+对本文的有界 Lipschitz 区域 $G$，问题\eqref{eq:weak}存在唯一解 $u\in\Hone(G)$。
+\end{theorem}
+\begin{proof}
+由\eqref{eq:poincare}，$a_G$ 是 $\Hone(G)$ 上的内积，其诱导范数与完备的 $H^1$ 范数等价，所以这也是一个 Hilbert 空间。Cauchy--Schwarz 不等式给出
+\[
+|\ell_G(v)|\le |G|^{1/2}\norm{v}_{L^2(G)}
+\le |G|^{1/2}C_P\norm{v}_a.
+\]
+因此 $\ell_G$ 是关于能量范数的有界线性泛函。Riesz 定理产生唯一的 $u$，使 $\ell_G(v)=a_G(u,v)$，这正是弱形式。
+
+唯一性还可直接看出。若 $u_1,u_2$ 均为解，令 $w=u_1-u_2$，两式相减并取 $v=w$，得 $\int_G|\grad w|^2=0$。Poincaré 不等式随即给出 $\norm{w}_{L^2}=0$，所以两解几乎处处相等。
+\end{proof}
+
+这一证明同时说明了常用 Lax--Milgram 方法在本问题中的含义：双线性型不仅有界，而且 $a_G(v,v)=\norm{v}_a^2$ 控制整个解空间的范数。对称性使我们可以直接用 Riesz 表示；对更一般的非对称强制双线性型，则使用 Lax--Milgram 定理。
+
+\subsection{能量最小化与整体积分}
+定义能量泛函
+\begin{equation}\label{eq:energy}
+J_G(v)=\frac12a_G(v,v)-\ell_G(v),\qquad v\in\Hone(G).
+\end{equation}
+第一项惩罚空间变化，第二项体现源项的作用。若只最小化第一项，会得到零函数；源项则使非零解成为可能。
+
+\begin{proposition}[能量刻画]\label{prop:energy}
+弱解 $u$ 是 $J_G$ 在 $\Hone(G)$ 上的唯一极小点。并且对任意 $v\in\Hone(G)$，
+\begin{equation}\label{eq:energy-gap}
+J_G(v)-J_G(u)=\frac12\norm{\grad(v-u)}_{L^2(G)}^2.
+\end{equation}
+此外，$T(G)=a_G(u,u)$，即
+\begin{equation}\label{eq:torsion-energy}
+\int_Gu\dd x=\int_G|\grad u|^2\dd x.
+\end{equation}
+\end{proposition}
+\begin{proof}
+写 $v=u+w$。展开二次项得到
+\[
+J_G(u+w)-J_G(u)=a_G(u,w)-\ell_G(w)+\tfrac12a_G(w,w).
+\]
+由于 $w\in\Hone(G)$，弱形式使前两项抵消，于是得到\eqref{eq:energy-gap}。右端非负，只在 $w=0$ 时为零，所以 $u$ 是唯一极小点。最后在弱形式中取 $v=u$，便得到\eqref{eq:torsion-energy}。
+\end{proof}
+
+反过来，若 $u$ 是极小点，对每个 $w$ 考察实变量函数 $t\mapsto J_G(u+tw)$，其在零点的导数必须为零，即 $a_G(u,w)-\ell_G(w)=0$。所以能量问题与弱问题完全等价。这一等价关系随后会使有限元具有清楚的几何解释：它在一个较小的函数空间里最小化同一个能量。
+
+\section{比较原理与尺度变化}\label{sec:comparison}
+\subsection{用负部证明非负性}
+在光滑情况下，最大值原理提供了直观判断。为了使论证与弱解框架一致，我们直接使用截断函数。对实函数 $v$ 定义其负部 $v^-:=\max\{-v,0\}$。Sobolev 截断性质保证 $v\in\Hone(G)$ 时 $v^-\in\Hone(G)$，并且几乎处处有
+\[
+\grad v^-=-\boldsymbol 1_{\{v<0\}}\grad v.
+\]
+这可以看作分段线性函数 $t\mapsto\max(-t,0)$ 的链式法则，必要时可用光滑截断逼近来证明。
+
+\begin{proposition}[解非负]\label{prop:positive}
+本问题的弱解满足 $u\ge0$ 几乎处处。其自然的内部连续代表在每个非空分量的内部严格为正。
+\end{proposition}
+\begin{proof}
+取测试函数 $v=u^-$，弱形式变为
+\[
+-\int_G|\grad u^-|^2\dd x=\int_Gu^-\dd x\ge0.
+\]
+左端非正，因此两端只能同时为零。Poincaré 不等式给出 $u^-=0$，即 $u\ge0$。
+
+严格正性可以结合内部正则性和一个局部比较得到。任取内部点 $x_0$，选择闭球 $\overline{B_R(x_0)}\subset G$。圆盘函数 $q(x)=(R^2-|x-x_0|^2)/4$ 满足 $-\Delta q=1$，且球周上为零。差 $u-q$ 调和，球周非负。对其负部重复上述测试，得到 $u\ge q$ 于该球，从而 $u(x_0)\ge R^2/4>0$。这里在内部使用光滑代表；边界角点的正则性不影响这一内部论证。
+\end{proof}
+
+\subsection{挖去零 Dirichlet 孔洞的影响}
+现在固定无孔区域 $\Omega$，令 $G=\Omega\setminus\overline D$。记无孔解为 $u_\Omega$、有孔解为 $u_G$。无孔区域与孔洞的边界均按前述假设分段光滑，因而限制与迹操作有明确意义。
+
+\begin{proposition}[孔洞比较]\label{prop:hole}
+在剩余区域 $G$ 内，有
+\begin{equation}\label{eq:hole-comparison}
+0\le u_G\le u_\Omega.
+\end{equation}
+并且 $M(G)\le M(\Omega)$、$T(G)\le T(\Omega)$。此结论包含保留的独立内部岛。
+\end{proposition}
+\begin{proof}
+非负性已由命题\ref{prop:positive}得到。令 $w=u_\Omega|_G-u_G$。对任意 $v\in\Hone(G)$，将 $v$ 在 $D$ 内零延拓，便得到 $\Hone(\Omega)$ 中的函数。用它测试无孔方程，再减去有孔方程，得到
+\[
+\int_G\grad w\cdot\grad v\dd x=0.
+\]
+在外边界上 $w$ 的迹为零；在孔洞边界上其迹为 $u_\Omega\ge0$。因此 $w^-$ 的全部边界迹为零，允许取 $v=w^-$。于是 $-\int_G|\grad w^-|^2=0$，由 Poincaré 不等式得 $w^-=0$，即 $w\ge0$。若 $G$ 不连通，该测试仍可逐分量进行。
+
+点态比较立即给出本质上确界的比较。对于积分，
+\[
+T(G)=\int_Gu_G\le\int_Gu_\Omega\le\int_\Omega u_\Omega=T(\Omega),
+\]
+其中第二个不等式还使用了 $u_\Omega\ge0$。
+\end{proof}
+
+同样的论证说明，在具有足够规则边界的嵌套区域 $G_1\subset G_2$ 上、相同源项一和全零 Dirichlet 条件下，较小区域的解在共同部分不大于较大区域的解。因此 $M$ 和 $T$ 对域包含单调。但平均值 $T/|G|$ 同时改变分子和分母，不能从这一步直接推出单调性。
+
+必须强调域包含这一条件。不同顶部角度的归一化爱心通常不嵌套；两组不同数字的笔画也通常不嵌套。所以比较原理不能直接回答“角越大是否解越大”或“520 是否总比 1314 小”。对绝热孔洞，上述孔洞边界的非负迹条件也不成立，不能沿用同一证明。
+
+\subsection{整体缩放怎样改变解}
+\begin{proposition}[二维尺度律]\label{prop:scaling}
+对 $s>0$，记 $sG=\{sx:x\in G\}$。相同源项一与全零 Dirichlet 问题的解满足
+\begin{equation}\label{eq:scaling}
+u_{sG}(sx)=s^2u_G(x),\qquad
+M(sG)=s^2M(G),\qquad T(sG)=s^4T(G).
+\end{equation}
+\end{proposition}
+\begin{proof}
+先设 $U(y)=s^2u_G(y/s)$。在光滑情形，$\partial_{y_i}U=s\partial_{x_i}u_G$，二阶求导消去两个尺度因子，故 $-\Delta_yU=1$，边界值也为零。弱解情形可对测试函数作换元得到同一结论，由唯一性知 $U=u_{sG}$。本质上确界随函数振幅乘 $s^2$。最后令 $y=sx$，二维面积元满足 $\dd y=s^2\dd x$，于是
+\[
+T(sG)=\int_{sG}s^2u_G(y/s)\dd y=s^4\int_Gu_G(x)\dd x.
+\]
+\end{proof}
+
+这也解释了为何采用固定无孔区域面积。若一个爱心只是另一个的放大版，即使形状毫无新变化，$T$ 也会按四次幂增长。但固定外面积后，孔洞面积仍会改变实际求解域的面积。因此数字实验中还需要单独说明是否控制挖孔面积。
+
+\section{凹角为什么产生奇异项}\label{sec:corner}
+\subsection{从局部扇形到一个角向边值问题}
+前面的存在性只要求有限能量，没有承诺二阶导数平方可积。凹角正是两者出现差别的典型原因。把一个真正直边角点移到原点，并旋转坐标，使局部区域写成扇形
+\[
+0<r<r_0,\qquad 0<\theta<\alpha.
+\]
+极坐标下的梯度为 $\grad v=e_r\partial_rv+e_\theta r^{-1}\partial_\theta v$。结合极坐标散度公式，得到
+\begin{equation}\label{eq:polar-laplacian}
+\Delta v=\frac1r\partial_r(r\partial_rv)+\frac1{r^2}\partial_{\theta\theta}v
+=\partial_{rr}v+\frac1r\partial_rv+\frac1{r^2}\partial_{\theta\theta}v.
+\end{equation}
+这里的 $r^{-1}$ 与 $r^{-2}$ 系数提示我们，角点附近的行为自然与幂函数有关。
+
+先研究满足两条直边零值条件的局部调和模式，而不是立刻求完整的非齐次解。设
+\begin{equation}\label{eq:corner-mode}
+S(r,\theta)=r^\lambda\Phi(\theta),\qquad\Delta S=0.
+\end{equation}
+逐项求导后，
+\[
+\partial_{rr}S+\frac1r\partial_rS
+=\bigl(\lambda(\lambda-1)+\lambda\bigr)r^{\lambda-2}\Phi
+=\lambda^2r^{\lambda-2}\Phi.
+\]
+再加角向项，便得到 $\Delta S=r^{\lambda-2}(\Phi''+\lambda^2\Phi)$。由于 $r>0$，要求
+\[
+\Phi''+\lambda^2\Phi=0,\qquad\Phi(0)=\Phi(\alpha)=0.
+\]
+对于 $\lambda>0$，一般解是 $A\sin(\lambda\theta)+B\cos(\lambda\theta)$。第一个边界条件迫使 $B=0$；要有非零解，第二个条件要求 $\sin(\lambda\alpha)=0$。因此
+\begin{equation}\label{eq:lambda}
+\lambda_k=\frac{k\pi}{\alpha},\qquad
+\Phi_k(\theta)=\sin\frac{k\pi\theta}{\alpha},\qquad k=1,2,\ldots.
+\end{equation}
+最低正指数是 $\lambda_1=\pi/\alpha$。凹角时 $\alpha>\pi$，故 $0<\lambda_1<1$；例如 $240^\circ$ 对应 $3/4$，$270^\circ$ 对应 $2/3$。同一角向模式还允许径向负指数分支，但这类函数在原点附近不具有有限能量，不能直接作为本问题弱解的局部主项。零指数情况下角向解为一次函数，双端零条件使它只能为零。
+
+\subsection{调和奇异项与源项一并不矛盾}
+上述计算并没有说 $u$ 本身调和。正式模型满足 $-\Delta u=1$，而我们只是在找齐次算子允许的局部模式。一个简单的特解是 $p(x)=-|x|^2/4$，因为 $-\Delta p=1$。于是 $u-p$ 在角点邻域内部调和，但它在两条直边上的迹是 $-p$，一般不为零。因此，不能直接把完整的 $u-p$ 写成唯一一个零边界模式。
+
+正确的理解是：非齐次项及其边界匹配贡献较正则的部分，而齐次算子的角向谱决定可能出现的非光滑幂次。把一个平滑右端换成另一个平滑右端，通常会改变模式的系数，而不会改变由同一局部角度产生的基本谱。要把这种解释升级为解的分解，需要角点正则性定理。
+
+对于多边形的 Dirichlet Laplace 问题、右端属于 $L^2$ 时，Dauge 讲义中的 Theorem L.1/L.2 给出局部扇形与全局多边形分解\cite{dauge}。在孤立直边凹角的邻域，可用截断函数 $\chi$ 写出主要结构
+\begin{equation}\label{eq:corner-expansion}
+u=u_{\rm reg}+c\,\chi(r)r^{\pi/\alpha}\sin\frac{\pi\theta}{\alpha}.
+\end{equation}
+这里 $\chi$ 在角点附近等于一，离开该邻域后为零；$u_{\rm reg}$ 表示该局部问题中较正则的余项。局部化后，在对应定理的条件下可把余项放在 $H^2$ 中。多个角点需要分别加入它们的截断奇异项，不能把一个角点的公式当作任意复杂区域的完整单项展开。Grisvard 专著是这一理论的系统入口\cite{grisvard}，本文的具体展开范围以已检查的讲义定理为依据。
+
+式\eqref{eq:corner-expansion}中的常数 $c$ 不是只由角度决定。它取决于右端、远处边界以及全局匹配。只有在 $c\ne0$ 时，该项才实际限制相应正则性。如果数字孔洞远离顶部，且顶部邻域的两条直边和角度保持不变，允许的基本指数不变，但系数可以改变。这是区分“局部几何控制幂次”和“整体几何控制振幅”的关键。
+
+\subsection{用积分判断\texorpdfstring{$H^1$ 与 $H^2$}{H1 与 H2}}
+\begin{proposition}[凹角模式的可积性]\label{prop:corner-integrability}
+设 $0<\lambda<1$，$S(r,\theta)=r^\lambda\sin(\lambda\theta)$ 定义在角点扇形中。局部截断后的 $S$ 属于 $H^1$，但不属于 $H^2$。因此一个非零的这类奇异项可以具有有限能量，同时具有无界梯度。
+\end{proposition}
+\begin{proof}
+直接计算得到
+\[
+\partial_rS=\lambda r^{\lambda-1}\sin(\lambda\theta),\qquad
+r^{-1}\partial_\theta S=\lambda r^{\lambda-1}\cos(\lambda\theta),
+\]
+所以 $|\grad S|^2=\lambda^2r^{2\lambda-2}$。二维面积元是 $r\dd r\dd\theta$，故原点附近
+\begin{equation}\label{eq:h1-integral}
+\int|\grad S|^2\dd x
+=\alpha\lambda^2\int_0^\varepsilon r^{2\lambda-1}\dd r<\infty
+\qquad(\lambda>0).
+\end{equation}
+函数本身的平方积分也收敛。截断只在远离原点处增加光滑导数，因此不改变这一结论。
+
+二阶导数的幂次为 $r^{\lambda-2}$。更具体地，此调和模式的 Hessian 平方模为
+\[
+|D^2S|^2=2\lambda^2(\lambda-1)^2r^{2\lambda-4}.
+\]
+当 $0<\lambda<1$ 时系数严格为正，所以二阶导数平方积分包含一个正倍数的
+\begin{equation}\label{eq:h2-integral}
+\int_0^\varepsilon r^{2\lambda-3}\dd r,
+\end{equation}
+它发散。因此 $S\notin H^2$。
+\end{proof}
+
+这个论证解释了为何函数本身可趋于零，而梯度却趋于无穷大；“奇异”并不意味着 $u$ 必须无界。还要注意临界情况：若 $\lambda=1$，$r\sin\theta$ 就是线性函数，二阶导数恰好为零。不能忽略前面的系数，把\eqref{eq:h2-integral}机械用于这个多项式例外。
+
+\subsection{从角点理论到应当观察的数值量}
+角度越大，$\pi/\alpha$ 越小，非零奇异项的梯度幂次 $r^{\pi/\alpha-1}$ 越强。但这不是整体峰值或积分单调性的结论。两种区域即使角度不同，系数 $c$、规则部分和函数的高值区也都在变化。
+
+数字笔画还可能引入新的凹角。例如笔画区域的一个凸直角，从剩余求解区域看对应 $270^\circ$ 的内角，可能产生 $2/3$ 型模式。因此，加入数字后的主要网格困难未必位于爱心顶部。
+
+如果记录每张网格上的最大梯度，细化后采样点更接近角点，这个数值可能持续增长。更合理的比较是固定距离处的梯度，或在明确的局部模型下研究幂次和系数。有限半径拟合仍须谨慎：远一点会混入规则部分，近一点又可能受网格内一次插值影响。本文保存的拟合量仅作为诊断，不视为已收敛的渐近指数或系数。
+
+最后，以上分析要求真正的角点。圆滑凹陷没有相同的局部扇形边界；一般尖点可能不满足 Lipschitz 条件；$\alpha\to2\pi$ 的裂纹极限也需要另行处理。几何图上“看起来尖”不足以证明适用\eqref{eq:corner-expansion}。
+\section{有限元离散、最佳逼近与积分误差}\label{sec:fem}
+\subsection{先固定计算域，再讨论离散误差}
+真实曲边区域记为 $G$，计算时将曲线采样为折线，得到多边形区域 $G_h$。一般不能无证明地假设这类爱心折线处处内接于曲边域。我们分别记真实区域上的精确弱解为 $u$，固定多边形 $G_h$ 上的精确弱解为 $u^{(h)}$，有限元解为 $u_h$。上标括号只是提醒前者是改变区域后的精确解，不是一个离散向量。
+
+下面所有 Galerkin 论证都固定同一个 $G_h$，比较 $u^{(h)}$ 与 $u_h$。其中仍有几何误差 $u$ 与 $u^{(h)}$ 的差别，但不同域上的函数需要限制、延拓或域映射才能严格放在同一空间中比较；不能直接把它藏进一个固定域的误差恒等式。若在同一多边形上继续细化，可将下文的 $h$ 理解为当前网格尺度，同时保持 $G_h$ 这个几何标签不变。
+
+设 $\mathcal T_h$ 是 $G_h$ 上的相容三角剖分，相邻三角形只沿完整边或顶点相交。定义
+\[
+V_h=\{v_h\in C^0(\overline{G_h}):v_h|_K\in\mathbb P_1(K)\ \forall K\in\mathcal T_h,
+\quad v_h|_{\partial G_h}=0\}.
+\]
+这里 $\mathbb P_1(K)$ 是一次多项式空间。因为函数连续且单元导数平方可积，$V_h\subset\Hone(G_h)$。一阶导数跨单元可以跳跃；相容性要求的是函数本身连续，而非导数也连续。
+
+\subsection{节点基与局部矩阵}
+对内部节点 $P_j$ 定义节点基函数 $\phi_j$，使 $\phi_j(P_i)=\delta_{ij}$。它在与该节点相邻的三角形上呈一次变化，其他单元上为零。写
+\[
+u_h=\sum_{j\in I}U_j\phi_j,
+\]
+其中 $I$ 表示内部自由节点集合，$U_j$ 就是节点近似值。离散弱形式是
+\begin{equation}\label{eq:discrete}
+a_{G_h}(u_h,v_h)=\ell_{G_h}(v_h),\qquad v_h\in V_h.
+\end{equation}
+取 $v_h=\phi_i$ 后得到 $KU=F$。由于两个基函数只在共享单元时才有重叠，$K$ 是稀疏矩阵。
+
+设三角形 $K$ 的三个顶点 $(x_i,y_i)$ 逆时针排列，面积为 $A_K$。局部重心坐标基函数可写成 $\phi_i=(a_i+b_ix+c_iy)/(2A_K)$，其中循环取 $(i,j,k)$，有 $b_i=y_j-y_k$、$c_i=x_k-x_j$。因此
+\begin{equation}\label{eq:element}
+K^K_{ij}=\int_K\grad\phi_i\cdot\grad\phi_j\dd x
+=\frac{b_ib_j+c_ic_j}{4A_K},\qquad
+F_i^K=\int_K\phi_i\dd x=\frac{A_K}{3}.
+\end{equation}
+第一式使用了局部梯度为常数；第二式使用三个重心坐标对称且总和为一。源项若不恒定，右端则需要相应积分，不能仍统一使用 $A_K/3$。
+
+\begin{example}[单位直角三角形]
+顶点取 $(0,0),(1,0),(0,1)$，则面积为 $1/2$，基函数依次为 $1-x-y,x,y$。于是
+\[
+K^K=\frac12\begin{pmatrix}2&-1&-1\\-1&1&0\\-1&0&1\end{pmatrix},
+\qquad F^K=\frac16\begin{pmatrix}1\\1\\1\end{pmatrix}.
+\]
+矩阵对称，每一行之和为零。这不是错误：局部常数函数梯度为零，局部矩阵本来只是半正定；施加全局零边界条件后，非零常数自由度才被排除。
+\end{example}
+
+装配是把各单元的局部编号映射为全局节点编号，再将共享节点的贡献相加。若把所有节点分成内部 $I$ 和边界 $B$，则
+\[
+K_{II}U_I=F_I-K_{IB}U_B.
+\]
+正式模型 $U_B=0$。非零边界验证问题则必须保留修正项 $-K_{IB}U_B$。求解后，原始装配矩阵的残差只在自由行要求为零，即检查 $(KU-F)_I$；边界行已经由 Dirichlet 条件替代，不应要求原始边界行也满足平衡方程。
+
+\begin{proposition}[内部矩阵正定]\label{prop:spd}
+施加全零 Dirichlet 条件后，$K_{II}$ 是对称正定矩阵。
+\end{proposition}
+\begin{proof}
+对任意非零系数向量 $z$，令 $v_h=\sum_{j\in I}z_j\phi_j$。节点基线性无关，故 $v_h\ne0$。由装配定义，
+\[
+z^TK_{II}z=\int_{G_h}|\grad v_h|^2\dd x>0,
+\]
+最后一步使用零边界空间中的 Poincaré 不等式。矩阵对称性直接来自内积的对称性。
+\end{proof}
+
+\subsection{Galerkin 正交与能量最佳逼近}
+固定 $G_h$ 后，精确解与离散解满足相同右端。记 $e_h=u^{(h)}-u_h$，将两个弱形式相减，得到
+\begin{equation}\label{eq:galerkin}
+a_{G_h}(e_h,v_h)=0\qquad\text{对所有 }v_h\in V_h.
+\end{equation}
+这称为 Galerkin 正交：误差在能量内积下垂直于整个离散空间。它不是节点误差为零，也不是通常的 $L^2$ 正交。
+
+\begin{proposition}[能量最佳逼近]\label{prop:best}
+在同一个固定多边形域上，精确装配的相容 Galerkin 解满足
+\begin{equation}\label{eq:best}
+\norm{u^{(h)}-u_h}_a=\min_{v_h\in V_h}\norm{u^{(h)}-v_h}_a,
+\qquad\norm{v}_a^2=a_{G_h}(v,v).
+\end{equation}
+\end{proposition}
+\begin{proof}
+对任意 $v_h\in V_h$，写
+\[
+u^{(h)}-v_h=e_h+(u_h-v_h).
+\]
+后一个括号属于 $V_h$，所以\eqref{eq:galerkin}使交叉内积为零。展开平方得到
+\[
+\norm{u^{(h)}-v_h}_a^2=\norm{e_h}_a^2+\norm{u_h-v_h}_a^2\ge\norm{e_h}_a^2.
+\]
+取 $v_h=u_h$ 时等号成立，因此得到最小值结论。
+\end{proof}
+
+这个结论把求解误差转化为逼近能力的问题：只要能构造一个足够接近精确解的分片一次函数，有限元解在能量范数下至少同样好。对于形状规则的三角网格，若精确解属于 $H^2$，标准插值估计\cite{schoeberl-error}给出
+\[
+\norm{u^{(h)}-I_hu^{(h)}}_a\le C h_{\max}|u^{(h)}|_{H^2},
+\]
+这里 $h_{\max}$ 是最大单元直径，形状规则意味着三角形不退化为极细长的形状。结合最佳逼近即可得到光滑解的一阶能量误差。
+
+有凹角时，非零奇异项通常不属于 $H^2$。角点理论在对应条件下给出较弱的分数阶正则性 $H^{1+s}$，其中任意 $s<\lambda_1$ 可用；有多个角点时受相关最小指数限制。这里的分数阶可理解为：一阶导数具有某种不足一个完整额外导数的平滑程度。借助适用于这些空间的逼近或准插值估计，可得准均匀网格上 $O(h_{\max}^s)$ 的能量误差。这里引用的是标准正则性与逼近结论，本文不证明分数阶空间的完整理论。关键含义是：局部奇异性降低了均匀网格所能利用的全局光滑程度，而局部加密试图恢复更有效的逼近。
+
+\subsection{积分误差为什么等于能量误差的平方}
+整体积分不仅是一个方便的指标，在这个特别的源项下还有精确的误差关系。为避免混淆，记
+\[
+\mathcal T(v)=\int_{G_h}v\dd x,
+\]
+这是同一固定域上的线性泛函，而不是把不同区域的 $T$ 混在一起。
+
+\begin{proposition}[固定域上的积分误差恒等式]\label{prop:torsion-gap}
+设精确解 $u^{(h)}$ 与相容 Galerkin 解 $u_h$ 定义在同一固定域 $G_h$，右端均为一，边界条件均为零，并采用精确双线性型与载荷积分。则
+\begin{equation}\label{eq:torsion-gap}
+\mathcal T(u^{(h)})-\mathcal T(u_h)
+=\norm{\grad(u^{(h)}-u_h)}_{L^2(G_h)}^2\ge0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+令 $e_h=u^{(h)}-u_h\in\Hone(G_h)$。精确弱形式可用 $e_h$ 测试，故
+\[
+\mathcal T(e_h)=a_{G_h}(u^{(h)},e_h)
+=a_{G_h}(e_h,e_h)+a_{G_h}(u_h,e_h).
+\]
+因为 $u_h\in V_h$，Galerkin 正交和对称性使最后一项为零，于是得到\eqref{eq:torsion-gap}。
+
+也可从能量恒等式理解：精确与离散解分别满足 $\mathcal T(u^{(h)})=a(u^{(h)},u^{(h)})$ 和 $\mathcal T(u_h)=a(u_h,u_h)$，再用正交分解消去交叉项，得到相同结果。
+\end{proof}
+
+因此，在固定域和这些假设下，Galerkin 近似低估该积分。若进一步采用嵌套空间 $V_h\subset V_{h'}$，最佳逼近误差不增，所以离散积分随空间丰富而不减。非嵌套重剖分没有这一直接推论；区域改变时更不能直接使用它。
+
+尤其不能把\eqref{eq:torsion-gap}写成真实曲边域的 $T(G)$ 减去多边形上的离散积分等于纯有限元能量误差。两者之间还包含几何变化。同样，它不适用于后文 $f=0$、非零外边界的 L 形制造解算例。精确积分、相容空间和共同的零边界条件，是这个简洁恒等式成立的实质前提。
+\section{残差指标与自适应加密}\label{sec:adaptive}
+\subsection{从误差方程找到未满足的条件}
+最佳逼近解释了方法为何合理，但其中含有未知精确解，不能直接告诉程序该细化哪块单元。后验指标的目标是从已计算的 $u_h$ 中提取误差信息。仍固定多边形域，暂把右端写成一般的 $f$，定义残差泛函
+\[
+R(v)=\int_{G_h}fv\dd x-\int_{G_h}\grad u_h\cdot\grad v\dd x,
+\qquad v\in\Hone(G_h).
+\]
+由于精确解满足弱形式，$R(v)=a_{G_h}(e_h,v)$；由于离散方程成立，$R(v_h)=0$ 对所有 $v_h\in V_h$ 成立。这两点把残差和误差连接起来。
+
+对每个单元作分部积分。记 $n_K$ 是单元外法向，则
+\[
+\int_K\grad u_h\cdot\grad v
+=-\int_K\Delta u_h\,v+\int_{\partial K}(\grad u_h\cdot n_K)v.
+\]
+外边界上的 $v$ 为零；内部边 $e=\partial K\cap\partial L$ 会收到两个单元的贡献。定义外法向之和形式的通量跳跃
+\[
+J_e=\grad u_h|_K\cdot n_K+\grad u_h|_L\cdot n_L.
+\]
+因为两法向相反，若真实通量连续，这个和应为零。汇总后得到
+\begin{equation}\label{eq:residual-representation}
+R(v)=\sum_{K\in\mathcal T_h}\int_K(f+\Delta u_h)v\dd x
+-\sum_{e\text{ 为内部边}}\int_eJ_ev\dd s.
+\end{equation}
+在这个跳跃定义下，内部边项前面是负号。虽然随后指标取平方而不受符号影响，但残差恒等式本身必须保持一致。
+
+一次有限元在单元内梯度为常数，故 $\Delta u_h=0$。这不意味着它已经满足泊松方程：正式问题的单元残差仍为 $f=1$，而跨边梯度跳跃提供另一部分误差信号。在 L 形调和验证中 $f=0$，单元源项贡献才为零。
+
+\subsection{权重为什么是单元尺寸和边长}
+仅把残差平方积分相加还缺少尺度信息。一个很小单元上的同样残差，与一个大单元上的影响不应相同。以下说明常见权重的来源，而不在本文重建后验分析的全部技术细节。
+
+利用 $R(v_h)=0$，可在\eqref{eq:residual-representation}中把 $v$ 换成 $v-\Pi_hv$，其中 $\Pi_hv$ 是一个局部准插值函数。它不要求粗糙的 $v$ 在节点有明确点值，而是从邻域平均信息构造，所以与前面的节点插值 $I_h$ 区分。形状规则网格上的局部估计形如
+\[
+\norm{v-\Pi_hv}_{L^2(K)}\le C h_K\norm{\grad v}_{L^2(\omega_K)},\qquad
+\norm{v-\Pi_hv}_{L^2(e)}\le C h_e^{1/2}\norm{\grad v}_{L^2(\omega_e)}.
+\]
+$\omega_K,\omega_e$ 是有限个邻接单元组成的邻域。这些准插值与迹估计的作用是把函数误差换成梯度，并带出对应的长度因子，具体论证可参见公开有限元讲义\cite{schoeberl-residual}。
+
+代入残差式，再用 Cauchy--Schwarz 不等式，就自然出现 $h_K\norm{f+\Delta u_h}_{L^2(K)}$ 和 $h_e^{1/2}\norm{J_e}_{L^2(e)}$。由此定义本项目的单元指标
+\begin{equation}\label{eq:indicator}
+\eta_K^2=h_K^2\norm{f+\Delta u_h}_{L^2(K)}^2
++\frac12\sum_{e\subset\partial K\cap G_h}h_e\norm{J_e}_{L^2(e)}^2,
+\qquad\eta^2=\sum_K\eta_K^2.
+\end{equation}
+每条内部边属于两个单元，系数 $1/2$ 使全局相加时每条边计一次。标准可靠性分析在适当假设下可建立 $\norm{e_h}_a\le C\eta$，但常数、边界数据处理及几何近似都需要单独说明。本文实现中 $\eta$ 用于指导细化，没有给出可计算的认证上界。非零 Dirichlet 制造解的指标还未包含边界迹振荡，不能把它解释为完整的可靠误差界。
+
+\subsection{标记与循环}
+如果把所有单元均匀细化，角点附近误差会降低，但远处已经足够平滑的区域也会增加大量自由度。Dörfler 标记思想\cite{dorfler}是选择一组贡献较大的单元 $\mathcal M$，使
+\begin{equation}\label{eq:marking}
+\sum_{K\in\mathcal M}\eta_K^2\ge\vartheta\sum_{K\in\mathcal T_h}\eta_K^2,
+\qquad 0<\vartheta<1.
+\end{equation}
+本项目取 $\vartheta=0.5$，按 $\eta_K^2$ 从大到小累加，达到一半总量后停止标记。一个可以直接实现的流程如下。
+
+\begin{quote}
+\textbf{输入：}固定有效几何、初始受约束网格、标记参数与停止条件。\par
+\textbf{循环：}
+\begin{enumerate}[leftmargin=2em]
+\item 装配局部矩阵与载荷，施加 Dirichlet 数据，求解自由节点。
+\item 检查自由行代数残差，计算 $M,T$ 与各单元的 $\eta_K^2$。
+\item 若目标量稳定或达到设定预算，保存当前结果并停止。
+\item 依据\eqref{eq:marking}标记；细化这些单元，并完成邻域相容性与质量控制。
+\item 在新的网格上重新装配和求解。
+\end{enumerate}
+\textbf{输出：}解场、几何与网格参数、指标及加密前后的对照。
+\end{quote}
+
+这是一种具体的数值策略，而不是自动继承了某篇收敛论文的全部结论。受约束网格程序可能为改善三角形质量额外细化邻域；曲边采样若同时改变，又引入几何变化。因此本文用解析算例、敏感性检查和目标量复算来评价当前实现。
+\section{数值验证与爱心区域的计算结果}\label{sec:results}
+\subsection{圆盘解析解：先验证光滑情况}
+半径为 $R$ 的圆盘与源项均旋转不变，由唯一性可知解径向对称，写成 $u(r)$。极坐标方程化为
+\[
+-\left(u''+\frac1ru'\right)=1,
+\qquad (ru')'=-r.
+\]
+积分得 $ru'=-r^2/2+C$。如果 $C\ne0$，则 $u'$ 含 $C/r$，其能量在圆心附近发散，因此有限能量要求 $C=0$。再次积分并用 $u(R)=0$，得到
+\begin{equation}\label{eq:disk-exact}
+u(r)=\frac{R^2-r^2}{4},\qquad M=\frac{R^2}{4},\qquad
+T=2\pi\int_0^R\frac{R^2-r^2}{4}r\dd r=\frac{\pi R^4}{8}.
+\end{equation}
+这个推导同时检验了前面的尺度律。
+
+取 $R=1$，四级网格计算中，最细一级有 $12097$ 个自由度，$L^2$ 误差约为 $3.4614\times10^{-5}$，$H^1$ 半范数误差约为 $4.8713\times10^{-3}$，末两级的观测阶分别为 $2.011$ 与 $1.005$。图\ref{fig:disk-errors}展示实际保存的误差。另有线性调和函数补丁检验，其最大节点误差约为 $2.66\times10^{-15}$，用于检查装配和非零边界处理。
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.64\textwidth]{delivery/latex/figures/disk_errors.png}
+\caption{圆盘验证的实际计算结果。误差以圆盘解析解为参照，在内接多边形上积分；未包括圆弧与弦之间的缺失区域。}\label{fig:disk-errors}
+\end{figure}
+
+这里的计算域是内接多边形，因此观测误差包含几何变化与有限元离散的组合影响，并非固定精确圆域上的纯 Galerkin 误差。最细解的最大值约为 $0.250007115$，略高于精确圆盘的 $0.25$，也不能据此否定连续域比较原理，因为参与比较的一方是离散近似。
+
+\subsection{L 形制造解：检验奇异性与局部加密}
+取 $[-1,1]^2$ 去掉第四象限，在原点形成 $3\pi/2$ 凹角。使用已知函数
+\[
+u(r,\theta)=r^{2/3}\sin(2\theta/3),\qquad0<\theta<3\pi/2.
+\]
+它调和，所以右端为 $f=0$；外边界取此函数的解析迹，一般不为零。这个算例只用于验证奇异性处理，不能与正式爱心的 $f=1$、全零边界混淆，也不满足命题\ref{prop:torsion-gap}的假设。
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrr}\toprule
+网格策略&内部自由度&$\norm{\grad(u-u_h)}_{L^2}$\\\midrule
+均匀加密&14711&0.02864448\\
+自适应加密&932&0.02789468\\\bottomrule
+\end{tabular}
+\caption{L 形域实际计算结果：两种策略达到相近的能量半范数误差。}\label{tab:l-domain}
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.64\textwidth]{delivery/latex/figures/corner_errors.png}
+\caption{L 形制造解的误差与自由度关系。自适应将更多单元放在原点附近；图示为有限次数加密结果，不是渐近最优性的证明。}\label{fig:corner-errors}
+\end{figure}
+
+误差计算本身也进行了检查。原点相邻三角形上的奇异积分采用局部递归分割后的复合求积，初始网格的递归深度从十增到十四时，$H^1$ 半范数误差变化约 $3.57\times10^{-7}$。其他单元仍采用有限阶求积。因此表\ref{tab:l-domain}给出的是经敏感性检查的数值误差，而非符号积分的精确值。可以据此说自适应在该算例中明显节省自由度，但不能外推为任意目标量和任意几何中的最优保证。
+
+\subsection{无孔角度扫描：局部变尖不等于整体积分增加}
+正式爱心采用连续无孔区域面积一、每段三次曲线采样 $128$ 个小段。主扫描使用较粗网格，再对关键比较作细化复核。表\ref{tab:angles}给出无孔情况的较细参考结果；第三列为三角形面积上限从 $1.5\times10^{-4}$ 降到 $3.75\times10^{-5}$ 时积分的变化。
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrr}\toprule
+内部角 $\alpha$&较细网格 $T$&网格加密引起的 $|\Delta T|$\\\midrule
+$210^\circ$&0.03167457&$1.19\times10^{-5}$\\
+$240^\circ$&0.03173885&$1.75\times10^{-5}$\\
+$270^\circ$&0.03156191&$3.08\times10^{-5}$\\
+$300^\circ$&0.03125447&$4.81\times10^{-5}$\\\bottomrule
+\end{tabular}
+\caption{指定爱心形状族的无孔积分。加密变化不是认证误差界，显示位数也不等于保证有效位数。}\label{tab:angles}
+\end{table}
+
+从 $210^\circ$ 到 $240^\circ$，积分略增，之后下降；这一排序在配对细化后保持。它是当前形状族中的非单调数值观察，与角点指数减小没有矛盾。指数描述的是靠近角点的局部幂次，积分还受到规则部分、系数和全域形状的影响。
+
+边界采样检查也显示，固定三角形面积目标下，$64$、$128$、$256$ 段的 $240^\circ$ 无孔积分分别约为 $0.03171470$、$0.03172132$、$0.03172085$。改变边界采样会同时改变后续剖分，故不能把这三个数的差全部解释成纯几何误差。
+
+\subsection{数字孔洞：比较条件改变排序}
+固定 $\alpha=240^\circ$、数字中心 $(0,-0.10)$。表\ref{tab:digits}比较默认同尺度数字，以及将“520”缩小到与“1314”相同孔洞面积的情况。所有积分均包含保留的内部岛。
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrr}\toprule
+情况&孔洞面积&较细网格 $T$\\\midrule
+无孔&0&0.03173885\\
+1314，同尺度 $s=0.25$&0.050175&0.00817839\\
+520，同尺度 $s=0.25$&0.063300&0.00765772\\
+520，等孔面积&0.050175&0.00887283\\\bottomrule
+\end{tabular}
+\caption{数字排序依赖比较条件。三角形面积上限为 $3.75\times10^{-5}$；等面积 520 的尺度约为 $0.2225778$。}\label{tab:digits}
+\end{table}
+
+同尺度时“520”的积分更小，而等孔面积时排序反转。两种排序经加密复核保持，说明孔洞面积与空间布局需要分开讨论。这个结论依赖当前七段式字形、位置和无孔区域，不能解释成某一数字天然比另一数字影响更大。小孔拓扑渐近理论可作为进一步研究位置敏感性的入口\cite{guillaume}，但有限尺寸数字不能直接当成一个无穷小孔。
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{delivery/latex/figures/three_fields.png}
+\caption{$240^\circ$ 爱心上的实际 P1 有限元解。三幅图共用色标，白色笔画为孔洞，0 内部岛保留。此图来自面积上限 $0.0006$ 的主扫描网格，比表\ref{tab:digits}的参考网格粗。}\label{fig:three-fields}
+\end{figure}
+
+图\ref{fig:three-fields}显示，零温笔画不仅降低整体幅值，还改变高值区的分布。应先检查共用色标，再比较颜色；若每张图独立自动缩放，颜色亮度不能直接代表不同方案的绝对大小。图中的平滑着色也不表示单元梯度连续，更不证明角点已经完全解析。
+
+\subsection{三类误差与交互网页的定位}
+应区分几何近似误差、PDE 离散误差和线性求解误差。前者来自曲线折线化或阶梯边界；第二类来自有限维空间或差分模板；第三类来自离散线性系统没有被精确求解。小代数残差只控制第三类，能量一致性也不能消除前两类。
+
+项目的交互网页与有限元程序使用同一连续几何定义，但采用均匀网格五点差分。区域外和孔洞内节点设零，在活跃节点上求解
+\[
+4U_{ij}-U_{i-1,j}-U_{i+1,j}-U_{i,j-1}-U_{i,j+1}=h^2.
+\]
+网页默认网格参数 $300$，最高 $480$，共轭梯度相对代数容差为 $10^{-8}$。指定数字案例中，默认网页积分比细 FEM 参考高约 $4.7\%$--$5.3\%$，加密到 $480$ 后约为 $3.1\%$--$3.3\%$。这是记录案例的跨方法差异，不是所有输入的误差界。网页适合探索参数与空间分布；要支持细小的方案排序，仍需回到可追踪的贴边网格与加密检查。
+\section{结论与进一步问题}\label{sec:conclusion}
+这个例子的主要困难来自几何，而不是方程的代数复杂性。弱形式把二阶方程放入有限能量空间，使凹角情况下的存在唯一性仍然清楚；能量原理又为有限元提供了最佳逼近结构。在固定计算域、源项一、零边界和精确 Galerkin 条件下，积分误差具有能量误差平方的特殊表达式。这一结构说明，整体量与局部误差之间存在可推导的联系，而不是只能依赖热图直觉。
+
+局部角点分析则给出另一层信息：角度控制允许的幂次，其他边界与源项控制实际系数。由此可以理解为什么梯度可能无界，却仍有唯一有限能量解；也可以理解为什么局部更尖不自动意味着整体积分更大。对零 Dirichlet 孔洞，比较原理给出明确的下降方向；对不相互包含的不同数字，排序必须连同比较条件一起讨论。
+
+现有计算完成了光滑与奇异算例验证，并对代表性角度、孔洞尺度和位置作了扫描。它仍没有给出整个参数空间上的单调性定理，也没有认证的目标量误差界。进一步可固定顶部局部几何，系统研究远处孔洞如何改变奇异系数；或针对 $T$ 而非全局能量设计目标量误差控制。开展这些研究前，应先完善局部系数提取与误差分离，而不能直接把目前有限半径的拟合值当作精确渐近参数。
+
+\appendix
+\section{可复现的几何定义}\label{app:geometry}
+未归一化的爱心锚点为 $P=(0,0.45)$、$R=(1,0.30)$、$B=(0,-1)$。设 $\beta=2\pi-\alpha$，$d=(\sin(\beta/2),\cos(\beta/2))$，$Q=P+0.25d$。右半边依次由直线段 $P\to Q$、控制点 $(Q,Q+0.4d,R+(0,0.35),R)$ 的三次 Bézier 段，以及控制点 $(R,R+(0,-0.5),B+(0.35,0.35),B)$ 的三次段组成。三次曲线的定义为
+\[
+C(t)=(1-t)^3C_0+3(1-t)^2tC_1+3(1-t)t^2C_2+t^3C_3,
+\quad0\le t\le1.
+\]
+将右半边关于纵轴镜像闭合。接点切向连续，但不要求参数速度或曲率连续；底部保持 $90^\circ$ 凸角。由 Green 公式 $A=\tfrac12|\oint(x\dd y-y\dd x)|$ 计算连续面积，再将所有坐标乘 $A^{-1/2}$。每段三次曲线的面积积分用四点 Gauss 公式，对该多项式被积函数在浮点舍入范围内精确。三次段默认采样为 $128$ 个小段，折线不再次缩放。
+
+七段数字中，水平笔画中心位于 $y=0.5,0,-0.5$，横向范围 $[0,0.6]$；垂直笔画中心位于 $x=0,0.6$，纵向范围为 $[-0.5,0]$ 或 $[0,0.5]$。笔画厚度为 $t$，相邻数字起点横向间距为 $0.85$。将所需矩形取并集，按实际并集包围盒居中，整体乘 $s$，再平移到 $(x_0,y_0)$。这一定义不依赖系统字体。
+
+默认 $s=0.25$、$t=0.12$、$(x_0,y_0)=(0,-0.10)$。数字“0”内岛保留，所以默认“520”有两个求解分量，“1314”有一个。等孔洞面积比较通过整体缩放完成：$s_{520}=0.25\sqrt{0.050175/0.0633}$。孔洞触及外轮廓时拒绝计算，本文不研究这一接触引起的拓扑变化。
+
+\section{符号与计算来源}\label{app:symbols}
+\begin{center}
+\begin{tabular}{p{.25\textwidth}p{.66\textwidth}}\toprule
+符号&含义\\\midrule
+$\Omega_\alpha,D,G$&无孔爱心、数字笔画、实际求解区域\\
+$\alpha,\beta$&顶部内部角与空白缺口角，和为 $2\pi$\\
+$u,u^{(h)},u_h$&真实域精确解、折线域精确解、有限元解\\
+$G_h,\mathcal T_h,V_h$&折线计算域、三角网格、零边界 P1 空间\\
+$a_G,\ell_G,J_G$&能量双线性型、源项泛函、能量泛函\\
+$M,T,\overline u$&峰值、解的积分、平均值\\
+$\lambda_k,c,\chi$&角点指数、奇异项系数、局部截断函数\\
+$K,F,U$&装配刚度矩阵、载荷向量、节点值向量\\
+$J_e,\eta_K,\vartheta$&边通量跳跃、单元残差指标、标记比例\\\bottomrule
+\end{tabular}
+\end{center}
+
+正文不重新运行实验，数据来自项目当前保存的配置与结果：
+\begin{itemize}
+\item 圆盘验证：\par{\small\path{experiments/results/disk_validation/metrics.json}}
+\item L 形验证：\par{\small\path{experiments/results/corner_validation/metrics.json}}
+\item 爱心计算：\par{\small\path{experiments/results/research/metrics.json}}
+\end{itemize}
+其中包含 $21$ 个主扫描案例、$18$ 条网格对照、$3$ 条边界采样检查和 $5$ 步爱心自适应记录。图\ref{fig:three-fields}由主扫描保存场生成，而表\ref{tab:angles}、\ref{tab:digits}使用较细复核数据。代码使用 NumPy、SciPy、Triangle 与 Shapely；具体版本保存在结果文件中。
+
+\section{文献使用范围与制作说明}\label{app:sources}
+本文的存在性、有限元正交和比较论证已在正文给出必要推导；其中 Riesz 表示定理、插值与准插值性质作为已有理论使用。Schöberl 公开讲义的 Riesz 章节、有限元误差章节与残差章节已检查相应陈述和论证\cite{schoeberl-riesz,schoeberl-error,schoeberl-residual}。残差式采用本文明确的双外法向跳跃约定，符号由逐单元分部积分自行核对。
+
+角点分解依据 Dauge 讲义中已检查的 Theorem L.1/L.2 及相关公式，未宣称逐页精读全讲义。Grisvard 的出版商章节导言与书目已核验，未获取完整章节。Dörfler 论文核验到摘要及书目，未阅读完整证明；van den Berg--Bucur 核验到预印本摘要页；Guillaume--Sid Idris 核验到出版商摘要与卷期信息，未获取全文。因此后两项在本文作为术语和研究方向的入口，不用未检查的精确常数支持数值断言。
+
+正文由 AI 辅助组织、推导整理和排版，并经另一代理检查数学公式、数据对应与适用条件；这不是正式同行评审，也不等于人工逐篇全文核验。写作流程参考 Scientific Agent Skills 工具文献\cite{skills}，该引用仅说明软件与程序性写作辅助的来源，不作为任何数学定理的依据。
+
+\begin{thebibliography}{99}
+\bibitem{grisvard} P. Grisvard. \emph{Elliptic Problems in Nonsmooth Domains}. 原版1985；SIAM再版，第4章，pp.182--248，在线页面2012。
+\href{https://doi.org/10.1137/1.9781611972030.ch4}{doi:10.1137/1.9781611972030.ch4}.
+\bibitem{dauge} M. Dauge. \emph{Initiation into corner singularities}. University of Padova minicourse, July 2--6, 2018.
+\href{https://events.math.unipd.it/minicorsi/sites/default/files/2017/DaugeCorso.pdf}{公开讲义 PDF}（网址含2017，封面日期为2018）.
+\bibitem{dorfler} W. Dörfler. A Convergent Adaptive Algorithm for Poisson's Equation. \emph{SIAM Journal on Numerical Analysis}, 33(3):1106--1124, 1996.
+\href{https://doi.org/10.1137/0733054}{doi:10.1137/0733054}.
+\bibitem{berg} M. van den Berg, D. Bucur. On the torsion function with Robin or Dirichlet boundary conditions, 2013.
+\href{https://arxiv.org/abs/1305.2137}{arXiv:1305.2137}; \href{https://doi.org/10.1016/j.jfa.2013.07.007}{doi:10.1016/j.jfa.2013.07.007}.
+\bibitem{guillaume} Ph. Guillaume, K. Sid Idris. The Topological Asymptotic Expansion for the Dirichlet Problem. \emph{SIAM Journal on Control and Optimization}, 41(4):1042--1072, 2002.
+\href{https://doi.org/10.1137/S0363012901384193}{doi:10.1137/S0363012901384193}.
+\bibitem{schoeberl-riesz} J. Schöberl. \emph{Interactive Finite Elements}, Chapter 9: Riesz Representation Theorem.
+\href{https://jschoeberl.github.io/iFEM/abstracttheory/RieszRepresentation.html}{公开在线讲义}，访问于2026-11-16.
+\bibitem{schoeberl-error} J. Schöberl. \emph{Interactive Finite Elements}, Chapter 24: Error analysis.
+\href{https://jschoeberl.github.io/iFEM/FEM/erroranalysis.html}{公开在线讲义}，访问于2026-11-16.
+\bibitem{schoeberl-residual} J. Schöberl. \emph{Interactive Finite Elements}, Chapter 27: Residual error estimates.
+\href{https://jschoeberl.github.io/iFEM/aposteriori/residualEE.html}{公开在线讲义}，访问于2026-11-16.
+\bibitem{skills} T. Kassis, V. Agarwal, Y. He, D. Patel, A. M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065, 2026.
+\href{https://doi.org/10.48550/arXiv.2609.00065}{doi:10.48550/arXiv.2609.00065}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,138 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\title{作业1}
+\author{}
+\date{2026 年 9 月 8 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业1 第 1 题}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+介绍 Navier--Stokes 方程的发展历史与应用，并讨论 OpenAI 相关工作的主要结果、证明思路及争议。
+\subsection{解答}
+\subsubsection{数学模型与基本问题}
+设流体为常密度不可压缩 Newtonian 流体，将密度归一化。速度 $u(x,t)\in\R^n$、压强 $p(x,t)\in\R$ 满足
+\begin{equation}\label{eq:ns}
+\begin{cases}
+\partial_tu+(u\cdot\nabla)u-\nu\Delta u+\nabla p=f,\\
+\nabla\cdot u=0,\\
+u(x,0)=u_0(x),
+\end{cases}
+\end{equation}
+其中 $\nu>0$ 为运动黏度，$f$ 为单位质量外力，且
+$((u\cdot\nabla)u)_i=\sum_{j=1}^nu_j\partial_ju_i$。
+沿质点轨道 $X'=u(X,t)$，
+\[
+ \frac{d}{dt}u(X(t),t)=(\partial_tu+(u\cdot\nabla)u)(X(t),t).
+\]
+故第一式给出质点的加速度。令 $\nu=0$ 得 Euler 方程。
+
+三维存在性与光滑性问题研究：光滑散度为零的初值是否产生全时间光滑解，或者是否存在有限时间奇点。Leray--Hopf 弱解的存在性并未给出解的光滑性。低正则性解的非唯一性也不蕴含光滑初值在有限时间内形成奇点。
+
+\subsubsection{能量关系与 Sobolev 空间}
+设解足够光滑，并具有足够的空间衰减，或满足周期、齐次无滑移边界条件。将方程与 $u$ 作 $L^2$ 内积，利用 $\nabla\cdot u=0$ 得
+\[
+\int (u\cdot\nabla)u\cdot u\,dx
+=\frac12\int u\cdot\nabla |u|^2\,dx=0,
+\qquad \int\nabla p\cdot u\,dx=0.
+\]
+分部积分给出
+\begin{equation}\label{eq:energy}
+\frac12\frac{d}{dt}\|u(t)\|_2^2+\nu\|\nabla u(t)\|_2^2
+=\int f\cdot u\,dx.
+\end{equation}
+特别地，若 $f=0$，
+\[
+ \|u(t)\|_2^2+2\nu\int_0^t\|\nabla u(s)\|_2^2\,ds=\|u_0\|_2^2.
+\]
+对 Leray--Hopf 弱解相应地有能量不等式，故在有限时间内
+\[
+u\in L^\infty(0,T;L^2(\Omega)^n)\cap L^2(0,T;H^1(\Omega)^n),
+\]
+无滑移边界时使用 $H_0^1$。全空间中也常用 $L^2$ 控制与梯度的齐次 Sobolev 控制表达。单凭动能估计无法控制速度的上确界。例如在 $\R^3$ 中取非零的 $\phi\in C_c^\infty(\R^3)$，令 $v_\lambda(x)=\lambda^{3/2}\phi(\lambda x)$。换元 $y=\lambda x$ 得
+\[
+\|v_\lambda\|_2^2=\int_{\R^3}\lambda^3|\phi(\lambda x)|^2\,dx=\|\phi\|_2^2,
+\qquad \|v_\lambda\|_\infty=\lambda^{3/2}\|\phi\|_\infty\to\infty .
+\]
+
+\subsubsection{发展历史与应用}
+Euler 在十八世纪建立无黏流体方程。十九世纪 Navier 与 Stokes 的工作将黏性作用纳入模型。1934 年，Leray 建立三维全局有限能量弱解理论。Hopf 随后将弱解理论推广到有边界的区域。二维情形已有全局正则性结论。
+
+1982 年，Caffarelli--Kohn--Nirenberg 的部分正则性理论表明，适当弱解的奇异集具有零的一维抛物 Hausdorff 测度。这仍允许孤立奇点，不能推出处处正则。2000 年，Clay Mathematics Institute 将存在性与光滑性列为 Millennium Prize Problem。
+
+例如计算绕翼流动时，求出速度和压强后，可在翼面上积分应力求升力及阻力。管道流动中则常关心给定压降下的流量。
+
+\subsubsection{OpenAI 公布的结果及其范围}
+OpenAI 于 2026 年 9 月 8 日公布论文 \emph{Finite Time Blowup for Navier--Stokes} 及 Lean 形式化。其 Theorem 1.1 声称：对每个 $\nu>0$，存在
+\[
+f\in C_c^\infty(\R^3\times(0,\infty);\R^3)
+\]
+及在 $\R^3\times[0,1)$ 上光滑的解 $(u,p)$，满足 $u(\cdot,0)=0$，空间支撑统一包含在某个紧集 $K$ 内，并且
+\begin{equation}\label{eq:blowup}
+\sup_{0\le t<1}\|u(t)\|_{L^2}<\infty,
+\qquad \limsup_{t\uparrow1}\|u(t)\|_{L^\infty}=\infty.
+\end{equation}
+论文进一步排除同初值、同外力下全局光滑且能量一致有界的解。紧支撑构造还给出周期版本。
+
+定理中的外力 $f$ 随构造选取。Fefferman 的问题 C、D 允许这样的光滑外力，零初值与紧支撑外力也满足相应的衰减条件。问题 A、B 则规定 $f=0$，故上述构造并未排除这两种情形的全局正则性。
+
+截至 2026 年 12 月 8 日，OpenAI 官方声称解决 C、D，并表示不申领奖金。Clay 问题页面仍标记为 Active。
+
+\subsubsection{涡核尺度与光滑外力}
+给定 $(u,p)$，令
+\[
+f=\partial_tu+(u\cdot\nabla)u-\nu\Delta u+\nabla p.
+\]
+当 $t\uparrow1$ 时，须使右端各项的奇异部分相消，且 $f$ 能光滑延拓至 $t=1$。按论文第 2、3 节，把旋转伸展的涡核接到外部流场时，过渡环带内会产生奇异的残差。加入角向均值为零的振荡 $w$，仍可利用
+\[
+ \overline w=0,\qquad \overline{w\otimes w}\ne0
+\]
+（横线表示角向平均），通过对流项抵消残差应力。余项还需逐阶修正，才能使 $f$ 光滑延拓。
+
+令 $\tau=1-t$。论文第 2.1 节给出的主导尺度为
+\[
+\ell_r\asymp\tau^{1/2},\qquad
+\ell_z\asymp\tau^{1/2-h},\qquad
+|u_\theta^{(0)}|,|u_z^{(0)}|\asymp\tau^{-1/2-h},
+\quad 0<h<\frac1{100}.
+\]
+涡核体积约为 $\tau^{3/2-h}$，因而主导能量尺度为
+\[
+\tau^{-1-2h}\tau^{3/2-h}=\tau^{1/2-3h}\longrightarrow0.
+\]
+由于 $1/2-3h>0$，涡核的主导动能趋于零，而速度峰值以快于 $\tau^{-1/2}$ 的速率增长，属于 Type II 尺度。
+
+\subsubsection{异议与后续研究}
+Bastounis、Circelli、Hansen 针对 OpenAI 正文与特定版本 Lean 代码之间的对应关系提出了具体异议。
+\begin{enumerate}
+\item 正文 Lemma 8.6、式 (8.19) 使用 $m+4$ 阶输入导数控制 $m$ 阶输出，而所比较的 Lean 估计使用 $m+5$ 阶。较弱的后者不能直接认证前者更强的导数损失界。
+\item 正文式 (10.19) 与所比较的 Lean 压力通量界包含不同控制量。Lean 路线使用 $L^2$ Riesz 变换与 Sobolev 嵌入，正文路线涉及 $L^{3/2}$ 有界性，二者的论证并非逐项翻译。
+\end{enumerate}
+上述比较限于提交 \texttt{f9e8bc5}。以第一处差异为例，若后续估计只有 $m+4$ 阶导数的先验界，就还须说明如何控制多出的一阶导数。该差异本身并不否定最终命题。
+
+Constantin、Ignatova、Vicol 研究了满足特定各向异性 Type II 界与精确轴对称内核条件的解。在增加空间实解析外力及相应控制后证明正则性。这限制了该类构造向解析外力或零外力情形的推广，并非对光滑非解析外力构造的直接反驳。
+
+Lei、Ren 于 2026 年 11 月 30 日提交后续预印本，提出光滑外力下有限时间爆破的自足简化证明，使用新的外部流匹配与修正机制。
+\end{document}

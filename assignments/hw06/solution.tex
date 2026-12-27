@@ -1,0 +1,123 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业6}
+\author{}
+\date{2026 年 10 月 13 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业6}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+构造 $f\in\bigcap_{1\le p<\infty} L^p(0,1)$ 使 $f\notin L^\infty(0,1)$。
+\subsection{解答}
+令 $t=-\log x$，取 $f(x)=-\log x$，则对任意有限的 $p\ge1$，
+\[
+\|f\|_p^p=\int_0^1(-\log x)^p\,dx
+=\int_0^\infty t^pe^{-t}\,dt=\Gamma(p+1).
+\]
+但 $|\{f>M\}|=e^{-M}>0$（$M>0$），故 $f\notin L^\infty$。
+\section{第 2 题}
+\subsection{问题}
+设 $u(x)=(1-|x|)_+$，其中 $a_+=\max(a,0)$。计算 $k$ 次卷积 $u^{*k}$。
+\subsection{解答}
+取 $a=\mathbf1_{[0,1]}$，则
+\[
+ a*a(x)=|[0,1]\cap[x-1,x]|=x_+-2(x-1)_++(x-2)_+=u(x-1).
+\]
+故 $u^{*k}(x)=a^{*(2k)}(x+k)$。由卷积定义，
+$a^{*(N+1)}(x)=\int_{x-1}^x a^{*N}(t)\,dt$，且
+\[
+\int_{x-1}^{x}\frac{(t-j)_+^{N-1}}{(N-1)!}\,dt
+=\frac{(x-j)_+^N-(x-j-1)_+^N}{N!}.
+\]
+第二项的指标平移一位后，$(x-j)_+^N/N!$ 的系数为
+$(-1)^j[\binom Nj+\binom N{j-1}]=(-1)^j\binom{N+1}j$，其中越界的二项式系数取零。归纳得
+\[
+a^{*N}(x)=\frac1{(N-1)!}\sum_{j=0}^N(-1)^j\binom Nj(x-j)_+^{N-1}.
+\]
+取 $N=2k$ 并将 $x$ 换成 $x+k$，得
+\[
+u^{*k}(x)=\frac1{(2k-1)!}\sum_{j=0}^{2k}(-1)^j\binom{2k}{j}(x+k-j)_+^{2k-1}.
+\]
+特别地，令 $r=|x|$，
+\[
+(u*u)(x)=\begin{cases}2/3-r^2+r^3/2,&r\le1,\\(2-r)^3/6,&1<r\le2,\\0,&r>2.\end{cases}
+\]
+\begin{center}\includegraphics[width=.81\linewidth]{spline.pdf}\\
+\small 图 1\quad 前四次卷积的积分均为一，支撑扩大为 $[-k,k]$。\end{center}
+\section{第 3 题}
+\subsection{问题}
+若 $f\in L^p(\R^n)$、$g\in L^{p'}(\R^n)$，$1\le p\le\infty$，证明 $f*g$ 有界且一致连续。
+\subsection{解答}
+由交换律可设 $p<\infty$。记 $\tau_h f(x)=f(x+h)$，由 Hölder 不等式，
+\[
+\begin{aligned}
+ \|f*g\|_\infty&\le\|f\|_p\|g\|_{p'},\\
+ \|\tau_h(f*g)-f*g\|_\infty
+ &=\|(\tau_h f-f)*g\|_\infty\le\|\tau_h f-f\|_p\|g\|_{p'}\to0.
+\end{aligned}
+\]
+因 $p<\infty$，对任意 $\varepsilon>0$，取 $v\in C_c^\infty$ 使 $\|v-f\|_p<\varepsilon$，则
+\[
+ \|\tau_h f-f\|_p
+ \le\|\tau_h(f-v)\|_p+\|\tau_h v-v\|_p+\|v-f\|_p
+ \le 2\varepsilon+\|\tau_h v-v\|_p .
+\]
+当 $|h|\le1$ 时，$\tau_hv-v$ 有公共紧支撑且一致趋于零，故 $\limsup_{h\to0}\|\tau_h f-f\|_p\le2\varepsilon$。令 $\varepsilon\downarrow0$，得 $\|\tau_h(f*g)-f*g\|_\infty\to0$。
+\newpage
+\section{第 4 题}
+\subsection{问题}
+构造恰属 $L^{3/2}(\R)$ 而不属于任何更高指数空间的函数，研究其二次和三次卷积。
+\subsection{解答}
+取 $f(x)=\mathbf1_{(0,e^{-1})}(x)x^{-2/3}/\log(1/x)$，区间外定义为零。令 $t=\log(1/x)$，则
+\[
+\int f^p=\int_1^\infty e^{(2p/3-1)t}t^{-p}\,dt .
+\]
+$p=3/2$ 时积分为 $2$，$p>3/2$ 时发散。由 $2/(3/2)-1=1/3$，Young 不等式给出 $f*f\in L^3$。取 $0<x<e^{-1}$，在 $\int_0^x f(y)f(x-y)\,dy$ 中令 $y=xt$，
+\[
+(f*f)(x)=x^{-1/3}\int_0^1
+ \frac{[t(1-t)]^{-2/3}}{(L-\log t)(L-\log(1-t))}\,dt,
+ \qquad L=\log(1/x).
+\]
+在 $1/4\le t\le3/4$ 上，两个分母因子均不超过 $L+\log4$，故
+\[
+ (f*f)(x)\ge\frac{c x^{-1/3}}{(L+\log4)^2}.
+\]
+对 $q>3$，令 $s=\log(1/x)$，有
+\[
+ \int_0^{e^{-1}}(f*f)^q\,dx
+ \ge c_q\int_1^\infty\frac{e^{(q/3-1)s}}{(s+\log4)^{2q}}\,ds=\infty .
+\]
+因此 $f*f$ 无界，且不属于任何 $L^q$（$q>3$）。
+
+因 $1/3+2/3=1$，由第 3 题，
+\[
+ \|f^{*3}\|_\infty\le\|f*f\|_3\|f\|_{3/2}\le\|f\|_{3/2}^3,\qquad
+ \|\tau_h f^{*3}-f^{*3}\|_\infty
+ \le\|f*f\|_3\|\tau_h f-f\|_{3/2}\to0 .
+\]
+故 $f^{*3}$ 有界且一致连续。
+\end{document}

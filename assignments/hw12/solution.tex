@@ -1,0 +1,85 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业12}
+\author{}
+\date{2026 年 11 月 24 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业12}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+设 $x,y\in\R^2$，$u$ 在线段 $[x,y]$ 的邻域内为 $C^m$ 函数。求 $f(t)=u(tx+(1-t)y)$ 的 $j$ 阶导数，$1\le j\le m$。
+\subsection{解答}
+记 $h=x-y$，$z_t=y+th$。由链式法则，对 $|\alpha|<m$，
+\[
+ \frac{d}{dt}D^\alpha u(z_t)
+ =h_1D^{\alpha+e_1}u(z_t)+h_2D^{\alpha+e_2}u(z_t).
+\]
+因 $\partial_1,\partial_2$ 可交换，归纳得
+\[
+\begin{aligned}
+ f^{(j)}(t)&=\big[(h_1\partial_1+h_2\partial_2)^j u\big](z_t)\\
+ &=\sum_{k=0}^j\binom jk h_1^kh_2^{j-k}\partial_1^k\partial_2^{j-k}u(z_t)
+ =\sum_{|\alpha|=j}\frac{j!}{\alpha!}h^\alpha D^\alpha u(z_t).
+\end{aligned}
+\]
+由一元 Taylor 公式，
+\[
+ f(1)=\sum_{j=0}^{m-1}\frac{f^{(j)}(0)}{j!}
+ +\frac1{(m-1)!}\int_0^1(1-t)^{m-1} f^{(m)}(t)\,dt .
+\]
+代入 $z_0=y,z_1=x$，由 $\frac{m!}{(m-1)!\alpha!}=\frac m{\alpha!}$ 得引理 4.15 中的展开
+\[
+u(x)=\sum_{|\alpha|<m}\frac{h^\alpha}{\alpha!}D^\alpha u(y)
++m\sum_{|\alpha|=m}\frac{h^\alpha}{\alpha!}
+\int_0^1(1-t)^{m-1}D^\alpha u(z_t)\,dt.
+\]
+\newpage
+\section{第 2 题}
+\subsection{问题}
+取 $m=1,n=3$，计算并绘制 $F(p)=\||x|^{m-n}\|_{L^{p'}(B(0,1))}$，其中 $1/p+1/p'=1$。
+\subsection{解答}
+记 $q=p'$。当 $1<p<\infty$ 时，
+\[
+ F(p)^q=\int_{B_1}|x|^{-2q}\,dx=4\pi\int_0^1r^{2-2q}\,dr.
+\]
+故 $F(p)<\infty\iff 3-2q=(p-3)/(p-1)>0$。$p=3$ 时恰为对数发散。当 $p=1$ 时，$|x|^{-2}$ 在原点的任一邻域内本质无界。当 $p=\infty$ 时，$q=1$，$F(\infty)=4\pi\int_0^1dr=4\pi$。故
+\[
+F(p)=\begin{cases}
++\infty,&1\le p\le3,\\
+\left(\dfrac{4\pi(p-1)}{p-3}\right)^{(p-1)/p},&3<p<\infty,\\
+4\pi,&p=\infty.
+\end{cases}
+\]
+\begin{center}\includegraphics[width=.85\linewidth]{norm.pdf}\\
+\small 图 1\quad 有限分支的半对数图。竖线为临界指数，横虚线为极限。\end{center}
+图中 $F$ 在 $p=3$ 右侧发散，随后下降到 $4\pi$ 以下。为确定转折点，令 $G(q)=\log F(p)=q^{-1}\log(4\pi/(3-2q))$。则
+\[
+ q^2G'(q)=\frac{2q}{3-2q}-\log\frac{4\pi}{3-2q},\qquad
+ (q^2G'(q))'=\frac{4q}{(3-2q)^2}>0.
+\]
+在 $q=1$ 时 $q^2G'(q)=2-\log(4\pi)<0$，而当 $q\uparrow3/2$ 时它趋于 $+\infty$，故只有一个零点。由于 $q=p/(p-1)$ 随 $p$ 递减，$F$ 先降后升，最后从下方趋于 $4\pi$。
+\end{document}

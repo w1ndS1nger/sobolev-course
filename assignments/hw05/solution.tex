@@ -1,0 +1,100 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业5}
+\author{}
+\date{2026 年 9 月 29 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业5}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+设 $a,b\ge0$，$1<p<\infty$，$q=p/(p-1)$。证明 $ab\le a^p/p+b^q/q$。
+\subsection{解答}
+(1) 由加权 AM--GM 不等式，
+\[a^p/p+b^q/q\ge (a^p)^{1/p}(b^q)^{1/q}=ab.\]
+(2) 固定 $b$，令 $F(t)=bt-t^p/p$。由 $F'(t)=b-t^{p-1}$ 知 $F$ 在 $t_*=b^{q-1}$ 处取最大值，故
+\[
+ab-\frac{a^p}{p}=F(a)\le F(t_*)=b^q-\frac{b^q}{p}=\frac{b^q}{q}.
+\]
+(3) 在 $[0,a]\times[0,b]$ 内画曲线 $y=x^{p-1}$，其反函数为 $x=y^{q-1}$。曲线下方的竖截线长为 $\min\{b,x^{p-1}\}$，上方的横截线长为 $\min\{a,y^{q-1}\}$。故
+\[
+ ab=\int_0^a\min\{b,x^{p-1}\}\,dx+\int_0^b\min\{a,y^{q-1}\}\,dy,
+\]
+去掉两处截断得
+\[
+ab\le\int_0^a x^{p-1}\,dx+\int_0^b y^{q-1}\,dy=\frac{a^p}p+\frac{b^q}q.
+\]
+由 (2) 知等号当且仅当 $a=b^{q-1}$，即 $a^p=b^q$。
+\section{第 2 题}
+\subsection{问题}
+在 $B=B(0,1)\subset\R^n$ 上构造 $u,v,w\in L^2(B)$，使 $\int_B uvw=+\infty$。
+\subsection{解答}
+令 $u=v=w=|x|^{-\gamma}$。由极坐标积分，$u\in L^2(B)$ 且 $u^3\notin L^1(B)$ 等价于
+\[
+2\gamma<n\le3\gamma,\qquad\text{即}\qquad n/3\le\gamma<n/2.
+\]
+取 $\gamma=n/3$，则
+\[
+\|u\|_2^2=|S^{n-1}|\int_0^1 r^{n/3-1}\,dr<\infty,\qquad
+\int_B uvw=|S^{n-1}|\int_0^1\frac{dr}{r}=+\infty .
+\]
+
+\newpage
+\section{第 3 题}
+\subsection{问题}
+给定 $\alpha,\beta\in\R$，求使 $x^\alpha|\log x|^\beta\in L^p(0,1)$ 的 $p$。
+\subsection{解答}
+当 $0<p<\infty$ 时，令 $t=-\log x$，则
+\[
+\int_0^1x^{\alpha p}|\log x|^{\beta p}\,dx
+=\int_0^\infty e^{-(1+\alpha p)t}t^{\beta p}\,dt.
+\]
+$t=0$ 附近须有 $\beta p>-1$。记 $c=1+\alpha p$，则
+\[
+ e^{-ct}t^{\beta p}=\exp\big(t(-c+\beta p\,\log t/t)\big).
+\]
+当 $c>0$ 时，充分大的 $t$ 上右端不超过 $e^{-ct/2}$，当 $c<0$ 时则趋于无穷。若 $c=0$，$\int_1^\infty t^{\beta p}\,dt$ 收敛又要求 $\beta p<-1$，与零点条件矛盾。故充要条件为
+\[
+\boxed{\alpha p>-1,\qquad \beta p>-1.}
+\]
+$p=\infty$ 时，$e^{-\alpha t}t^\beta$ 在 $(0,\infty)$ 上有界当且仅当 $\alpha>0,\ \beta\ge0$ 或 $\alpha=\beta=0$。
+\section{第 4 题}
+\subsection{问题}
+设 $0<p<1$，$q=p/(p-1)<0$，$f\ge0$，$0<g<\infty$ 几乎处处，且 $\int f^p<\infty$，$0<\int g^q<\infty$。证明 $\int fg\ge(\int f^p)^{1/p}(\int g^q)^{1/q}$。
+\subsection{解答}
+取共轭指数 $1/p$ 与 $1/(1-p)$。由 Hölder 不等式，
+\[
+\begin{aligned}
+ \int f^p&=\int(fg)^p g^{-p}\\
+ &\le\left(\int fg\right)^p\left(\int g^{-p/(1-p)}\right)^{1-p}
+ =\left(\int fg\right)^p\left(\int g^q\right)^{1-p}.
+\end{aligned}
+\]
+因 $0<\int g^q<\infty$ 且 $1/q=-(1-p)/p$，得
+\[
+ \int fg\ge\left(\int f^p\right)^{1/p}\left(\int g^q\right)^{1/q}.
+\]
+\end{document}

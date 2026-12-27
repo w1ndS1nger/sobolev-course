@@ -1,0 +1,98 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业8}
+\author{}
+\date{2026 年 10 月 27 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业8}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 2 题}
+\subsection{问题}
+证明 Hilbert 空间及 $L^p$ 空间（$1<p<\infty$）中弱收敛加范数收敛等价于强收敛。
+\subsection{解答}
+设 $u_j\rightharpoonup u$ 且 $\|u_j\|\to\|u\|$。在 Hilbert 空间中，由 $(u_j,u)\to(u,u)$ 得
+\[
+\|u_j-u\|^2=\|u_j\|^2+\|u\|^2-2\operatorname{Re}(u_j,u)\longrightarrow0.
+\]
+设 $1<p<\infty$， $\|v\|_p,\|w\|_p\le1$，$\|v-w\|_p\ge\varepsilon>0$。令
+\[
+ S=|v|^p+|w|^p,\qquad E=\{|v-w|^p\ge\varepsilon^p S/4\}.
+\]
+由 $\int_{E^c}|v-w|^p\le(\varepsilon^p/4)\int_{E^c}S$，得
+\[
+ 2^{p-1}\int_E S\ge\int_E|v-w|^p
+ \ge\varepsilon^p-\frac{\varepsilon^p}4\int_{E^c}S\ge\frac{\varepsilon^p}2.
+\]
+在紧集
+\[
+|a|^p+|b|^p=1,\qquad |a-b|^p\ge\varepsilon^p/4
+\]
+上由严格凸性，$1/2-|(a+b)/2|^p$ 有正下界 $c$。在 $E\cap\{S>0\}$ 上取 $(a,b)=S^{-1/p}(v,w)$，再乘以 $S$，得
+\[
+\frac S2-\left|\frac{v+w}{2}\right|^p\ge cS.
+\]
+左端在 $E$ 外也非负。积分得 $\|(v+w)/2\|_p^p\le1-c2^{-p}\varepsilon^p$，其中 $c$ 仅依赖于 $p,\varepsilon$。
+
+若 $u\ne0$，令 $w_j=u_j/\|u_j\|_p$，$w=u/\|u\|_p$，略去有限个零项。由 $w_j\rightharpoonup w$ 及范数的弱下半连续性，
+\[
+1=\|w\|_p\le\liminf_j\|(w_j+w)/2\|_p\le\limsup_j\|(w_j+w)/2\|_p\le1.
+\]
+由一致凸性，$\|w_j-w\|_p\to0$。由 $u_j=\|u_j\|_p w_j$ 得 $u_j\to u$。若 $u=0$，结论即为范数收敛的假设。逆向由三角不等式和连续线性泛函的有界性得到。
+\newpage
+\section{第 3 题}
+\subsection{问题}
+刻画 $L^\infty(0,1)$ 的连续对偶，并说明 $L^1$ 是否给出全部泛函。
+\subsection{解答}
+给定 $L\in(L^\infty)^*$，令 $\nu(E)=L(\mathbf1_E)$。则 $\nu$ 有限可加且在零测集上消失。对任意有限可测分割 $(E_i)$，取 $|c_i|=1$ 使
+\[
+ \sum_i|\nu(E_i)|=L\left(\sum_i c_i\mathbf1_{E_i}\right)\le\|L\|.
+\]
+取上确界得 $\|\nu\|_{ba}\le\|L\|$。反之给定这样的有界变差有限可加测度，令
+\[
+ L\left(\sum_i a_i\mathbf1_{E_i}\right)=\sum_i a_i\nu(E_i),\qquad
+ |L(v)|\le\|v\|_\infty\|\nu\|_{ba}.
+\]
+若 $v=\sum_i a_i\mathbf1_{E_i}=\sum_j b_j\mathbf1_{F_j}$ a.e.，在 $a_i\ne b_j$ 时 $E_i\cap F_j$ 为零测集，故
+\[
+ \sum_i a_i\nu(E_i)=\sum_{i,j}a_i\nu(E_i\cap F_j)
+ =\sum_{i,j}b_j\nu(E_i\cap F_j)=\sum_j b_j\nu(F_j).
+\]
+故 $L$ 良定义。在公共加细上，$L(av+bw)=aL(v)+bL(w)$。取简单函数 $v_k\to v$ 于 $L^\infty$，则
+\[
+ |L(v_k)-L(v_l)|\le\|\nu\|_{ba}\|v_k-v_l\|_\infty\to0.
+\]
+令 $L(v)=\lim_k L(v_k)$。若另一列简单函数 $w_k\to v$ 于 $L^\infty$，则
+\[
+ |L(v_k)-L(w_k)|\le\|\nu\|_{ba}\big(\|v_k-v\|_\infty+\|w_k-v\|_\infty\big)\to0 .
+\]
+故延拓唯一且 $\|L\|\le\|\nu\|_{ba}$。由 $L(\mathbf1_E)=\nu(E)$ 得 $\|L\|=\|\nu\|_{ba}$，即 $(L^\infty)^*\cong ba$。
+
+在 $C[0,1]$ 上取 $L(v)=v(0)$，由 Hahn--Banach 定理延拓到 $L^\infty$。若能用 $g\in L^1$ 表示，取 $v_j=(1-jx)_+$，则
+\[
+ 1=L(v_j)=\int_0^{1/j}(1-jx)g(x)\,dx\to0,
+\]
+矛盾。
+\end{document}

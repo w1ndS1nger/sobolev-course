@@ -1,0 +1,91 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业13}
+\author{}
+\date{2026 年 12 月 1 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业13 第 2 题}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 2 题}
+\subsection{问题}
+结合偏微分方程的研究实例，讨论 Sobolev 空间的发展及其与谱 Barron 空间的联系。
+\subsection{解答}
+\subsubsection{从弱解到流体方程的正则性}
+20 世纪 30 年代 Leray 研究流体方程的有限能量弱解，Sobolev 引入广义导数并研究嵌入。对流体方程，能量估计直接给出的是 $L^2$ 范数和梯度的时空积分界。当速度集中在体积趋于零的区域内时，局部动能可以趋于零而速度峰值发散。
+
+以 $\partial_tu+(u\cdot\nabla)u-\nu\Delta u+\nabla P=f$、$\nabla\cdot u=0$ 为例，OpenAI 的论文中定理 1.1 提出三维零初值、可选择光滑紧支撑外力下的有限时间爆破构造。若 $\tau=1-t$，其涡核径向、轴向和速度尺度分别为 $\tau^{1/2}$、$\tau^{1/2-h}$、$\tau^{-1/2-h}$，其中 $0<h<1/100$。局部动能量级为
+\[
+(\tau^{-1/2-h})^2(\tau^{1/2})^2\tau^{1/2-h}=\tau^{1/2-3h}\to0 .
+\]
+该估计仅涉及速度的大小与涡核体积。外力的光滑性还要求控制拼接残差的各阶导数。Bastounis 等指出，一处正文估计用到 $m+4$ 阶导数，所比较的 Lean 估计用到 $m+5$ 阶。若只有 $m+4$ 阶先验界，后一估计不能推出前者。
+
+Barron 以 Fourier 变换的矩度量浅层网络的逼近误差。比较 Sobolev 正则性和谱 Barron 正则性，涉及加权 $L^2$ 与加权 $L^1$ 范数的关系。
+\subsubsection{Sobolev 正则性与谱 Barron 范数}
+记 $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$，$N_s(f)=\int_{\R^d}\langle\xi\rangle^s|\widehat f(\xi)|\,d\xi$。设 $s\ge0$，$a>s+d/2$。由 Cauchy--Schwarz 不等式，
+\[
+ \begin{aligned}
+ N_s(f)&\le\|\langle\xi\rangle^a\widehat f\|_2
+ \left(\int_{\R^d}\langle\xi\rangle^{-2(a-s)}\,d\xi\right)^{1/2}\\
+ &\le C\|f\|_{H^a}
+ \left(1+\int_1^\infty r^{d-1-2(a-s)}\,dr\right)^{1/2}<\infty.
+ \end{aligned}
+\]
+临界情形 $a=s+d/2$，取
+\[
+ \widehat f(\xi)=\mathbf1_{\{|\xi|>e\}}\frac{|\xi|^{-s-d}}{\log|\xi|}.
+\]
+则
+\[
+ \|f\|_{H^a}^2\asymp\int_e^\infty\frac{dr}{r(\log r)^2}<\infty,\qquad
+ N_s(f)\asymp\int_e^\infty\frac{dr}{r\log r}=\infty.
+\]
+因此一般不能将条件 $a>s+d/2$ 放宽为等号。
+
+\subsubsection{单位圆盘上的径向数据}
+设 $D=B_1(0)\subset\R^2$，$N_{s,D}(f)=\inf_{F|_D=f} N_s(F)$。对径向 $f$，$N_{0,D}(f)<\infty$，考虑
+\[
+ (1-\Delta)u=f\quad\text{于 }D,\qquad u|_{\partial D}=0 .
+\]
+任取 $N_0(F)<\infty$ 的延拓。记 $R_\theta$ 为旋转角 $\theta$ 的矩阵，令
+\[
+ F_0(x)=\frac1{2\pi}\int_0^{2\pi}F(R_\theta x)\,d\theta,\qquad
+ \widehat v(\xi)=\langle\xi\rangle^{-2}\widehat F_0(\xi).
+\]
+由旋转不变性，$F_0|_D=f$，$N_2(v)=N_0(F_0)\le N_0(F)$。Fourier 反演给出 $v\in C^2$，且 $v$ 径向。因此 $v|_{\partial D}=b$ 为常数，
+$|b|\le(2\pi)^{-2}N_0(F)$。
+
+令 $\omega_t=(\cos t,\sin t)$，
+\[
+ h(x)=\frac{\int_0^{2\pi} e^{x\cdot\omega_t}\,dt}
+ {\int_0^{2\pi}e^{\cos t}\,dt}.
+\]
+由 $\Delta e^{x\cdot\omega_t}=e^{x\cdot\omega_t}$ 及旋转不变性，$(1-\Delta)h=0$，$h|_{\partial D}=1$。取 $\chi\in C_c^\infty(\R^2)$ 在 $\overline D$ 的邻域中等于一，令 $U=v-b\chi h$。则 $u=U|_D$ 满足方程及边界条件。任意两解之差 $w$ 满足 $\int_D(|w|^2+|\nabla w|^2)=0$，故 $u$ 唯一。于是
+\[
+ N_{2,D}(u)\le N_2(U)\le N_2(v)+|b|N_2(\chi h)
+ \le\big(1+(2\pi)^{-2}N_2(\chi h)\big)N_0(F).
+\]
+对所有延拓取下确界得 $N_{2,D}(u)\le C N_{0,D}(f)$。非径向数据的边界值一般非常数，相应的边界修正估计尚未证明。
+\end{document}

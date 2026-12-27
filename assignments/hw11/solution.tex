@@ -1,0 +1,132 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业11}
+\author{}
+\date{2026 年 11 月 17 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业11}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+设 $D\subset\R^2$ 为矩形，$K(x,y)=e^{-|x-y|^2/L^2}$，$L>0$。证明它可以作为相关核，并讨论协方差矩阵的分解及局部化。
+\subsection{解答}
+\subsubsection{正定性与随机场}
+若 $\xi\sim N(0,2L^{-2}I_2)$，则其特征函数给出 $K(x,y)=\mathbb E e^{i\xi\cdot(x-y)}$。任取采样点 $x_j$，令 $C_{ij}=K(x_i,x_j)$，则
+\[
+a^*Ca=\mathbb E\left|\sum_j a_j e^{-i\xi\cdot x_j}\right|^2\ge0.
+\]
+若各点互异且 $a^*Ca=0$，由连续性及 Gaussian 密度处处正，指数和恒为零。取 $v$ 避开有限个超平面 $(x_i-x_j)^\perp$（$i\ne j$），令 $\xi=tv$，在 $t=0$ 求导得
+\[
+ \sum_{j=1}^N a_j(v\cdot x_j)^k=0,\quad k=0,\ldots,N-1.
+\]
+这是 Vandermonde 方程组，故 $a=0$。
+
+取与 $\xi$ 独立的 $\Theta\sim U[0,2\pi]$，令 $X(x)=\sqrt2\cos(\xi\cdot x+\Theta)$。对 $\Theta$ 先积分，
+\[
+ \mathbb EX(x)=0,\qquad \mathbb EX(x)X(y)=\mathbb E\cos(\xi\cdot(x-y))=K(x,y).
+\]
+$K(x,x)=1$，故 $K$ 是相关核。若要求 Gaussian 场，可对各有限点集取相容的 $N(0,C)$，再用 Kolmogorov 扩张定理。
+\subsubsection{矩阵分解与单位分解}
+设 $C=Q\Lambda Q^\top$。对 $Z\sim N(0,I)$ 令 $V=Q\Lambda^{1/2}Z$，则
+\[
+ \mathbb E(VV^\top)=Q\Lambda^{1/2}\mathbb E(ZZ^\top)\Lambda^{1/2}Q^\top=C.
+\]
+当采样点互异时，$\Lambda$ 的对角元均为正，故
+\[
+ \operatorname{Cov}(C^{-1/2}V)=C^{-1/2}CC^{-1/2}=I .
+\]
+若取网格点 $(s_i,t_j)$，则
+\[
+ C_{(i,j),(k,l)}
+ =e^{-(s_i-s_k)^2/L^2}e^{-(t_j-t_l)^2/L^2}
+ =(C_1)_{ik}(C_2)_{jl}.
+\]
+故 $C=C_1\otimes C_2$。若 $C_1v=\lambda v$，$C_2w=\mu w$，则
+$C(v\otimes w)=(C_1v)\otimes(C_2w)=\lambda\mu(v\otimes w)$。
+
+取 $\overline D$ 的有限开覆盖 $\{U_j\}$ 及从属的光滑单位分解 $\{\eta_j\}$。由 $\sum_j\eta_j=1$ 得 $\sum_j\eta_j^2>0$。令 $\psi_j=\eta_j/(\sum_k\eta_k^2)^{1/2}$，则 $\sum_j\psi_j^2=1$。取独立同协方差的中心场 $X_j$，得到
+\[
+Y(x)=\sum_j\psi_j(x)X_j(x),\qquad
+K_Y(x,y)=K(x,y)\sum_j\psi_j(x)\psi_j(y).
+\]
+于是 $K_Y(x,x)=1$。若 $x,y$ 不在任何同一块支撑上，则 $K_Y(x,y)=0<K(x,y)$。若使用同一随机场，令 $Y_j=\psi_j^2X$，则
+\[
+ \sum_jY_j=X,\qquad
+ \sum_{i,j}\mathbb E[Y_i(x)Y_j(y)]
+ =K(x,y)\sum_i\psi_i(x)^2\sum_j\psi_j(y)^2=K(x,y).
+\]
+当两个支撑重叠时，交叉项一般不为零。
+\section{第 2 题}
+\subsection{问题}
+为开覆盖 $\{(n,n+2):n\in\mathbb Z\}$ 构造光滑单位分解。
+\subsection{解答}
+取 $1/2<a<1$，$\eta(t)=e^{-1/(a^2-t^2)}$（$|t|<a$），区间外补零。令
+\[
+\rho_n(x)=\frac{\eta(x-n-1)}{\sum_{k\in\mathbb Z}\eta(x-k-1)} .
+\]
+分母局部只有有限项非零，且每个 $x$ 距最近整数不超过 $1/2<a$，故分母 $D(x)>0$。于是 $\rho_n$ 光滑非负，且
+\[
+\sum_{n\in\mathbb Z}\rho_n(x)=\frac{D(x)}{D(x)}=1,\qquad
+\operatorname{supp}\rho_n=[n+1-a,n+1+a]\Subset(n,n+2).
+\]
+\newpage
+\section{第 3 题}
+\subsection{问题}
+将 $u(x)=\operatorname{sgn}(x-1)$ 在 $(0,2)$ 上作二周期延拓，计算 Fourier 部分和的过冲与一致误差。
+\subsection{解答}
+令 $t=\pi(x-1)$。奇对称性消去余弦项，正弦系数为
+\[
+b_k=\frac1\pi\int_{-\pi}^{\pi}\operatorname{sgn}(t)\sin(kt)\,dt
+=\frac2\pi\int_0^\pi\sin(kt)\,dt
+=\frac{2(1-(-1)^k)}{\pi k}.
+\]
+取前 $N$ 个非零项。利用 $2\sin t\cos((2j+1)t)=\sin((2j+2)t)-\sin(2jt)$，
+\[
+S_N(t)=\frac4\pi\sum_{j=0}^{N-1}\frac{\sin((2j+1)t)}{2j+1},
+\qquad S_N'(t)=\frac2\pi\frac{\sin(2Nt)}{\sin t}.
+\]
+$S_N'$ 第一次由正变负在 $t=\pi/(2N)$。由 $S_N(0)=0$，令 $z=2Ns$，
+\[
+\begin{aligned}
+ S_N(\pi/(2N))&=\frac2\pi\int_0^{\pi/(2N)}\frac{\sin(2Ns)}{\sin s}\,ds\\
+ &=\frac2\pi\int_0^\pi\frac{\sin z}{2N\sin(z/(2N))}\,dz
+ \longrightarrow\frac2\pi\int_0^\pi\frac{\sin z}{z}\,dz\approx1.17898 .
+\end{aligned}
+\]
+因 $2N\sin(z/(2N))\ge 2z/\pi$，可用控制收敛。故过冲占跳跃高度的比例趋于 $(1.17898-1)/2\approx8.949\%$。
+
+记 $h=\pi/(2N)$。在 $[0,\pi/2]$ 上，$S_N'$ 每隔 $h$ 变号一次，且
+\[
+ |S_N((j+1)h)-S_N(jh)|
+ =\frac2\pi\int_0^h\frac{\sin(2Ns)}{\sin(jh+s)}\,ds,\qquad 0\le j<N.
+\]
+分母随 $j$ 增大，故这些增量正负交替、绝对值递减。又 $S_N$ 在相邻两点间单调，故 $0\le S_N(t)\le S_N(h)$。由 $\sin s/s$ 在 $(0,\pi/2]$ 上递减，$2N\sin(z/(2N))\ge 2\sin(z/2)$，其中 $0<z\le\pi$。于是
+\[
+S_N(\pi/(2N))\le\frac2\pi\int_0^\pi\frac{\sin z}{2\sin(z/2)}\,dz
+=\frac2\pi\int_0^\pi\cos(z/2)\,dz=\frac4\pi<2.
+\]
+由 $S_N(\pi-t)=S_N(t)$ 及奇性，误差至多为一。从跳点右侧趋近时误差趋于一，故 $\|u-S_N\|_\infty=1$。
+\end{document}

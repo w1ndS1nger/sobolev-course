@@ -1,0 +1,72 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业15}
+\author{}
+\date{2026 年 12 月 12 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业15 第 1 题}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+怎样比较不同类型的大模型在 Sobolev 空间问题上的表现？
+\subsection{解答}
+固定题面与可用资料，分别比较各模型对区域假设、弱导数和临界指数的处理。
+取紧嵌入 $W^{1,2}(\Omega)\Subset L^2(\Omega)$ 为例。若 $\Omega$ 为有界 Lipschitz 域，结论由 Rellich--Kondrachov 定理成立。若 $\Omega=\R^n$，取非零 $\phi\in C_c^\infty(B_1)$，令 $u_j(x)=\phi(x-3je_1)$。平移保持 $W^{1,2}$ 范数，而支撑两两不交，故
+\[
+\|u_j-u_k\|_2^2=\|u_j\|_2^2+\|u_k\|_2^2=2\|\phi\|_2^2,\quad j\ne k .
+\]
+
+仅假定 $\Omega$ 是有界开集也不够。令 $\Omega$ 为可数无穷个两两不交开球 $B_j$ 的有界并，取 $v_j=|B_j|^{-1/2}\mathbf1_{B_j}$。任取 $\psi\in C_c^\infty(\Omega)$，因 $\psi$ 在 $\partial B_j$ 附近为零，
+\[
+\int_\Omega v_j\partial_i\psi\,dx=|B_j|^{-1/2}\int_{B_j}\partial_i\psi\,dx=0 .
+\]
+故 $\nabla v_j=0$ 于 $\Omega$，但 $\|v_j-v_k\|_2=\sqrt2$（$j\ne k$）。若把 $\mathbf1_{B_j}$ 在整个 $\R^n$ 上求导，会多出边界测度。
+
+若回答只给出全空间上的平移列，仍未判定一般有界开集的情形。
+\subsubsection{分布导数与临界指数}
+\begin{enumerate}
+\item 绝对值函数的经典二阶导数几乎处处为零，但对 $\varphi\in C_c^\infty(\R)$，
+\[
+\langle D^2|x|,\varphi\rangle=-\int_\R\operatorname{sgn}(x)\varphi'(x)\,dx=2\varphi(0).
+\]
+若忽略 $x=0$ 处一阶导数的跳跃，便会漏掉 $2\delta_0$。
+\item $n\ge2$ 时，$W^{1,n}(B_1)$ 是否嵌入 $L^\infty$？取 $u=\log\log(e/|x|)$，则 $u$ 无界但属于 $L^n$，且
+\[
+ \int_{B_1}|\nabla u|^n\,dx=|S^{n-1}|\int_0^1\frac{dr}{r\log^n(e/r)}
+ =|S^{n-1}|\int_1^\infty t^{-n}dt<\infty .
+\]
+挖去 $B_\varepsilon$ 作分部积分，边界项为 $O(\varepsilon^{n-1}\log\log(e/\varepsilon))\to0$，故该梯度确为弱梯度。
+\item 在 $n\ge3$ 时，$H_0^1(B_1)$ 到 $L^{2n/(n-2)}$ 的嵌入是否紧？取非零 $\phi\in C_c^\infty(B_1)$，令
+\[u_j(x)=j^{(n-2)/2}\phi(jx).\]
+令 $2^*=2n/(n-2)$，换元 $y=jx$ 得
+\[
+ \|\nabla u_j\|_2=\|\nabla\phi\|_2,\quad \|u_j\|_2=j^{-1}\|\phi\|_2,\quad
+ \|u_j\|_{2^*}=j^{(n-2)/2-n/2^*}\|\phi\|_{2^*}=\|\phi\|_{2^*}.
+\]
+而 $u_j\to0$ a.e.，故没有 $L^{2^*}$ 强收敛子列。
+\end{enumerate}
+对每份答卷，分别记录是否写明定理的适用条件、是否给出反例、是否验证源空间有界性及目标空间不收敛。仅凭模型类别无法判断这几项的表现。缺少同题、同条件下的答卷，不能据此给出模型排名。
+\end{document}

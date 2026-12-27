@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.07in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp spectral Barron regularity for the Dirichlet problem on the disk}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathrm{d}}
+\title{\bfseries Sharp spectral Barron regularity for the\\Dirichlet problem on the disk}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{abstract}
+We determine the gain in weighted Fourier $L^1$ restriction spaces
+for the zero Dirichlet inverse of $1-\Delta$ on the unit disk. The inverse
+maps $B^t$ boundedly into $B^{t+3/2}$ for every $t\ge0$.
+For a plane wave of frequency $N$ the solution has $B^s$ norm comparable
+to $N^{s-3/2}$ for each $s>0$. An extension of the homogeneous boundary
+correction gives the upper estimate. A difference of two oscillatory
+measures supported on interior arcs gives a lower estimate valid for
+every extension. For each $t$ we exhibit one real datum in $B^t$ whose
+solution belongs to no $B^{t+3/2+\varepsilon}$ with $\varepsilon>0$.
+This also gives a counterexample to the full data closure assertion
+in Remark~4.1 of Choulli, Lu and Takase.
+\end{abstract}
+
+\section{Introduction and results}
+Let $D=\{x\in\R^2:|x|<1\}$ and consider
+\begin{equation}\label{eq:problem}
+ (1-\Delta)u=f\quad\text{in }D,\qquad u=0\quad\text{on }\partial D .
+\end{equation}
+On the whole space the multiplier $(1+|\xi|^2)^{-1}$ gains exactly two
+orders in weighted Fourier $L^1$. How much of this gain survives a
+Dirichlet condition when the norm on the disk is the infimum over all
+extensions? The plane wave $e^{iNx_1}$ makes the difficulty visible.
+The whole-space particular solution has constant modulus $(1+N^2)^{-1}$,
+and its nonzero boundary values force a correction on a scale $N^{-1}$
+near the top of the circle. We show that this correction costs
+a factor of order $N^{1/2}$ in the $B^s(D)$ norm for each $s>0$.
+
+\subsection{Spaces and solution convention}
+Use $\widehat F(\xi)=\int_{\R^2} F(x)e^{-ix\cdot\xi}\,dx$ for integrable $F$ and the distributional Fourier transform in general. Use inversion
+factor $(2\pi)^{-2}$ and write $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$.
+For $s\ge0$, $B^s(\R^2)$ consists of inverse transforms of measurable
+functions with finite weighted norm
+\[
+ N_s(F)=\int_{\R^2}\langle\xi\rangle^s|\widehat F(\xi)|\,d\xi .
+\]
+We use the spectral Barron restriction spaces of \cite[\S4.1]{CLT},
+\[
+ B^s(D)=\{F|_D:F\in B^s(\R^2)\},\qquad
+ \|f\|_{B^s(D)}=\inf_{F|_D=f}N_s(F).
+\]
+Fourier inversion identifies the whole-space norm with a weighted $L^1$
+norm and gives $\|F\|_\infty\le (2\pi)^{-2}N_s(F)$. Thus restriction has
+closed kernel and the quotient is Banach. All extensions agree on the
+closed disk by continuity. Derivatives of order at most $\lfloor s\rfloor$
+also extend continuously, by differentiation under Fourier inversion.
+Complex functions simplify the proofs. For real data taking the real part
+of an extension does not increase the norm, by symmetry of the weight.
+
+We denote by $G_D f$ the solution of \eqref{eq:problem} in
+$C(\overline D)$ with the equation understood in distributions and
+the boundary condition understood pointwise. For smooth data, meaning
+restrictions of smooth functions on a neighborhood of $\overline D$,
+it agrees with the classical solution. Existence and uniqueness in these
+statements are proved below.
+
+\begin{theorem}\label{thm:main}
+Let $t\ge0$. Then
+\[
+ \|G_D f\|_{B^{t+3/2}(D)}\le C_t\|f\|_{B^t(D)}
+ \qquad(f\in B^t(D)).
+\]
+For every $s>0$ and real $N\to\infty$,
+\begin{equation}\label{eq:wave}
+ \|G_D(e^{iNx_1})\|_{B^s(D)}
+ \asymp_s \|G_D(\cos(Nx_1))\|_{B^s(D)}
+ \asymp_s N^{s-3/2}.
+\end{equation}
+Here $\asymp_s$ denotes two bounds by positive constants depending only
+on $s$. In particular the estimate fails for every larger output order
+even on smooth real inputs. Moreover, for $N_j=2^{2^{j^2}}$,
+\begin{equation}\label{eq:bad}
+ g_t(x)=\sum_{j=1}^{\infty}2^{-j}\langle N_j\rangle^{-t}\cos(N_jx_1)
+ \ \in B^t(D),\qquad
+ G_D g_t\notin\bigcup_{\varepsilon>0}B^{t+3/2+\varepsilon}(D).
+\end{equation}
+\end{theorem}
+
+\subsection{Relation to earlier results}
+Choulli, Lu and Takase \cite[Theorem~4.5]{CLT} obtain a $B^{t+2}$
+solution for sufficiently regular Sobolev data. On the disk they require
+an integer $k>t+1$ and interior data in $H^k(D)$. Their
+Remark~4.1 asserts existence at that same output order for the closure
+of the Sobolev data in the corresponding spectral Barron norms.
+Equation~\eqref{eq:bad} separates these two assertions. We give the
+precise specialization in Section~\ref{sec:closure}.
+
+A different spectral space on a cube is defined through weighted
+trigonometric series in Chen and Huang
+\cite[Definition~2.6 and Remark~2.7]{CH}. There the sine expansion
+diagonalizes the Dirichlet inverse and gives a two-order gain
+\cite[Propositions~3.10--3.11]{CH}. The infimum over Euclidean
+extensions used here requires controlling all possible exterior values.
+Boundary obstructions also occur for Barron spaces defined by ReLU
+representations. E and Wojtowytsch \cite[Lemma~6]{EW} treat harmonic
+extension of nonzero boundary data on balls in dimension at least three.
+Our problem has a forcing term, zero trace and a Fourier norm.
+
+The half-order scale is familiar from Fourier integral operators.
+For example, Nicola \cite[Theorem~1.2]{Nicola} gives local
+Fourier--Lebesgue estimates under an affine fibration condition,
+with loss $r/2$ at $p=1$ for fibers of codimension $r$. That result concerns
+real phases. Here the essential profile decays in the inward normal
+direction, and sharpness must hold in a quotient. We prove the two
+estimates directly. Section~\ref{sec:upper} combines orthogonality of
+angular modes with a common extension at two Sobolev orders.
+Section~\ref{sec:lower} probes the solution at depths $2/N$ and $3/N$.
+The curvature of the arcs yields Fourier decay, while subtraction
+controls frequencies where the oscillation disappears.
+Section~\ref{sec:bad} separates the contributions of a sequence of waves.
+
+
+\section{An extension estimate for the boundary correction}\label{sec:upper}
+
+Write $R=\langle\xi\rangle=(1+|\xi|^2)^{1/2}$ and $f_\xi(x)=e^{ix\cdot\xi}$. We use the same symbol for a function and its restriction to $D$.
+The boundary correction $v_\xi$ solves $(1-\Delta)v_\xi=0$ in $D$ with trace $f_\xi$. We construct it below. Thus
+\[
+ u_\xi=R^{-2}(f_\xi-v_\xi)
+\]
+solves the zero Dirichlet problem with forcing $f_\xi$.
+
+\begin{proposition}\label{prop:upper}
+For every $s>0$ there is a continuous family $\xi\mapsto U_\xi$ in $B^s(\mathbb R^2)$ extending $u_\xi$ such that
+\begin{equation}\label{eq:upper-wave}
+ N_s(U_\xi)\le C_s R^{s-3/2}.
+\end{equation}
+For $t\ge0$ the solution operator satisfies
+\[
+ \|G_D f\|_{B^{t+3/2}(D)}\le C_t\|f\|_{B^t(D)}.
+\]
+Here the solution for general data is continuous on $\overline D$, has zero trace and solves the equation in distributions. It is unique in this class and is smooth up to the boundary for smooth data.
+\end{proposition}
+
+\begin{proof}
+First, for $t\ge0$,
+\begin{equation}\label{eq:upper-input}
+ c_t R^t\le \|f_\xi\|_{B^t(D)}\le C_t R^t .
+\end{equation}
+Indeed, fix $\chi\in C_c^\infty(\mathbb R^2)$ equal to one near $\overline D$. The extension $\chi f_\xi$ has Fourier transform $\widehat\chi(\eta-\xi)$, and $\langle a+b\rangle\le\sqrt{2}\langle a\rangle\langle b\rangle$ gives the upper estimate.
+For any extension $F$ and $\psi\in C_c^\infty(D)$ of integral one, inversion gives
+\[
+ 1=(2\pi)^{-2}\int_{\mathbb R^2}\widehat F(\eta)\widehat\psi(\xi-\eta)\,d\eta .
+\]
+Multiplication by $R^t$ and the same weight inequality give the lower estimate.
+
+\smallskip
+\noindent\emph{Angular modes.}
+Let $z=x_1+i x_2=r e^{i\theta}$, $k\in\mathbb Z$, $n=|k|$, $k_\pm=\max(\pm k,0)$. Define
+\begin{equation}\label{eq:upper-mode}
+ b_{nj}=\frac{n!}{4^j j!(n+j)!},\qquad
+ P_k(z)=\frac{\sum_{j\ge0} b_{nj} z^{k_++j}\bar z^{k_-+j}}
+                    {\sum_{j\ge0} b_{nj}}.
+\end{equation}
+The series and its derivatives converge locally uniformly. Since $\Delta=4\partial_z\partial_{\bar z}$ and
+$4j(n+j)b_{nj}=b_{n,j-1}$ for $j\ge1$, we have $\Delta P_k=P_k$ and $P_k(e^{i\theta})=e^{ik\theta}$.
+For fixed $p,q\ge0$ with $\ell=p+q$, each surviving differentiated monomial has angular frequency $k-p+q$, degree $n+2j-\ell$, coefficient in absolute value at most $(1+n+2j)^\ell$ before multiplication by $b_{nj}$, and radial factor of $L^2(D)$ norm
+$\sqrt{\pi/(1+n+2j-\ell)}$.
+Since $1+n+2j\le(1+\ell)(1+n+2j-\ell)$ for such terms and $b_{nj}\le4^{-j}/j!$, summation gives
+\[
+ \|\partial_z^p\partial_{\bar z}^q P_k\|_{L^2(D)}
+ \le C_\ell(1+n)^{\ell-1/2},\qquad
+ \|\partial_z^p\partial_{\bar z}^q P_k\|_{L^\infty(D)}
+ \le C_\ell(1+n)^\ell .
+\]
+For $\ell=0$ the negative power in the first estimate follows directly from $1+n+2j\ge1+n$.
+
+Let $a_k(\xi)$ be the Fourier coefficients with basis $e^{ik\theta}$ of
+$g_\xi(\theta)=\exp(i\xi\cdot(\cos\theta,\sin\theta))$. Then
+\begin{equation}\label{eq:upper-series}
+ v_\xi=\sum_{k\in\mathbb Z}a_k(\xi)P_k
+\end{equation}
+has the required equation and trace. Integration by parts in $\theta$ gives rapid decay of $a_k$ locally uniformly in $\xi$, so the series converges in every $C^m(\overline D)$ and depends continuously on $\xi$ there.
+For any integer $h\ge1$, orthogonality for each fixed pair $(p,q)$ and the expression of Cartesian derivatives as linear combinations of these derivatives give
+\[
+ \|v_\xi\|_{H^h(D)}^2
+ \le C_h\sum_k (1+|k|)^{2h-1}|a_k(\xi)|^2
+ \le C_h R^{2h-1}.
+\]
+Indeed Parseval gives $\sum_k|a_k|^2=1$ and
+$\sum_k(1+|k|)^{2h}|a_k|^2\le C_h R^{2h}$ by differentiating $g_\xi$ up to $h$ times. Apply H\"older with exponent $2h/(2h-1)$ to interpolate the sums.
+
+\smallskip
+\noindent\emph{A common extension at two derivative orders.}
+Choose an integer $m>s+1$. Solve
+$\sum_{j=1}^m c_j(-j)^a=1$ for $0\le a<m$ by the Vandermonde determinant. On $1<r<1+1/(2m)$ put
+\[
+ E_m v(r,\theta)=\rho(r)\sum_{j=1}^m c_j v(1-j(r-1),\theta),
+\]
+where $\rho$ is smooth, equals one near $1$ and vanishes near $1+1/(2m)$. Keep $v$ inside and set the extension to zero beyond this annulus.
+For smooth $v$ the radial derivatives through order $m-1$ agree across the unit circle, also after tangential differentiation. Hence weak derivatives up to order $m$ equal the piecewise classical derivatives, by repeated integration by parts. Each reflected radius lies in $[1/2,1]$ and the reflecting maps have bounded derivatives and Jacobians bounded away from zero on the annulus. The chain rule and change of variables therefore give
+$\|E_m v\|_{H^h(\mathbb R^2)}\le C_m\|v\|_{H^h(D)}$ for integers $0\le h\le m$.
+In particular $V_\xi=E_m v_\xi$ satisfies both
+$\|V_\xi\|_{H^1}\le C_m R^{1/2}$ and $\|V_\xi\|_{H^m}\le C_m R^{m-1/2}$.
+
+By Cauchy--Schwarz and Plancherel,
+\begin{align*}
+ N_s(V_\xi)
+ &\le C_m\|V_\xi\|_{H^1}
+ \left(\int_{|\eta|\le R}\langle\eta\rangle^{2s-2}\,d\eta\right)^{1/2}
+ +C_m\|V_\xi\|_{H^m}
+ \left(\int_{|\eta|>R}\langle\eta\rangle^{2s-2m}\,d\eta\right)^{1/2}\\
+ &\le C_s\big(R^{1/2}R^s+R^{m-1/2}R^{s+1-m}\big)
+ \le C_s'R^{s+1/2},
+\end{align*}
+where $m$ is fixed in terms of $s$. The two radial integrals use precisely $s>0$ and $m>s+1$. The low frequency estimate only uses the first Sobolev norm. At $s=3/2$ one can take $m=3$.
+Thus $U_\xi=R^{-2}(\chi f_\xi-V_\xi)$ satisfies \eqref{eq:upper-wave}. It depends continuously on $\xi$ in $H^m(\mathbb R^2)$, hence in $B^s(\mathbb R^2)$ by the same Cauchy--Schwarz estimate.
+
+\smallskip
+\noindent\emph{Superposition and uniqueness.}
+Take $s=t+3/2$ and any $F\in B^t(\mathbb R^2)$ extending $f$. Define
+\[
+ U=(2\pi)^{-2}\int_{\mathbb R^2}\widehat F(\xi)\,U_\xi\,d\xi
+ \quad\text{in }B^s(\mathbb R^2).
+\]
+Continuity of the family gives separable range and strong measurability. The integrand is Bochner integrable by \eqref{eq:upper-wave}, with $N_s(U)\le C_t N_t(F)$.
+Inversion bounds uniform norms by $(2\pi)^{-2}N_s$, so $U$ has zero trace on the circle. Testing against $(1-\Delta)\phi$ for $\phi\in C_c^\infty(D)$ commutes with the integral by this uniform bound and gives $(1-\Delta)U=f$ on $D$ by Fourier inversion.
+
+For uniqueness let $w\in C(\overline D)$ solve the homogeneous equation distributionally with zero trace. Convolution with a smooth mollifier supported in the radius-$\varepsilon$ ball solves the homogeneous equation on $|x|<1-\varepsilon$. On $|x|=1-2\varepsilon$ the mollified values tend uniformly to zero by continuity and zero trace. The maximum principle applied to the real and imaginary parts and their negatives on this smaller disk, followed by $\varepsilon\downarrow0$, gives $w=0$.
+Thus $U|_D$ is independent of the chosen extension, and taking the infimum gives the assertion.
+For smooth data in the sense of restrictions from a neighborhood, choose a compactly supported smooth extension. The estimates apply for every $t$, and uniqueness identifies all restrictions. Fourier inversion with arbitrary polynomial weights then gives smoothness up to the boundary. Finally such data are dense in $B^t(D)$ by truncating $\widehat F$ to bounded frequency balls and restricting the resulting smooth functions.
+\end{proof}
+
+\section{A lower bound from two interior arcs}\label{sec:lower}
+
+Write $e_1=(1,0)$, and abbreviate $f_{Ne_1},v_{Ne_1},u_{Ne_1}$ by
+$f_N,v_N,u_N$ in this and the following section. Put
+$\gamma(\theta)=(\sin\theta,\cos\theta)$ and fix a nonnegative, nonzero
+$a\in C^\infty_c(-1/20,1/20)$. For $N\ge 6$ and $b=2,3$ put
+$r_b=1-b/N$. For continuous functions on $D$ define
+\[
+ A_{N,b}w=\int a(\theta)e^{-iNr_b\sin\theta}
+              w(r_b\gamma(\theta))\,d\theta,\qquad
+ T_N=A_{N,2}-A_{N,3}.
+\]
+Each integral removes the plane wave at its own radius. Thus $T_Nf_N=0$.
+The subtraction also suppresses the response to all frequencies near $Ne_1$.
+
+\begin{lemma}\label{lem:dual}
+For every $s\ge0$ there is $C_s$ independent of $N$ such that
+\[
+ |T_N w|\le C_sN^{-s-1/2}\|w\|_{B^s(D)}.
+\]
+\end{lemma}
+\begin{proof}
+For $q=\xi-Ne_1$ let $I(r,q)=\int a(\theta)e^{ir q\cdot\gamma(\theta)}\,d\theta$.
+Uniformly for $1/2\le r\le1$ and $|q|\ge1$,
+\[
+ |I(r,q)|+|q|^{-1}|\partial_r I(r,q)|\le C |q|^{-1/2}.
+\]
+Indeed, the two amplitudes $a$ and $ia(q/|q|)\cdot\gamma$ have bounded
+$C^1$ norms. For the phase $\phi=(q/|q|)\cdot\gamma$ the set in $[-1/20,1/20]$ where
+$|\phi'|\le |q|^{-1/2}$ has length $O(|q|^{-1/2})$ since $\phi'$ is a
+translate of a cosine. Split the complement at the extrema of $\phi'$.
+On each of the bounded number of intervals a single integration by parts
+costs $O(|q|^{-1/2})$, since $1/\phi'$ is monotone and bounded by
+$|q|^{1/2}$ in modulus. For $|q|<1$ use the integral directly.
+Consequently
+\[
+ |T_N f_\xi|
+ \le C(1+|q|)^{-1/2}\min\{1,|q|/N\}\le C N^{-1/2}.
+\]
+For $|\xi|<N/2$, the phase $(\xi/N-e_1)\cdot\gamma$ has derivative
+of modulus at least $\sqrt3/2-1/2$ on the support, with uniformly bounded
+higher derivatives. Repeating integration by parts gives
+$|A_{N,b} f_\xi|\le C_m N^{-m}$ for every integer $m\ge0$.
+Taking $m\ge s+1/2$ in this region and using the preceding difference bound
+when $|\xi|\ge N/2$ yields
+$\sup_\xi\langle\xi\rangle^{-s}|T_N f_\xi|\le C_s N^{-s-1/2}$.
+Fourier inversion and Fubini applied to any extension of $w$, followed
+by the infimum, give the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:profile}
+For $b=2,3$, uniformly on $\operatorname{supp} a$,
+\[
+ e^{-iNr_b\sin\theta}v_N(r_b\gamma(\theta))
+ \longrightarrow e^{-b\cos\theta+ib\sin\theta}.
+\]
+\end{lemma}
+\begin{proof}
+Let $H_N$ be the harmonic extension of $f_N|_{\partial D}$. It has modulus
+at most one. Since $(1-\Delta)(v_N-H_N)=-H_N$ and the difference vanishes
+on the boundary,
+\[
+ |v_N(x)-H_N(x)|\le (1-|x|^2)/4 .
+\]
+Indeed the right side has image at least one under $1-\Delta$. Compare
+it with every real part of a constant unimodular multiple of the difference.
+This incurs an error $O(N^{-1})$ at $r_b$.
+
+In the disk Poisson formula set the angular increment equal to $z/N$.
+After demodulation the resulting integral is
+\[
+ \int_{-\pi N}^{\pi N}
+ \frac{1-r_b^2}{2\pi N((1-r_b)^2+2r_b(1-\cos(z/N)))}
+ \exp\!\left(iN[\sin(\theta+z/N)-r_b\sin\theta]\right)\,dz .
+\]
+The kernel extended by zero is bounded by $C_b/(1+z^2)$ using
+$1-\cos y\ge2y^2/\pi^2$ for $|y|\le\pi$. For bounded $z$ the integrand
+converges uniformly in $\theta$ to
+\[
+ \frac{b}{\pi(b^2+z^2)}e^{i(z\cos\theta+b\sin\theta)} .
+\]
+Its integral equals $e^{-b|\cos\theta|+ib\sin\theta}$, by Fourier inversion
+of $e^{-b|y|}$ (integrate the two half-lines). The phase $ib\sin\theta$
+persists because demodulation uses the interior point, whereas the
+boundary plane wave is evaluated at radius one.
+\end{proof}
+
+Define
+\[
+ c_a=\int a(\theta)\big(e^{-2\cos\theta+2i\sin\theta}
+               -e^{-3\cos\theta+3i\sin\theta}\big)\,d\theta .
+\]
+We have $\Re c_a>0$ because the real part of the difference is bounded below by
+$e^{-2\cos\theta}(\cos(1/10)-e^{-\cos(1/20)})>0$ on the support.
+Since $u_N=\langle N\rangle^{-2}(f_N-v_N)$, Lemma~\ref{lem:profile} yields
+\begin{equation}\label{eq:limit}
+ N^2 T_N u_N\longrightarrow -c_a,\qquad
+ N^2 T_N \overline{u_N}\longrightarrow 0.
+\end{equation}
+For the second limit each integrand after multiplication by $N^2$
+is $e^{-2iNr_b\sin\theta}$ times an amplitude converging uniformly to
+$a(\theta)(1-e^{-b\cos\theta-ib\sin\theta})$. Replace the amplitude by
+its limit and integrate by parts once. Thus for $w_N=\Re u_N$,
+the solution for $\cos(Nx_1)$, $N^2T_N w_N\to-c_a/2$.
+Lemma~\ref{lem:dual} now shows, for every $s\ge0$ and all large $N$,
+\begin{equation}\label{eq:lower}
+ \min\{\|u_N\|_{B^s(D)},\|w_N\|_{B^s(D)}\}\ge c_s N^{s-3/2}.
+\end{equation}
+The argument imposes no conditions outside $D$.
+
+\section{One real datum for all higher orders}\label{sec:bad}
+Fix $t\ge0$ and let
+\[
+ N_j=2^{2^{j^2}},\qquad a_j=2^{-j}\langle N_j\rangle^{-t},\qquad
+ f(x)=g_t(x)=\sum_{j=1}^\infty a_j\cos(N_jx_1).
+\]
+Multiplying each cosine by the same smooth compactly supported cutoff
+equal to one near $\overline D$ costs at most $C_t\langle N_j\rangle^t$
+in the whole-space norm, by translating its Fourier transform. Hence the
+series converges in $B^t(D)$. By Proposition~\ref{prop:upper} its solution is $u=\sum_j a_j w_{N_j}$,
+with uniform convergence by $\|w_M\|_\infty\le 2\langle M\rangle^{-2}$
+from the maximum principle for $v_M$.
+
+We show that other frequencies do not mask the response in
+\eqref{eq:limit}. For each integer $m\ge1$ and $M\ge1$,
+\[
+ |T_N w_M|\le C_m N^{-m}(1+M)^m .
+\]
+Indeed the angular derivative $x_2\partial_1-x_1\partial_2$ commutes with
+$1-\Delta$ and preserves zero boundary values. Each angular derivative
+of order $\ell\le m$ of $w_M$ is bounded by $C_m(1+M)^m$ by comparison
+with constants for the differentiated equation. Integrate by parts
+$m$ times against $e^{-iNr_b\sin\theta}$, using $\cos\theta\ge\cos(1/20)$.
+Choosing an integer $m>t+2$ gives, for $j\ge2$ (so that $N_j\ge6$),
+\[
+ \sum_{k\ne j}a_k |T_{N_j} w_{N_k}|
+ \le C_m N_j^{-m}(1+N_{j-1})^m+C N_{j+1}^{-2}
+ =o(a_j N_j^{-2}).
+\]
+Here the second term uses only the uniform bound for $w_M$.
+The last equality follows from $\log N_{j-1}/\log N_j\to0$
+and $j/\log N_j\to0$. Thus $|T_{N_j}u|\ge c a_j N_j^{-2}$ eventually.
+For any $s>t+3/2$, membership in $B^s(D)$ would imply
+\[
+ \|u\|_{B^s(D)}\ge c_s 2^{-j}N_j^{s-t-3/2}\longrightarrow\infty
+\]
+by Lemma~\ref{lem:dual}, an impossibility. This same $f$ therefore excludes
+every strictly higher output order.
+
+
+
+\section{Sharpness and the closure of Sobolev data}\label{sec:closure}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:upper} supplies the bounded map and the upper
+estimate in \eqref{eq:wave}, also for cosines by taking real parts.
+The matching lower estimate is \eqref{eq:lower}. By
+\eqref{eq:upper-input}, the family
+$\langle N\rangle^{-t}\cos(Nx_1)$ is bounded in $B^t(D)$.
+Its images have unbounded $B^s(D)$ norm for $s>t+3/2$.
+Section~\ref{sec:bad} proves \eqref{eq:bad}.
+\end{proof}
+
+In particular, at $t=0$ and $s=2$, dividing the cosines by a fixed
+constant gives smooth inputs in the unit ball with solution norms
+growing at least as $c\sqrt N$. At the endpoint $s=t+3/2$ the
+operator is bounded but fails to be compact. Indeed the same normalized
+waves have images tending uniformly to zero by the maximum principle
+bound in Section~\ref{sec:bad}, while their endpoint norms stay bounded
+away from zero.
+
+\begin{corollary}\label{cor:closure}
+Let $t\ge0$, let $k>t+1$ be an integer and write $\Gamma=\partial D$.
+Give $B^{t+2}(\Gamma)$ the trace quotient norm induced by $B^{t+2}(D)$.
+The pair $(g_t,0)$ is a limit in
+$B^t(D)\times B^{t+2}(\Gamma)$ of pairs in
+$H^k(D)\times H^{k+3/2}(\Gamma)$, yet \eqref{eq:problem} with $f=g_t$
+has no solution in $B^{t+2}(D)$.
+\end{corollary}
+\begin{proof}
+Take the finite partial sums from \eqref{eq:bad} and identically zero
+boundary values. They are smooth and converge in the specified product
+norm. Any purported $B^{t+2}(D)$ solution has a continuous representative
+on $\overline D$ and must equal $G_D g_t$ by uniqueness. This contradicts
+\eqref{eq:bad} at $\varepsilon=1/2$.
+\end{proof}
+
+These are the hypotheses of \cite[Remark~4.1, p.~5840]{CLT} with
+$\Omega=D$, $s=t$, $V=0$ and $h=0$ in their equation (4.3).
+Already $t=0$ and $k=2$ disprove the assertion for the full closure.
+The estimate of \cite[Theorem~4.5]{CLT} uses the stronger Sobolev norm.
+The fixed-radius result in \cite[Theorem~4.3]{CLT} also has a distinct
+hypothesis. In fact the solutions of the partial sums used here cannot
+have uniformly bounded $B^{t+2}(D)$ norms. If all those norms were
+bounded by $M$, uniform convergence of the solutions and
+Lemma~\ref{lem:dual} would give
+$|T_N G_D g_t|\le C_t M N^{-t-5/2}$ for every $N\ge6$.
+At $N=N_j$ this contradicts the lower bound in Section~\ref{sec:bad}.
+
+\begin{thebibliography}{9}
+\bibitem{CH}
+Z.~Chen and L.~Huang,
+\emph{Barron space representations for elliptic PDEs with homogeneous boundary conditions},
+\href{https://arxiv.org/abs/2508.07559v1}{arXiv:2508.07559v1} (2025).
+
+\bibitem{CLT}
+M.~Choulli, S.~Lu and H.~Takase,
+\emph{Functional analysis and partial differential equations in spectral Barron spaces},
+SIAM J. Math. Anal. \textbf{58} (2026), 5808--5843.
+\href{https://doi.org/10.1137/25M1821338}{doi:10.1137/25M1821338}.
+
+\bibitem{EW}
+W.~E and S.~Wojtowytsch,
+\emph{Some observations on high-dimensional partial differential equations with Barron data},
+\href{https://proceedings.mlr.press/v145/e22a/e22a.pdf}{Proceedings of Machine Learning Research} (2021).
+
+\bibitem{Nicola}
+F.~Nicola,
+\emph{Boundedness of Fourier integral operators on Fourier Lebesgue spaces and affine fibrations},
+\href{https://arxiv.org/abs/0805.4122v1}{arXiv:0805.4122v1} (2008).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,115 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业2}
+\author{}
+\date{2026 年 9 月 15 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业2}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+设 $u_j\rightharpoonup u$ 于 $L^p(0,1)$，且 $\|u_j\|_p\to\|u\|_p$。是否有 $u_j\to u$ 于 $L^p$？
+\subsection{解答}
+$1<p<\infty$ 时成立。不妨设 $u\ne0$，令 $v_j=u_j/\|u_j\|_p$，$v=u/\|u\|_p$。则 $(v_j+v)/2\rightharpoonup v$，故
+\[
+1=\|v\|_p\le\liminf_j\|(v_j+v)/2\|_p\le\limsup_j\|(v_j+v)/2\|_p\le1.
+\]
+若 $\|v_j-v\|_p\not\to0$，取子列使 $\|v_j-v\|_p\ge\varepsilon>0$。由一致凸性，存在 $\delta(\varepsilon)>0$ 使这条子列上 $\|(v_j+v)/2\|_p\le1-\delta(\varepsilon)$，矛盾。故 $\|v_j-v\|_p\to0$，从而
+\[
+\|u_j-u\|_p\le\|u_j\|_p\|v_j-v\|_p+
+\big|\|u_j\|_p-\|u\|_p\big|\longrightarrow0.
+\]
+
+端点 $p=1,\infty$ 各有反例。对 $p=1$，取 $u_j=1+\sin(2\pi jx)$。任意 $L^\infty(0,1)$ 测试函数都可积，故由 Riemann--Lebesgue 引理知 $u_j\rightharpoonup1$。然而 $\|u_j\|_1=1$，$\|u_j-1\|_1=2/\pi$。
+
+$p=\infty$ 时取 $I_j=(2^{-j-1},2^{-j})$，$u_j=1-\mathbf1_{I_j}$。任取 $L\in(L^\infty)^*$，选 $|c_j|=1$ 使 $c_jL(\mathbf1_{I_j})=|L(\mathbf1_{I_j})|$。由 $I_j$ 两两不交，
+\[
+ \sum_{j=1}^N|L(\mathbf1_{I_j})|
+ =L\left(\sum_{j=1}^Nc_j\mathbf1_{I_j}\right)\le\|L\|.
+\]
+故 $L(\mathbf1_{I_j})\to0$，即 $u_j\rightharpoonup1$，而 $\|u_j\|_\infty=\|u_j-1\|_\infty=1$。
+\section{第 2 题}
+\subsection{问题}
+在 $C[0,1]$ 上讨论 $Tu(x)=\int_0^x u(t)\,dt$ 的有界性与完全连续性。
+\subsection{解答}
+取一致范数。由 $|Tu(x)|\le x\|u\|_\infty$ 及 $u\equiv1$ 可知 $\|T\|=1$。对单位球内的 $u$，
+\[
+|Tu(x)-Tu(y)|=\left|\int_y^x u(t)\,dt\right|\le |x-y|.
+\]
+故单位球的像一致有界且等度连续，由 Arzelà--Ascoli 定理，$T$ 为紧算子。
+
+若 $u_j\rightharpoonup u$，则 $(u_j)$ 有界。任取 $(Tu_j)$ 的子列，可再取子列一致收敛到某个 $v$。固定 $x$，因 $L_x(w)=\int_0^x w(t)\,dt$ 满足 $|L_x(w)|\le x\|w\|_\infty$，故
+\[
+ v(x)=\lim_k Tu_{j_k}(x)=\lim_k L_x(u_{j_k})=L_x(u)=Tu(x).
+\]
+若全列不一致收敛到 $Tu$，就有子列满足 $\|Tu_{j_k}-Tu\|_\infty\ge\varepsilon>0$，与上述结论矛盾。故 $T$ 完全连续。
+\newpage
+\section{第 3 题}
+\subsection{问题}
+证明任意开集 $\Omega\subset\R^n$ 上的 $C_B^m(\Omega)$ 是 Banach 空间。
+\subsection{解答}
+设 $(u_j)$ 在 $C_B^m(\Omega)$ 中为 Cauchy 列。对 $|\alpha|\le m$，有 $D^\alpha u_j\rightrightarrows g_\alpha\in C_B(\Omega)$。固定 $x\in\Omega$，取 $|h|<\operatorname{dist}(x,\partial\Omega)$。当 $|\alpha|<m$ 时，
+\[
+\begin{aligned}
+ g_\alpha(x+he_i)-g_\alpha(x)
+ &=\lim_j\int_0^h D^{\alpha+e_i}u_j(x+te_i)\,dt\\
+ &=\int_0^h g_{\alpha+e_i}(x+te_i)\,dt.
+\end{aligned}
+\]
+除以 $h$ 再令 $h\to0$，即得 $\partial_i g_\alpha=g_{\alpha+e_i}$。归纳可知 $D^\alpha g_0=g_\alpha$，故 $u_j$ 在所给范数下收敛到 $g_0$。
+\section{第 4 题}
+\subsection{问题}
+设 $0<\alpha<1$。求 $x^\alpha$ 在 $[0,1]$ 上的最优 Hölder 指数。
+\subsection{解答}
+由 $0<\alpha<1$，对 $x>y\ge0$，
+\[
+ x^\alpha-y^\alpha=\alpha\int_0^{x-y}(t+y)^{\alpha-1}\,dt
+ \le\alpha\int_0^{x-y}t^{\alpha-1}\,dt=(x-y)^\alpha.
+\]
+而取 $y=0$，对 $\beta>\alpha$ 有 $x^\alpha/x^\beta\to\infty$（$x\downarrow0$）。故最优指数为 $\alpha$。
+\section{第 5 题}
+\subsection{问题}
+设 $\Omega$ 为有界凸域，$0<\lambda'<\lambda\le1$。证明 $C^{m,\lambda}(\overline\Omega)\Subset C^{m,\lambda'}(\overline\Omega)$。
+\subsection{解答}
+设 $\|u_j\|_{C^{m,\lambda}}\le M$。由凸性，对 $|\alpha|<m$，
+\[
+ |D^\alpha u_j(x)-D^\alpha u_j(y)|\le C M|x-y|.
+\]
+$m$ 阶导数已有一致的 Hölder 界。由 Arzelà--Ascoli 定理抽取公共子列，再用第 3 题的积分公式，得 $u_j\to u$ 于 $C^m$。
+
+令 $f=D^\alpha(u_j-u)$，$|\alpha|=m$，$\theta=\lambda'/\lambda$。原 Hölder 界逐点取极限得 $[D^\alpha u]_\lambda\le M$，故
+\[
+ \frac{|f(x)-f(y)|}{|x-y|^{\lambda'}}
+ =|f(x)-f(y)|^{1-\theta}
+ \left(\frac{|f(x)-f(y)|}{|x-y|^\lambda}\right)^\theta
+ \le(2\|f\|_\infty)^{1-\theta}(2M)^\theta\to0.
+\]
+对 $x\ne y$ 取上确界，再对 $|\alpha|=m$ 求和，得
+\[
+ \|u_j-u\|_{C^{m,\lambda'}}
+ =\|u_j-u\|_{C^m}+\sum_{|\alpha|=m}[D^\alpha(u_j-u)]_{\lambda'}\to0.
+\]
+\end{document}

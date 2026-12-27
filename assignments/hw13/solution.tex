@@ -1,0 +1,93 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业13}
+\author{}
+\date{2026 年 12 月 1 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业13}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+设 $0<m<n$，$n-m<k\le n$，$H$ 为 $k$ 维仿射平面。引理 4.18 的强型估计在 $p=1$ 时是否成立？
+\subsection{解答}
+不成立。记 $I_m f(x)=\int_{\R^n}|x-y|^{m-n}|f(y)|\,dy$，$q=k/(n-m)$。
+
+平移后设 $0\in H$，取 $f_\varepsilon=|B_\varepsilon|^{-1}\mathbf1_{B_\varepsilon}$。当 $2\varepsilon<|x|<1/2$ 时，
+\[
+ |y|<\varepsilon\ \Longrightarrow\ |x-y|\le\tfrac32|x|,
+ \qquad I_m f_\varepsilon(x)\ge(3|x|/2)^{m-n}.
+\]
+因 $(n-m)q=k$，$\|f_\varepsilon\|_1=1$，而
+\[
+\int_H |I_m f_\varepsilon|^q\,dx_H
+\ge c\int_{2\varepsilon}^{1/2}r^{k-1-(n-m)q}\,dr
+=c\log\frac1{4\varepsilon}\to\infty.
+\]
+故不存在常数 $C$ 使 $\|I_m f\|_{L^q(H)}\le C\|f\|_1$。在上述积分区域内 $|x-y|<3/4$，故将核截断于 $B_1$ 后结论不变。
+
+另取 $\varepsilon_j\downarrow0$。对 $x\in H\setminus\{0\}$，由 $y\mapsto |x-y|^{m-n}$ 在 $0$ 处连续，
+\[
+ I_m f_{\varepsilon_j}(x)
+ =\frac1{|B_{\varepsilon_j}|}\int_{B_{\varepsilon_j}}|x-y|^{m-n}\,dy
+ \longrightarrow |x|^{m-n}.
+\]
+若强型估计成立，由 Fatou 引理，
+\[
+ \int_{H\cap B_1}|x|^{-k}\,dx_H
+ \le\liminf_j\|I_m f_{\varepsilon_j}\|_{L^q(H)}^q\le C^q,
+\]
+与 $\int_0^1 r^{-1}\,dr=\infty$ 矛盾。
+\newpage
+\section{第 3 题}
+\subsection{问题}
+设 $1\le k\le n$，$S$ 为所有 $k$ 元坐标子集，$\lambda=\binom{n-1}{k-1}$。对开集 $\Omega\subset\R^n$ 及其坐标投影 $\Omega_I$，证明 $\|\prod_{I\in S}F_I(x_I)\|_{L^1(\Omega)}\le\prod_{I\in S}\|F_I\|_{L^\lambda(\Omega_I)}$。
+\subsection{解答}
+为证引理 4.23，将 $|F_I|$ 在 $\Omega_I$ 外补零，记为 $G_I$。每个坐标恰好出现在 $\binom{n-1}{k-1}=\lambda$ 个因子中。先对 $x_1$ 用 Hölder 不等式，
+\[
+ \int_\R\prod_{I\in S}G_I\,dx_1
+ \le\prod_{1\notin I}G_I
+ \prod_{1\in I}\left(\int_\R G_I^\lambda\,dx_1\right)^{1/\lambda}.
+\]
+一般地，令 $J_j=\{1,\ldots,j\}$，$J_0=\varnothing$，记
+\[
+ G_{I,j}=\left(\int_{\R^{|I\cap J_j|}}G_I^\lambda\,dx_{I\cap J_j}\right)^{1/\lambda}.
+\]
+若 $I\cap J_j=\varnothing$，约定 $G_{I,j}=G_I$。当 $j\in I$ 时，由 Tonelli 定理，
+\[
+ \int_\R G_{I,j-1}^\lambda\,dx_j
+ =\int_{\R^{|I\cap J_j|}}G_I^\lambda\,dx_{I\cap J_j}=G_{I,j}^\lambda.
+\]
+若 $j\notin I$，则 $G_{I,j-1}=G_{I,j}$ 与 $x_j$ 无关。因此对含 $j$ 的 $\lambda$ 个因子应用 Hölder 不等式，有
+\[
+ \int_\R\prod_{I\in S}G_{I,j-1}\,dx_j\le \prod_{I\in S}G_{I,j}.
+\]
+从 $j=1$ 到 $n$ 逐次积分，利用 $G_{I,n}=\|F_I\|_{L^\lambda(\Omega_I)}$，得
+\[
+ \int_\Omega\prod_{I\in S}|F_I(x_I)|\,dx
+ \le\int_{\R^n}\prod_{I\in S}G_I(x_I)\,dx
+ \le\prod_{I\in S}\|F_I\|_{L^\lambda(\Omega_I)}.
+\]
+\end{document}

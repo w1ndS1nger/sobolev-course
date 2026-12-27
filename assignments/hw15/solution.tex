@@ -1,0 +1,105 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业15}
+\author{}
+\date{2026 年 12 月 12 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业15}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 2 题}
+\subsection{问题}
+设 $\Omega$ 满足锥条件，$1<p<\infty$。由二阶估计推出 $u\in W^{m,p}(\Omega)$ 的各中间阶导数估计。
+\subsection{解答}
+记 $A_j=\sum_{|\alpha|=j}\|D^\alpha u\|_p$。将引理 5.5 的二阶估计对 $D^\alpha u$，$|\alpha|=k-1$，逐项应用并求和得
+\[
+A_k\le C(\delta A_{k+1}+\delta^{-1}A_{k-1}),\quad
+1\le k<m,\quad 0<\delta\le\delta_0 .
+\]
+对 $k$ 归纳证明
+\[
+ A_k\le C_k(\delta A_{k+1}+\delta^{-k}A_0).
+\]
+$k=1$ 时即引理 5.5。设结论对 $k-1$ 成立。取 $\eta=c\delta$，$0<c\le1$，则
+\[
+ \delta^{-1}A_{k-1}\le C_{k-1}\big(c A_k+c^{1-k}\delta^{-k}A_0\big).
+\]
+代入得
+\[
+A_k\le C\delta A_{k+1}+CC_{k-1}c A_k
++CC_{k-1}c^{1-k}\delta^{-k}A_0 .
+\]
+取 $c=\min\{1,(2CC_{k-1})^{-1}\}$，则
+\[
+ \tfrac12 A_k\le C\delta A_{k+1}+CC_{k-1}c^{1-k}\delta^{-k}A_0 .
+\]
+故归纳成立。
+当 $j=m-1$ 时已得所求。若 $j\le m-2$，逐次代入得
+\[
+ A_j\le C(\delta A_{j+1}+\delta^{-j}A_0)
+ \le C'(\delta^2 A_{j+2}+\delta^{-j}A_0)
+ \le\cdots\le C_m(\delta^{m-j}A_m+\delta^{-j}A_0).
+\]
+令 $\delta=\varepsilon^{1/(m-j)}$，对充分小的 $\varepsilon>0$ 得引理 5.6 的估计
+\[
+A_j\le C'(\varepsilon A_m+\varepsilon^{-j/(m-j)}A_0),\quad 1\le j<m .
+\]
+\newpage
+\section{第 3 题}
+\subsection{问题}
+不预用内插不等式，求定理 5.8 和 5.9 中的指数 $\theta$。
+\subsection{解答}
+取 $0\ne\phi\in C_c^\infty(\R^n)$，$\phi_\lambda(x)=\phi(\lambda x)$。换元 $y=\lambda x$ 得
+\[
+ \|\phi_\lambda\|_r=\lambda^{-n/r}\|\phi\|_r,\qquad
+ |\phi_\lambda|_{m,p}=\lambda^{m-n/p}|\phi|_{m,p}.
+\]
+(1) 定理 5.8。
+对 $\|u\|_q\le C|u|_{m,p}^\theta\|u\|_p^{1-\theta}$，要求齐次形式在全部尺度下成立，必须有
+\[
+-n/q=\theta(m-n/p)-(1-\theta)n/p,\qquad
+\boxed{\theta=\frac nm\left(\frac1p-\frac1q\right)} .
+\]
+若两边次数不同，令 $\lambda$ 趋零或无穷即可违反估计。
+(2) 定理 5.9。
+对 $\|u\|_\infty\le C|u|_{m,p}^\theta\|u\|_q^{1-\theta}$，平衡条件变为
+\[
+0=\theta(m-n/p)-(1-\theta)n/q,\qquad
+\boxed{\theta=\frac{np}{np+(mp-n)q}}.
+\]
+定理 5.8、5.9 中用的是全范数。取 $B_r(x_0)\subset\Omega$，令 $\phi\in C_c^\infty(B_1)$ 非零，$u_\lambda(x)=\phi(\lambda(x-x_0))$。当 $\lambda>\max\{1,1/r\}$ 时，
+\[
+ \|u_\lambda\|_{m,p}
+ =\lambda^{m-n/p}\sum_{k=0}^m\lambda^{k-m}|\phi|_{k,p}
+ \asymp\lambda^{m-n/p}.
+\]
+以定理 5.8 为例，代入后必须有 $\lambda^{-n/q}\le C_\phi\lambda^{m\theta-n/p}$。令 $\lambda\to\infty$ 得 $\theta\ge(n/p-n/q)/m$。同理，定理 5.9 要求 $0\le\theta(m-n/p)-(1-\theta)n/q$。故这两个指数是尺度条件允许的下界。尺度条件本身不足以推出嵌入。例如 $m=1,p=n\ge2$ 时，$u(x)=\log\log(e/|x|)$ 在 $B_1$ 上无界，但 $u\in L^n(B_1)$，且
+\[
+ \int_{B_1}|\nabla u|^n\,dx
+ =|S^{n-1}|\int_0^1\frac{dr}{r\log^n(e/r)}
+ =\frac{|S^{n-1}|}{n-1}.
+\]
+在 $B_1\setminus B_\varepsilon$ 上分部积分时，内边界项为 $O(\varepsilon^{n-1}\log\log(e/\varepsilon))\to0$，故 $u\in W^{1,n}(B_1)$。
+\end{document}

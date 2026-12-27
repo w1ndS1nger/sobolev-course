@@ -1,0 +1,106 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\title{作业1}
+\author{}
+\date{2026 年 9 月 8 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业1}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 2 题}
+\subsection{问题}
+设 $B(0,1)\subset\R^n$ 为单位球，$0<s<n$。证明
+\[
+\int_{B(0,1)}|x|^{-s}\,dx<\infty.
+\]
+\subsection{解答}
+奇点只在原点。先去掉 $B_\varepsilon(0)$，令 $x=r\omega$，则
+\[
+\begin{aligned}
+ \int_{\varepsilon<|x|<1}|x|^{-s}\,dx
+ &=\int_{S^{n-1}}\int_\varepsilon^1r^{-s}r^{n-1}\,dr\,d\sigma(\omega)\\
+ &=|S^{n-1}|\frac{1-\varepsilon^{n-s}}{n-s}.
+\end{aligned}
+\]
+因 $n-s>0$，令 $\varepsilon\downarrow0$，由单调收敛定理得
+$\int_{B(0,1)}|x|^{-s}\,dx=|S^{n-1}|/(n-s)<\infty$。
+\section{第 3 题}
+\subsection{问题}
+介绍弱星拓扑及相关概念，给出具体例子，并举出一个不可分 Hilbert 空间。
+\subsection{解答}
+设 $X$ 为赋范空间。在 $X^*$ 上比较两种收敛，
+\[
+\begin{aligned}
+ f_j\rightharpoonup f &\iff F(f_j)\to F(f), &&\forall F\in X^{**},\\
+ f_j\weakstar f &\iff f_j(x)\to f(x), &&\forall x\in X.
+\end{aligned}
+\]
+后一种对应弱星拓扑 $\sigma(X^*,X)$，即由半范数 $p_x(f)=|f(x)|$ 生成的拓扑。$f$ 的基本邻域形如
+\[
+ \{g\in X^*:\max_{1\le i\le m}|(g-f)(x_i)|<\varepsilon\}.
+\]
+由于 $Jx:f\mapsto f(x)$ 属于 $X^{**}$，弱收敛必推出弱星收敛。当 $X$ 自反时 $JX=X^{**}$，两种拓扑相同。
+
+弱星收敛一般不蕴含弱收敛。令 $X=c_0=\{x=(x_j):x_j\to0\}$，赋上确界范数。由 $c_0^*=\ell^1$，配对为 $\langle a,x\rangle=\sum_ja_jx_j$。令 $e_k$ 为第 $k$ 个单位序列，则对任意 $x\in c_0$，
+\[
+\langle e_k,x\rangle=x_k\to0,
+\]
+所以 $e_k\weakstar0$ 于 $\sigma(\ell^1,c_0)$。
+但取 $F=(1,1,\ldots)\in\ell^\infty=(\ell^1)^*$，则 $F(e_k)=1$，故 $e_k$ 不弱收敛到零。
+
+在 $L^\infty(0,2\pi)$ 中取 $u_k(t)=\sin kt$。对任意 $g\in L^1(0,2\pi)$，由 Riemann--Lebesgue 引理，
+\[
+\begin{aligned}
+ \int_0^{2\pi}g(t)u_k(t)\,dt&\to0,\\
+ \int_0^{2\pi}g(t)u_k^2(t)\,dt
+ &=\frac12\int_0^{2\pi}g(t)\,dt-\frac12\int_0^{2\pi}g(t)\cos(2kt)\,dt
+ \to\frac12\int_0^{2\pi}g(t)\,dt .
+\end{aligned}
+\]
+故 $u_k\weakstar0$，而 $u_k^2\weakstar1/2$。
+\subsubsection{不可分 Hilbert 空间}
+取 $I=\R$，令
+\[
+H=\ell^2(I)=\left\{a:I\to\F:
+\sup_{\substack{F\subset I\\F\text{ 有限}}}\sum_{i\in F}|a_i|^2<\infty\right\}.
+\]
+对 $a\in H$，
+\[
+ \#\{i:|a_i|\ge 1/m\}\le m^2\|a\|_2^2,
+\]
+故 $\{i:a_i\ne0\}=\bigcup_{m\ge1}\{i:|a_i|\ge1/m\}$ 至多可数。由 Cauchy--Schwarz 不等式，$\sum_i|a_i\overline{b_i}|\le\|a\|_2\|b\|_2$，故内积 $\langle a,b\rangle=\sum_i a_i\overline{b_i}$ 有意义。
+
+设 $(a^{(j)})$ 为 $H$ 中的 Cauchy 列，令
+\[
+ J=\bigcup_{j\ge1}\{i:a_i^{(j)}\ne0\}.
+\]
+$J$ 仍至多可数，故限制在 $J$ 上的序列在 $\ell^2(J)$ 中收敛到某个 $b$。令 $a|_J=b$，其余坐标取零，则
+\[
+ \|a^{(j)}-a\|_H^2=\sum_{i\in J}|a_i^{(j)}-b_i|^2\to0.
+\]
+所以 $H$ 是 Hilbert 空间。
+
+又 $\|e_i-e_j\|_2=\sqrt2$（$i\ne j$），故 $B(e_i,1/2)$ 两两不交。稠密集须与每个球相交，因而不可数。
+
+\end{document}

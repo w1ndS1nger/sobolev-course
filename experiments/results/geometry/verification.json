@@ -1,0 +1,165 @@
+{
+  "config": {
+    "model": "straight_notch_piecewise_cubic_v1",
+    "angles_deg": [
+      210,
+      240,
+      270,
+      300
+    ],
+    "target_area": 1.0,
+    "straight_length": 0.25,
+    "samples_per_curve": 128,
+    "area_check_resolutions": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "output_dir": "experiments/results/geometry"
+  },
+  "normalization": "Exact curved area via Green formula and Gaussian polynomial quadrature",
+  "note": "Sampled polygon area approaches one; it is NOT renormalized separately.",
+  "checks": [
+    {
+      "alpha_deg": 210.0,
+      "target_curved_area": 1.0,
+      "unscaled_curved_area": 2.077036889748164,
+      "normalization_scale": 0.6938696551481562,
+      "polygon_area": 0.9999833495477175,
+      "top_corner": [
+        0.0,
+        0.3122413448166703
+      ],
+      "straight_length_scaled": 0.17346741378703906,
+      "samples_per_curve": 128,
+      "simple_polygon": true,
+      "symmetry_error": 1.2412670766236366e-16,
+      "measured_angle_deg": 209.99999999999997,
+      "max_tangent_join_error": 1.5700924586837752e-16,
+      "area_convergence": [
+        {
+          "samples_per_curve": 16,
+          "absolute_area_error": 0.0010653359902522697
+        },
+        {
+          "samples_per_curve": 32,
+          "absolute_area_error": 0.00026638979867477097
+        },
+        {
+          "samples_per_curve": 64,
+          "absolute_area_error": 6.660093723809268e-05
+        },
+        {
+          "samples_per_curve": 128,
+          "absolute_area_error": 1.6650452282496175e-05
+        }
+      ]
+    },
+    {
+      "alpha_deg": 240.0,
+      "target_curved_area": 1.0,
+      "unscaled_curved_area": 2.1973134665205265,
+      "normalization_scale": 0.6746118899768778,
+      "polygon_area": 0.9999809222751799,
+      "top_corner": [
+        0.0,
+        0.30357535048959505
+      ],
+      "straight_length_scaled": 0.16865297249421946,
+      "samples_per_curve": 128,
+      "simple_polygon": true,
+      "symmetry_error": 1.5700924586837752e-16,
+      "measured_angle_deg": 240.0,
+      "max_tangent_join_error": 1.1102230246251565e-16,
+      "area_convergence": [
+        {
+          "samples_per_curve": 16,
+          "absolute_area_error": 0.0012203114437749907
+        },
+        {
+          "samples_per_curve": 32,
+          "absolute_area_error": 0.00030520413612755704
+        },
+        {
+          "samples_per_curve": 64,
+          "absolute_area_error": 7.630892623078367e-05
+        },
+        {
+          "samples_per_curve": 128,
+          "absolute_area_error": 1.9077724820126818e-05
+        }
+      ]
+    },
+    {
+      "alpha_deg": 270.0,
+      "target_curved_area": 1.0,
+      "unscaled_curved_area": 2.302133080376491,
+      "normalization_scale": 0.6590749225311925,
+      "polygon_area": 0.9999785939870224,
+      "top_corner": [
+        0.0,
+        0.29658371513903664
+      ],
+      "straight_length_scaled": 0.16476873063279812,
+      "samples_per_curve": 128,
+      "simple_polygon": true,
+      "symmetry_error": 1.6653345369377348e-16,
+      "measured_angle_deg": 270.0,
+      "max_tangent_join_error": 1.1102230246251565e-16,
+      "area_convergence": [
+        {
+          "samples_per_curve": 16,
+          "absolute_area_error": 0.0013689502663063458
+        },
+        {
+          "samples_per_curve": 32,
+          "absolute_area_error": 0.00034243462643612776
+        },
+        {
+          "samples_per_curve": 64,
+          "absolute_area_error": 8.56209728503643e-05
+        },
+        {
+          "samples_per_curve": 128,
+          "absolute_area_error": 2.140601297762057e-05
+        }
+      ]
+    },
+    {
+      "alpha_deg": 300.0,
+      "target_curved_area": 1.0,
+      "unscaled_curved_area": 2.3843524478543747,
+      "normalization_scale": 0.6476118308586747,
+      "polygon_area": 0.9999764458917324,
+      "top_corner": [
+        0.0,
+        0.29142532388640363
+      ],
+      "straight_length_scaled": 0.16190295771466867,
+      "samples_per_curve": 128,
+      "simple_polygon": true,
+      "symmetry_error": 1.1102230246251565e-16,
+      "measured_angle_deg": 300.0,
+      "max_tangent_join_error": 2.0014830212433605e-16,
+      "area_convergence": [
+        {
+          "samples_per_curve": 16,
+          "absolute_area_error": 0.0015060703228724215
+        },
+        {
+          "samples_per_curve": 32,
+          "absolute_area_error": 0.00037678283905373533
+        },
+        {
+          "samples_per_curve": 64,
+          "absolute_area_error": 9.42122884094454e-05
+        },
+        {
+          "samples_per_curve": 128,
+          "absolute_area_error": 2.3554108267598295e-05
+        }
+      ]
+    }
+  ]
+}

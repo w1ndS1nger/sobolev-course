@@ -1,0 +1,760 @@
+% Standalone course slides; no external document references.
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage[UTF8,fontset=windows]{ctex}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{173F48}
+\definecolor{warm}{HTML}{AA613E}
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\small 爱心区域上的泊松方程\quad\insertframenumber/\inserttotalframenumber\hspace{5mm}\vspace{3mm}}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\newcommand{\why}[1]{\par\medskip{\color{ink}\textbf{这一步的作用：}#1}}
+\newcommand{\normE}[1]{\left\|#1\right\|_a}
+\newcommand{\grad}{\nabla}
+\begin{document}
+
+\begin{frame}{1\quad 从一块均匀产热的爱心薄板开始}
+把爱心看成一块薄板：内部持续、均匀产热；外边缘保持零温。
+\[
+u(x,y)=\text{位置 }(x,y)\text{ 处达到平衡后的温度}.
+\]
+如果挖去数字形孔洞，也把孔洞边缘保持零温。
+\medskip
+\begin{enumerate}
+\item 怎样计算整个区域的温度分布？
+\item 顶部缺口的角度改变，温度怎样变化？
+\item 孔洞的形状、大小和位置怎样影响温度？
+\end{enumerate}
+\why{用一个具体模型，串起偏微分方程、局部分析与数值计算。}
+\end{frame}
+
+\begin{frame}{2\quad 把物理问题写成一个边值问题}
+$G\subset\mathbb R^2$ 是材料所在的区域，$\partial G$ 是它的全部边界。
+\[
+\boxed{\begin{cases}-\Delta u=1,&(x,y)\in G,\\u=0,&(x,y)\in\partial G.\end{cases}}
+\]
+\[
+\Delta u:=\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2},
+\qquad\grad u:=\left(\frac{\partial u}{\partial x},\frac{\partial u}{\partial y}\right).
+\]
+$\Delta$ 是 Laplace 算子，$\grad u$ 描述温度变化；右端 $1$ 表示均匀产热。
+\why{边界值 $u=0$ 是固定温度条件；它不是绝热条件 $\partial_nu=0$。}
+\end{frame}
+
+\begin{frame}{3\quad 顶部角度怎样量，求解区域怎样定义？}
+\begin{columns}
+\column{.45\textwidth}
+\includegraphics[width=\linewidth]{delivery/latex/figures/heart_angle.png}\par{\scriptsize 几何示意，非数值解。}
+\column{.51\textwidth}
+\[
+G=\Omega_\alpha\setminus\overline D.
+\]
+$\Omega_\alpha$ 是无孔爱心，$D$ 是被挖去的数字\textbf{笔画}；所有新增边界仍满足 $u=0$。
+\[
+\pi<\alpha<2\pi,\qquad\beta=2\pi-\alpha.
+\]
+$\alpha$ 从区域内部量，$\beta$ 是空白缺口。连续无孔区域面积固定为 $1$。
+\end{columns}
+\why{角点两侧是真正直线段，远处接分段三次 Bézier 曲线；固定面积仍会改变整体轮廓。}
+\end{frame}
+
+\begin{frame}{4\quad 数字孔洞需要一个明确的几何定义}
+\[
+G=\Omega_\alpha\setminus\overline D,
+\qquad D=\text{七段式数字的矩形笔画并集}.
+\]
+\begin{itemize}
+\item 先将整组数字的实际包围盒居中，再按尺度 $\rho$ 缩放、平移。
+\item 厚度系数 $t$：笔画宽度 $\rho t$，这两组数字的字高 $\rho(1+t)$。
+\item 默认 $\rho=0.25$、$t=0.12$、中心 $(0,-0.10)$。
+\item ``0'' 围住的小岛保留；每个剩余分量都求解同一方程。
+\end{itemize}
+\why{“同尺寸”和“同挖孔面积”是两种不同的比较条件。}
+\end{frame}
+
+\begin{frame}{5\quad 圆盘上，为什么可以把 PDE 化成 ODE？}
+圆盘半径为 $R$，先寻找径向解 $u=u(r)$：
+\[
+-\left(u''(r)+\frac1r u'(r)\right)=1.
+\]
+两边乘 $r$，把左边写成一个导数：
+\[
+-(ru')'=r
+\quad\Longrightarrow\quad
+ru'=-\frac{r^2}{2}+C.
+\]
+要求解在圆心光滑，排除 $C\log r$ 分支，因此 $C=0$。
+\[
+u'=-\frac r2\quad\Longrightarrow\quad u=-\frac{r^2}{4}+C_0.
+\]
+\why{对称性把二维问题降为一维；圆心条件排除不允许的分支。}
+\end{frame}
+
+\begin{frame}{6\quad 解析解给出了哪些可检查的数？}
+由 $u(R)=0$ 确定常数：
+\[
+\boxed{u(r)=\frac{R^2-r^2}{4}},\qquad
+\boxed{M:=\max u=\frac{R^2}{4}}.
+\]
+积分指标要带上极坐标的面积元：
+\[
+\begin{aligned}
+T:=\int_Gu\,dx
+&=2\pi\int_0^R\frac{R^2-r^2}{4}\,r\,dr\\
+&=\frac{\pi}{2}\left[\frac{R^2r^2}{2}-\frac{r^4}{4}\right]_0^R
+=\boxed{\frac{\pi R^4}{8}}.
+\end{aligned}
+\]
+\why{解析解同时检查整个场、峰值和积分，不能只检查一张图。}
+\end{frame}
+
+\begin{frame}{7\quad 为什么不直接要求解处处二阶可导？}
+圆盘给出了光滑解析解。带凹角时，边界附近可能出现很陡的变化。
+\[
+\text{强形式： }-\Delta u=1
+\quad\text{需要解释二阶导数。}
+\]
+\[
+\text{目标：把一个导数转给测试函数，只保留 }\grad u.
+\]
+\medskip
+测试函数 $v$ 表示一个允许的局部扰动；零边界问题中也要求 $v$ 在边界为零。
+\why{先降低对导数的要求，才能同时容纳角点解与分片线性近似。}
+\end{frame}
+
+\begin{frame}{8\quad 为什么先把二阶方程改写成积分等式？}
+暂设 $u$ 光滑，取边界为零的测试函数 $v$：
+\[
+\int_G(-\Delta u)v\,dx=\int_Gv\,dx.
+\]
+用 Green 公式分部积分；$\partial_nu=\grad u\cdot n$ 是外法向导数：
+\[
+\int_G\grad u\cdot\grad v\,dx
+-\underbrace{\int_{\partial G}\partial_nu\,v\,ds}_{v=0\text{，不是 }\partial_nu=0}
+=\int_Gv\,dx.
+\]
+\[
+\boxed{a(u,v)=\ell(v)},\qquad
+a(u,v):=\int_G\grad u\cdot\grad v,\quad\ell(v):=\int_Gv.
+\]
+\why{只剩一阶导数；角点附近没有良好二阶导数的解也能被容纳。}
+\end{frame}
+
+\begin{frame}{9\quad 什么是平方可积、弱导数与 H¹？}
+先定义积分意义下的大小：
+\[
+L^2(G)=\left\{v:\int_G|v|^2<\infty\right\},\qquad
+\|v\|_{L^2}:=\left(\int_G|v|^2\right)^{1/2}.
+\]
+$g_x$ 是 $v$ 的弱 $x$ 导数，若对所有光滑、紧支撑的 $\varphi$ 有
+\[
+\int_Gv\,\partial_x\varphi=-\int_Gg_x\varphi.
+\]
+\[
+H^1(G)=\{v\in L^2(G):g_x,g_y\in L^2(G)\},\quad
+\|v\|_{H^1}^2=\|v\|_{L^2}^2+\|\grad v\|_{L^2}^2.
+\]
+\why{用分部积分定义导数，不要求每一点都存在经典导数。}
+\end{frame}
+
+\begin{frame}{10\quad 零边界怎样进入函数空间？}
+对 $H^1$ 函数，边界值不能总按逐点取值理解；用\textbf{边界迹}表示其边界限制。
+\[
+H_0^1(G)=\overline{C_c^\infty(G)}^{\,H^1}.
+\]
+$C_c^\infty(G)$：光滑且在边界附近为零的函数。对本课有界、分段光滑的域，$H_0^1$ 对应零边界迹。
+\[
+\text{能量 }E(v):=\int_G|\grad v|^2<\infty.
+\]
+\why{解与测试函数都在 $H_0^1(G)$ 中；“有限能量”和“零边界”同时得到表达。}
+\end{frame}
+
+\begin{frame}{11\quad Poincaré 不等式为什么与零边界有关？}
+平移坐标后，把 $v\in C_c^\infty(G)$ 零延拓到包含 $G$ 的正方形 $Q=(0,L)^2$。
+\[
+v(x,y)=\int_0^x\partial_xv(t,y)\,dt.
+\]
+由 Cauchy--Schwarz 不等式，
+\[
+|v(x,y)|^2\le L\int_0^L|\partial_xv(t,y)|^2\,dt.
+\]
+再对 $x,y$ 积分，并由闭包推广到 $H_0^1(G)$：
+\[
+\boxed{\|v\|_{L^2(G)}\le L\|\grad v\|_{L^2(G)}}.
+\]
+\why{零边界排除了任意常数；能量范数因此控制整个函数。}
+\end{frame}
+
+\begin{frame}{12\quad 为什么弱解存在且唯一？}
+在零边界空间 $H_0^1(G)$ 上，取能量内积与范数
+\[
+a(v,w)=\int_G\grad v\cdot\grad w,\qquad\|v\|_a=\|\grad v\|_{L^2}.
+\]
+Poincaré 不等式使 $\|\cdot\|_a$ 与 $H^1$ 范数等价，故完备性保留；这个空间是 Hilbert 空间。且
+\[
+|\ell(v)|\le |G|^{1/2}\|v\|_{L^2}\le C|G|^{1/2}\|v\|_a.
+\]
+\textbf{Riesz 表示定理：}Hilbert 空间上的有界线性泛函可唯一表示为与某个元素的内积。因此存在唯一
+\[
+\boxed{u\in H_0^1(G):\quad a(u,v)=\ell(v)\quad\forall v\in H_0^1(G).}
+\]
+\why{得到有限能量弱解，不必要求它处处二阶可导。}
+\end{frame}
+
+\begin{frame}{13\quad 不用抽象定理，怎样看出唯一性？}
+假设 $u_1,u_2$ 都满足弱形式。相减，令 $w=u_1-u_2$：
+\[
+a(w,v)=0\qquad\forall v\in H_0^1(G).
+\]
+因为 $w\in H_0^1(G)$，可以选 $v=w$：
+\[
+0=a(w,w)=\int_G|\grad w|^2\,dx.
+\]
+再用 Poincaré 不等式：
+\[
+\|w\|_2\le C\|\grad w\|_2=0
+\quad\Longrightarrow\quad\boxed{u_1=u_2}.
+\]
+\why{“选什么测试函数”决定了能从弱形式中提取什么信息。}
+\end{frame}
+
+\begin{frame}{14\quad 为什么积分 $T$ 又等于能量？}
+弱形式中选合法的测试函数 $v=u$：
+\[
+\boxed{T(G):=\ell(u)=a(u,u)=\int_G|\grad u|^2}.
+\]
+进一步令 $J(v)=\tfrac12a(v,v)-\ell(v)$，对 $v=u+w$ 展开：
+\[
+\begin{aligned}
+J(u+w)-J(u)
+&=a(u,w)-\ell(w)+\tfrac12a(w,w)\\
+&=\tfrac12a(w,w)\ge0.
+\end{aligned}
+\]
+\why{解也是能量的极小点；这一结构稍后会变成有限元的最佳逼近。}
+\end{frame}
+
+\begin{frame}{15\quad 为什么零边界解不会出现负温度？}
+定义负部 $u^-:=\max\{-u,0\}\in H_0^1(G)$，取 $v=u^-$。
+\[
+\grad u^-=
+\begin{cases}-\grad u,&u<0,\\0,&u\ge0\quad\text{（几乎处处）}.
+\end{cases}
+\]
+因此弱形式给出
+\[
+-\int_G|\grad u^-|^2\,dx
+=\int_Gu^-\,dx\ge0.
+\]
+左边非正、右边非负，只能都为零。由零边界条件，$u^-=0$，即 $u\ge0$。
+\why{正性让我们能够比较有孔与无孔的解。}
+\end{frame}
+
+\begin{frame}{16\quad 挖去零温孔洞，为什么解会降低？}
+将 $H_0^1(G)$ 测试函数零延拓到 $\Omega$ 后相减。令 $w=u_\Omega-u_G$：
+\[
+-\Delta w=0,\qquad
+w|_{\partial\Omega}=0,\qquad
+w|_{\partial D}=u_\Omega\ge0.
+\]
+边界迹非负，故 $w^-\in H_0^1(G)$。用它测试差方程：
+\[
+0=a(w,w^-)=-\|\grad w^-\|_2^2\quad\Longrightarrow\quad w^-=0.
+\]
+因此
+\[
+\boxed{0\le u_G\le u_\Omega\quad\text{在 }G\text{ 内}}.
+\]
+将 $u_G$ 在孔洞中延拓为零，还得到 $T(G)\le T(\Omega)$。
+\why{这能比较“有孔与无孔”，但不能直接排列两个互不包含的数字。}
+\end{frame}
+
+\begin{frame}{17\quad 为什么比较角度前要控制区域面积？}
+把整个区域放大 $s$ 倍。令 $y=sx$，构造
+\[
+u_s(y)=s^2u(y/s).
+\]
+链式法则给出 $-\Delta_yu_s=1$，且新边界仍为零。
+\[
+\begin{aligned}
+T(sG)&=\int_{sG}s^2u(y/s)\,dy\\
+&=s^4\int_Gu(x)\,dx=s^4T(G).
+\end{aligned}
+\]
+面积只放大 $s^2$ 倍，而积分放大 $s^4$ 倍。
+\why{固定面积排除整体尺寸效应；它并不意味着其余形状完全相同。}
+\end{frame}
+
+\begin{frame}{18\quad 角点附近，应研究哪个局部问题？}
+\begin{columns}
+\column{.61\textwidth}
+角点取为原点，$r$ 是距离，$\theta$ 是点的极角：
+\[
+0<r<\varepsilon,\qquad0<\theta<\alpha.
+\]
+\[
+\Delta=\partial_{rr}+\frac1r\partial_r+\frac1{r^2}\partial_{\theta\theta}.
+\]
+先找满足两边零值条件的\textbf{调和模式} $S$。完整解仍满足 $-\Delta u=1$。
+\column{.34\textwidth}
+\begin{tikzpicture}[scale=1.05]
+\fill[ink!8] (0,0)--(1.7,0) arc(0:270:1.7)--cycle;
+\draw[thick,ink] (1.7,0)--(0,0)--(0,-1.7);
+\draw[->,warm,thick] (.7,0) arc(0:270:.7);
+\node at (-.85,-.45){$\alpha$};
+\draw[->] (0,0)--(120:1.4) node[above]{$(r,\theta)$};
+\draw[->] (.36,0) arc(0:120:.36);
+\node at (.22,.55){$\theta$};
+\end{tikzpicture}
+\end{columns}
+\why{$\alpha$ 是固定的区域参数；$\theta$ 是在区域内变化的坐标。}
+\end{frame}
+
+\begin{frame}{19\quad 把 $S=r^\lambda\Phi(\theta)$ 代入，会得到什么？}
+先逐项求导：
+\[
+\partial_rS=\lambda r^{\lambda-1}\Phi,\qquad
+\partial_{rr}S=\lambda(\lambda-1)r^{\lambda-2}\Phi,
+\qquad\partial_{\theta\theta}S=r^\lambda\Phi''.
+\]
+代入极坐标 Laplace 算子：
+\[
+\begin{aligned}
+\Delta S
+&=r^{\lambda-2}\bigl[\lambda(\lambda-1)\Phi+\lambda\Phi+\Phi''\bigr]\\
+&=r^{\lambda-2}\bigl[\lambda^2\Phi+\Phi''\bigr].
+\end{aligned}
+\]
+\[
+\Delta S=0\quad\Longrightarrow\quad\boxed{\Phi''+\lambda^2\Phi=0}.
+\]
+\why{二维角点问题变成一个区间上的常微分方程。}
+\end{frame}
+
+\begin{frame}{20\quad 两条边界怎样选出允许的指数？}
+对 $\lambda>0$，常微分方程的通解为
+\[
+\Phi(\theta)=A\cos(\lambda\theta)+B\sin(\lambda\theta).
+\]
+依次使用两个边界条件：
+\[
+\begin{aligned}
+\Phi(0)=0&\quad\Longrightarrow\quad A=0,\\
+\Phi(\alpha)=0,\ B\ne0&\quad\Longrightarrow\quad\sin(\lambda\alpha)=0.
+\end{aligned}
+\]
+\[
+\lambda_k=\frac{k\pi}{\alpha},\quad k=1,2,\ldots;
+\qquad\boxed{\lambda_1=\frac\pi\alpha}.
+\]
+$\lambda=0$ 只给出平凡角向解；负指数的梯度能量在角点发散。
+\why{几何内角直接进入最低正指数；负指数分支不能满足有限能量要求。}
+\end{frame}
+
+\begin{frame}{21\quad 内角 $240^\circ$ 的模式长什么样？}
+\[
+\alpha=\frac{4\pi}{3}\quad\Longrightarrow\quad
+\lambda_1=\frac34,\qquad
+S=r^{3/4}\sin\frac{3\theta}{4}.
+\]
+在角平分线 $\theta=\alpha/2=2\pi/3$ 上：
+\[
+S(r,\alpha/2)=r^{3/4},\qquad
+\partial_rS(r,\alpha/2)=\frac34r^{-1/4}.
+\]
+当 $r\to0$，$S\to0$，但径向导数变大。
+\why{“奇异”并不表示温度无穷大，而可以表示温度变化率无界。}
+\end{frame}
+
+\begin{frame}{22\quad 梯度无界，为什么仍有有限能量？}
+对 $S=r^\lambda\sin(\lambda\theta)$，$0<\lambda<1$：
+\[
+|\grad S|^2=(\partial_rS)^2+\frac1{r^2}(\partial_\theta S)^2
+=\lambda^2r^{2\lambda-2}.
+\]
+二维面积元为 $r\,dr\,d\theta$，于是
+\[
+\int_0^\alpha\!\int_0^\varepsilon|\grad S|^2r\,dr\,d\theta
+=\alpha\lambda^2\int_0^\varepsilon r^{2\lambda-1}\,dr
+=\frac{\alpha\lambda}{2}\varepsilon^{2\lambda}<\infty.
+\]
+\why{点态无界与平方可积并不矛盾；弱解空间 $H^1$ 仍然合适。}
+\end{frame}
+
+\begin{frame}{23\quad 为什么同一个模式通常不属于 $H^2$？}
+$H^2$ 要求函数及一、二阶弱导数都平方可积；$D^2S$ 是二阶偏导矩阵。
+对这里的非多项式模式，二阶导数量级是 $r^{\lambda-2}$。
+\[
+\int_{r<\varepsilon}|D^2S|^2\,dx
+\quad\text{含有}\quad
+\int_0^\varepsilon r^{2\lambda-4}r\,dr
+=\int_0^\varepsilon r^{2\lambda-3}\,dr.
+\]
+幂函数在零点可积要求指数大于 $-1$：
+\[
+2\lambda-3>-1\quad\Longleftrightarrow\quad\lambda>1.
+\]
+凹角给出 $\lambda=\pi/\alpha<1$，因此非零基本奇异项不在 $H^2$。
+\why{常见的“光滑解一阶能量误差”估计，不能不加条件地照搬。}
+\end{frame}
+
+\begin{frame}{24\quad 局部指数与整体系数分别由谁决定？}
+在局部直边凹角、齐次 Dirichlet 边界与光滑右端等条件下，局部写为：
+\[
+\boxed{u=u_{\rm reg}+c\,\chi(r)r^{\pi/\alpha}\sin\frac{\pi\theta}{\alpha}}.
+\]
+\begin{description}
+\item[$\chi(r)$] 角点附近等于 $1$，远处截断。
+\item[$\pi/\alpha$] 由局部开角和边界类型决定。
+\item[$c$] 由全局问题决定，可能为零；远处加孔可能改变它。
+\end{description}
+$u_{\rm reg}$ 是较光滑的余项；在相应角点理论条件下具有 $H^2$ 正则性。
+\why{保持顶部角度而改变数字，可以保持局部指数，却改变奇异项的强度。}
+\end{frame}
+
+\begin{frame}{25\quad 有限元怎样把无限维问题变成有限维？}
+真实曲线域先近似为折线域。以下固定这个计算域，记为 $G$；$u$ 是其精确解，$u_h$ 是离散解。
+\[
+V_h=\{v_h\in C^0(\overline G):v_h|_K\in\mathbb P_1,
+\ v_h|_{\partial G}=0\}\subset H_0^1(G).
+\]
+$\mathcal T_h$ 是三角网格；$C^0$ 表示连续，$\mathbb P_1=\mathrm{span}\{1,x,y\}$。
+内部节点编号集合为 $I$，边界节点集合为 $B$。用节点基函数表示
+\[
+u_h=\sum_{j\in I}U_j\phi_j,\qquad\phi_j(P_i)=\begin{cases}1,&i=j,\\0,&i\ne j.\end{cases}
+\]
+有限元问题只要求
+\[
+a(u_h,v_h)=\ell(v_h)\qquad\forall v_h\in V_h.
+\]
+\why{未知量从一个函数变成节点值 $U_j$；同域条件对后面的误差证明重要。}
+\end{frame}
+
+\begin{frame}{26\quad 在单位直角三角形上，基函数怎样写？}
+\begin{columns}
+\column{.50\textwidth}
+\begin{tikzpicture}[scale=3]
+\draw[thick,ink] (0,0)--(1,0)--(0,1)--cycle;
+\fill (0,0) circle(.018) node[below left]{$P_1=(0,0)$};
+\fill (1,0) circle(.018) node[below]{$P_2=(1,0)$};
+\fill (0,1) circle(.018) node[above]{$P_3=(0,1)$};
+\node at (.28,.29){$|K|=1/2$};
+\end{tikzpicture}
+\column{.46\textwidth}
+\[
+\phi_1=1-x-y,\quad\phi_2=x,\quad\phi_3=y.
+\]
+检查三个顶点处的值，再求梯度：
+\[
+\begin{aligned}
+\grad\phi_1&=(-1,-1),\\
+\grad\phi_2&=(1,0),\\
+\grad\phi_3&=(0,1).
+\end{aligned}
+\]
+\end{columns}
+\why{线性基函数的梯度在每个单元内是常向量，积分因此很简单。}
+\end{frame}
+
+\begin{frame}{27\quad 怎样手算一个局部线性系统？}
+对上一页的三角形，逐个计算梯度点积：
+\[
+K^K_{ij}=\int_K\grad\phi_i\cdot\grad\phi_j
+=|K|\,\grad\phi_i\cdot\grad\phi_j.
+\]
+\[
+\boxed{K^K=\frac12
+\begin{pmatrix}2&-1&-1\\-1&1&0\\-1&0&1\end{pmatrix}},\qquad
+\boxed{F^K=\frac16\begin{pmatrix}1\\1\\1\end{pmatrix}}.
+\]
+$F_i^K=|K|/3$ 来自线性基函数的积分。局部矩阵行和为零，对应常数的梯度为零。
+\why{一般三角形也用梯度点积乘面积；局部贡献再按共享节点相加。}
+\end{frame}
+
+\begin{frame}{28\quad 小矩阵怎样拼成整个区域的方程？}
+对全局内部基函数 $\phi_i$ 测试，按单元拆开积分：
+\[
+\sum_{j\in I}\underbrace{\left(\sum_{K\in\mathcal T_h}
+\int_K\grad\phi_j\cdot\grad\phi_i\right)}_{K_{ij}}U_j
+=\underbrace{\sum_{K\in\mathcal T_h}\int_K\phi_i}_{F_i}.
+\]
+共享节点收到相邻单元的贡献；不相邻的基函数给出零项。
+\[
+K_{II}U_I=F_I\qquad(U_B=0).
+\]
+若 $U_I\ne0$，对应 $v_h\ne0$，则
+\[
+U_I^TK_{II}U_I=a(v_h,v_h)>0.
+\]
+\why{零边界消除了常数零空间，得到稀疏对称正定系统。}
+\end{frame}
+
+\begin{frame}{29\quad 为什么有限元误差与离散空间正交？}
+连续解与离散解都能用同一个 $v_h\in V_h$ 测试：
+\[
+\begin{aligned}
+a(u,v_h)&=\ell(v_h),\\
+a(u_h,v_h)&=\ell(v_h).
+\end{aligned}
+\]
+相减，令 $e_h=u-u_h$：
+\[
+\boxed{a(e_h,v_h)=0\qquad\forall v_h\in V_h}
+\quad\text{（Galerkin 正交）}.
+\]
+这里的“正交”指内积 $a(\cdot,\cdot)$，不是逐点乘积为零。
+\why{有限元不仅解出一组数，它还是把 $u$ 投影到 $V_h$。}
+\end{frame}
+
+\begin{frame}{30\quad 正交性怎样推出最佳逼近？}
+任取 $v_h\in V_h$，分解
+\[
+u-v_h=(u-u_h)+(u_h-v_h)=e_h+(u_h-v_h).
+\]
+定义能量范数 $\normE{v}^2=a(v,v)$。因 $u_h-v_h\in V_h$，交叉项为零：
+\[
+\normE{u-v_h}^2
+=\normE{e_h}^2+\normE{u_h-v_h}^2
+\ge\normE{e_h}^2.
+\]
+取 $v_h=u_h$ 即达到等号，因此
+\[
+\boxed{\normE{u-u_h}=\inf_{v_h\in V_h}\normE{u-v_h}}.
+\]
+\why{误差分析转化为：这个网格上的分片线性函数能多好地逼近 $u$？}
+\end{frame}
+
+\begin{frame}{31\quad 角点正则性怎样进入收敛阶？}
+令 $h$ 为最大单元边长。假设三角形不退化且各单元尺度相近（形状正则、准均匀）。引用逼近估计：
+\[
+\inf_{v_h\in V_h}\normE{u-v_h}
+\le C h^s\|u\|_{H^{1+s}(G)},\qquad0<s\le1.
+\]
+$H^{1+s}$ 表示比一阶导数多 $s$ 阶正则性；$s=1$ 对应二阶导数平方可积。结合最佳逼近：
+\[
+\boxed{\normE{u-u_h}\le Ch^s\|u\|_{H^{1+s}(G)}}.
+\]
+光滑情形可取 $s=1$；凹角非零奇异项一般只允许 $s<\lambda=\pi/\alpha$。
+\medskip\par
+仅此角点限制全域正则性时，$\alpha=240^\circ$ 可取 $s=3/4-\varepsilon$，其中 $0<\varepsilon<3/4$。
+\why{多个角点须取最小的相关指数；数字孔洞也会引入限制。}
+\end{frame}
+
+\begin{frame}{32\quad 为什么积分 $T$ 的误差会是能量误差的平方？}
+\textbf{限定：}同一个固定域，$f=1$，零边界，相容 Galerkin 离散，精确装配与求解。
+\[
+T=a(u,u),\qquad T_h:=\ell(u_h)=a(u_h,u_h).
+\]
+用 $u_h\in V_h$ 测试正交性：$a(u,u_h)=a(u_h,u_h)$。于是
+\[
+\begin{aligned}
+\normE{u-u_h}^2
+&=a(u,u)-2a(u,u_h)+a(u_h,u_h)\\
+&=T-T_h.
+\end{aligned}
+\]
+\[
+\boxed{T-T_h=\normE{u-u_h}^2\ge0}.
+\]
+\why{整体积分可以比能量误差收敛得更快；跨越不同几何域时不能直接套用。}
+\end{frame}
+
+\begin{frame}{33\quad 没有解析解，怎样知道哪里需要加密？}
+这里 $f=1$。定义弱残差 $R(v)=\ell(v)-a(u_h,v)$。逐单元分部积分：
+\[
+R(v)=\sum_K\int_K(f+\Delta u_h)v
+-\sum_{e\ \text{内部边}}\int_e j_e v,
+\]
+其中相邻单元的外法向相反，
+\[
+j_e=\grad u_h|_{K^+}\cdot n_+
++\grad u_h|_{K^-}\cdot n_-.
+\]
+P1 单元内 $\Delta u_h=0$；但跨边的法向导数一般不连续。
+\why{误差留下两类可计算的痕迹：单元残差与边通量跳跃。}
+\end{frame}
+
+\begin{frame}{34\quad 指标中的网格尺度从哪里来？}
+设网格形状正则，$h_K=\mathrm{diam}K$、$h_e=|e|$。引用局部平均准插值 $\Pi_hv\in V_h$ 的估计；$\omega_K,\omega_e$ 是邻近单元区域：
+\[
+\|v-\Pi_hv\|_{L^2(K)}\le Ch_K\|\grad v\|_{L^2(\omega_K)},
+\]
+\[
+\|v-\Pi_hv\|_{L^2(e)}\le Ch_e^{1/2}\|\grad v\|_{L^2(\omega_e)}.
+\]
+由 $R(v_h)=0$，可写 $R(v)=R(v-\Pi_hv)$。代入残差式，逐项用 Cauchy--Schwarz：
+\[
+|R(v)|\le C\eta\|\grad v\|_2\qquad(\eta\text{ 在下一页定义}).
+\]
+\why{单元贡献出现 $h_K^2$，边贡献出现 $h_e$；它们来自局部逼近尺度。}
+\end{frame}
+
+\begin{frame}{35\quad 怎样把残差变成单元的细化指标？}
+正式模型 $f=1$ 的残差指标为
+\[
+\boxed{\eta_K^2=h_K^2\|1\|_{L^2(K)}^2
++\frac12\sum_{e\subset\partial K\cap G}
+ h_e\|j_e\|_{L^2(e)}^2}.
+\]
+\begin{description}
+\item[$h_K,h_e$] 单元直径和边长，赋予两种残差合适的尺度。
+\item[$1/2$] 每条内部边属于两个单元，分摊其贡献。
+\item[$\eta^2=\sum_K\eta_K^2$] 汇总整张网格；局部 $\eta_K$ 用来排序。
+\end{description}
+\why{计算中使用的是误差指标；没有校准常数时，不把它当作认证误差界。}
+\end{frame}
+
+\begin{frame}{36\quad 选哪些单元加密，才能把算力用在关键处？}
+将 $\eta_K^2$ 从大到小排序，选择集合 $\mathcal M$，使
+\[
+\sum_{K\in\mathcal M}\eta_K^2
+\ge\vartheta\sum_{K\in\mathcal T_h}\eta_K^2,
+\qquad0<\vartheta<1.
+\]
+本项目取 $\vartheta=0.5$：标记单元覆盖至少一半总指标。
+\[
+\text{求解}\ \longrightarrow\ \text{估计}\ \longrightarrow\
+\text{标记}\ \longrightarrow\ \text{相容加密}\ \longrightarrow\ \text{再求解}.
+\]
+\medskip
+注意：$\vartheta$ 是标记比例；$\theta$ 是极角；$\alpha$ 是区域内角。
+\why{凹角附近需要更细网格，远处无需同步付出相同计算量。}
+\end{frame}
+
+\begin{frame}{37\quad 误差有三层，不能只检查线性残差}
+\begin{center}
+\begin{tabular}{p{.20\textwidth}p{.33\textwidth}p{.32\textwidth}}\toprule
+误差来源&发生了什么&怎样检查\\\midrule
+几何近似&曲线变折线；网页边界变栅格&增加边界采样、提高分辨率\\[2mm]
+离散逼近&无限维函数改为有限个未知量&网格加密、已知解与跨方法对照\\[2mm]
+线性求解&代数系统尚未充分求解&检查自由节点上的残差\\\bottomrule
+\end{tabular}
+\end{center}
+\why{小代数残差不代表小几何误差，也不代表有限元空间足够丰富。}
+\end{frame}
+
+\begin{frame}{38\quad 怎样读误差、半范数和双对数图？}
+对误差 $e=u-u_h$：
+\[
+\|e\|_{L^2}=\left(\int|e|^2\right)^{1/2},\qquad
+|e|_{H^1}=\left(\int|\grad e|^2\right)^{1/2}.
+\]
+后者只看导数，称为\textbf{半范数}；零边界空间中它就是能量范数。
+\begin{itemize}
+\item $h$：最大单元边长；加密时 $h$ 变小，图上向\textbf{左}。
+\item $N$：自由度，即未知节点值个数；加密时通常向\textbf{右}。
+\item 若 $E\approx Ch^p$，则 $\log E\approx\log C+p\log h$，斜率为 $p$。
+\end{itemize}
+\why{先读横轴和纵轴的含义，再比较收敛速度或计算效率。}
+\end{frame}
+
+\begin{frame}{39\quad 圆盘实验是否符合光滑情形的预期？}
+\begin{columns}
+\column{.57\textwidth}
+\includegraphics[width=\linewidth]{delivery/latex/figures/disk_errors.png}
+\column{.39\textwidth}
+圆盘解析解 $u=(1-r^2)/4$。四级网格给出：
+\[
+\begin{aligned}
+\text{能量误差阶}&\approx1,\\
+L^2\text{ 误差阶}&\approx2.
+\end{aligned}
+\]
+最细网格 12097 个自由度：
+\[
+|u-u_h|_{H^1}\approx4.87\times10^{-3}.
+\]
+\end{columns}
+\why{这是程序的第一道验证。误差在内接多边形上积分，含边界近似影响。}
+\end{frame}
+
+\begin{frame}{40\quad 凹角实验能否显示自适应的优势？}
+\begin{columns}
+\column{.56\textwidth}
+\includegraphics[width=\linewidth]{delivery/latex/figures/corner_errors.png}
+\column{.40\textwidth}
+去掉第四象限的 L 形域，$\theta$ 从正 $x$ 轴逆时针量，$0<\theta<3\pi/2$。已知解
+\[
+u=r^{2/3}\sin(2\theta/3).
+\]
+\begin{tabular}{lrr}\toprule
+策略&自由度&\shortstack{$H^1$\\半范数误差}\\\midrule
+均匀&14711&0.02864\\
+自适应&932&0.02789\\\bottomrule
+\end{tabular}
+\medskip\par
+相近误差下，自适应使用更少自由度。
+\end{columns}
+\why{验证采用 $f=0$ 与解析边界迹；这里检验奇异性处理，不冒充正式零边界模型。}
+\end{frame}
+
+\begin{frame}{41\quad 局部奇异性增强，整体积分就一定增大吗？}
+固定连续无孔区域面积为 $1$；参考网格单元面积上限 $3.75\times10^{-5}$：
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$\alpha$&$\lambda=\pi/\alpha$&$T$&两级网格 $|\Delta T|$\\\midrule
+$210^\circ$&$6/7$&0.03167457&$1.19\times10^{-5}$\\
+$240^\circ$&$3/4$&0.03173885&$1.75\times10^{-5}$\\
+$270^\circ$&$2/3$&0.03156191&$3.08\times10^{-5}$\\
+$300^\circ$&$3/5$&0.03125447&$4.81\times10^{-5}$\\\bottomrule
+\end{tabular}
+\end{center}
+$\lambda$ 单调下降，但这些采样点上的 $T$ 先升后降。
+$|\Delta T|$ 是加密变化量，\textbf{不是认证误差界}。
+\why{局部指数与整体积分回答不同问题；这个表支持数值观察，不证明全参数单调性。}
+\end{frame}
+
+\begin{frame}{42\quad “1314”和“520”，究竟应该怎样比较？}
+$\alpha=240^\circ$，中心 $(0,-0.10)$；参考网格单元面积上限 $3.75\times10^{-5}$：
+\begin{center}
+\begin{tabular}{lrr}\toprule
+条件&挖孔面积&细网格积分 $T$\\\midrule
+无孔&0&0.03173885\\
+1314，$\rho=0.25$&0.050175&0.00817839\\
+520，$\rho=0.25$&0.063300&0.00765772\\
+520，与 1314 等孔面积&0.050175&0.00887283\\\bottomrule
+\end{tabular}
+\end{center}
+同尺度时 $T_{520}<T_{1314}$；等孔面积时排序反转。
+\why{比较原理保证它们都不高于无孔解；两组数字之间的排序需要说明控制变量。}
+\end{frame}
+
+\begin{frame}{43\quad 把解图放回整条论证链，应该读出什么？}
+\makebox[\linewidth][c]{\includegraphics[width=.91\linewidth]{delivery/latex/figures/three_fields.png}}
+\small
+这是 $240^\circ$ 下主扫描网格的 P1 解，单元面积上限为 $0.0006$，比前页表格的参考网格粗。三图共用色标；白色笔画是孔洞。
+\medskip\par
+\textbf{证明：}零边界孔洞压低解。\quad
+\textbf{分析：}凹角控制局部幂次。\quad
+\textbf{验证：}误差由加密与已知解检查。
+\medskip\par
+网页适合继续探索参数，但它用栅格差分。正式比较须同时检查几何、网格和线性求解三层误差。
+\end{frame}
+
+\begin{frame}{44\quad 现在可以回答最初的三个问题}
+\begin{enumerate}
+\item \textbf{怎样求解？}弱形式 $\to$ P1 有限元 $\to$ 稀疏系统；用已知解、加密和残差检查。
+\item \textbf{角度怎样起作用？}局部指数为 $\lambda=\pi/\alpha$；整体峰值和积分还取决于完整形状。
+\item \textbf{孔洞怎样起作用？}零温孔洞压低剩余区域的解；不同数字的排序取决于尺寸、位置和比较条件。
+\end{enumerate}
+\medskip
+网页可继续探索角度、大小和位置。它采用栅格差分；定量结论仍须做精度检查。
+\why{理论说明什么必须成立，数值实验说明指定参数下发生了什么。}
+\end{frame}
+
+\begin{frame}{45\quad 进一步阅读：按今天的推导顺序查阅}
+\small
+\begin{enumerate}
+\item Schöberl，\href{https://jschoeberl.github.io/iFEM/abstracttheory/RieszRepresentation.html}{\textit{Interactive Finite Elements}: Riesz 表示}；\href{https://jschoeberl.github.io/iFEM/FEM/erroranalysis.html}{有限元误差分析}；\href{https://jschoeberl.github.io/iFEM/aposteriori/residualEE.html}{残差估计}。公开讲义。
+\item Dauge，\href{https://events.math.unipd.it/minicorsi/sites/default/files/2017/DaugeCorso.pdf}{\textit{Initiation into corner singularities}}，2018。扇形与多边形角点展开。
+\item Grisvard，\href{https://epubs.siam.org/doi/10.1137/1.9781611972030.ch4}{\textit{Elliptic Problems in Nonsmooth Domains}，第4章}。正则性理论专著。
+\item Dörfler，\href{https://doi.org/10.1137/0733054}{\textit{A Convergent Adaptive Algorithm for Poisson's Equation}}，1996。自适应算法的理论来源。
+\end{enumerate}
+\medskip
+本课直接推导了比较、正交与积分误差恒等式；Riesz 定理、角点展开和局部准插值估计作为已有理论使用。
+\end{frame}
+
+\end{document}

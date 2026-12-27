@@ -1,0 +1,73 @@
+{
+  "method": "Tests executed against exact embedded HTML numerical code",
+  "checks": [
+    "Area normalization and true corner angle: 190,210,240,270,300,330 degrees",
+    "Dirichlet-hole pointwise dominance",
+    "Pattern, size, position, angle alter solution",
+    "Zero digit island preserved",
+    "No-hole identity",
+    "Outside holes rejected",
+    "Unresolved strokes rejected",
+    "UI stale-result regression: invalid input + contour toggle cannot restore old metrics or enable export"
+  ],
+  "disk": [
+    {
+      "n": 60,
+      "l2": 0.004688605089976563,
+      "max": 0.12619023042915017,
+      "residual": 8.024706613646879e-9
+    },
+    {
+      "n": 120,
+      "l2": 0.0024440624779075337,
+      "max": 0.12445165500553361,
+      "residual": 9.000671826365233e-9
+    },
+    {
+      "n": 240,
+      "l2": 0.0011720096715499078,
+      "max": 0.12343597067578727,
+      "residual": 9.411819036478335e-9
+    }
+  ],
+  "default": {
+    "note": "Regression fixture at n=160; web UI default is n=300.",
+    "params": {
+      "angle": 240,
+      "digits": "1314",
+      "size": 0.25,
+      "thickness": 0.12,
+      "cx": 0,
+      "cy": -0.1,
+      "n": 160
+    },
+    "maximum": 0.021483422399484232,
+    "integral": 0.008956030249127679,
+    "baselineMaximum": 0.06696359463275475,
+    "baselineIntegral": 0.03283831023678855,
+    "residual": 8.688672372450668e-9,
+    "components": 1
+  },
+  "alternatives": {
+    "digits520": {
+      "integral": 0.008403513080326256,
+      "components": 2
+    },
+    "larger": {
+      "integral": 0.007420961062000572
+    },
+    "moved": {
+      "integral": 0.009303255124786802
+    },
+    "angle300": {
+      "integral": 0.009529944890259365
+    }
+  },
+  "fine480": {
+    "maximum": 0.020965264125252996,
+    "integral": 0.008434380278006378,
+    "baselineMaximum": 0.06614205227511803,
+    "baselineIntegral": 0.03208175669687673,
+    "residual": 9.879387789571391e-9
+  }
+}

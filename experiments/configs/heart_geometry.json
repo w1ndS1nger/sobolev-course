@@ -1,0 +1,9 @@
+{
+  "model": "straight_notch_piecewise_cubic_v1",
+  "angles_deg": [210, 240, 270, 300],
+  "target_area": 1.0,
+  "straight_length": 0.25,
+  "samples_per_curve": 128,
+  "area_check_resolutions": [16, 32, 64, 128],
+  "output_dir": "experiments/results/geometry"
+}

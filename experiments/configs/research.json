@@ -1,0 +1,19 @@
+{
+  "angles_deg": [210, 240, 270, 300],
+  "target_curved_area": 1.0,
+  "samples_per_curve": 128,
+  "max_triangle_area": 0.0006,
+  "digits": ["1314", "520"],
+  "digit_size": 0.25,
+  "digit_thickness": 0.12,
+  "digit_center": [0.0, -0.10],
+  "variant_angle": 240,
+  "variant_sizes": [0.18, 0.30],
+  "variant_centers": [[-0.12, -0.10], [0.12, -0.10]],
+  "convergence_triangle_areas": [0.0024, 0.0006, 0.00015],
+  "confirmation_triangle_areas": [0.00015, 0.0000375],
+  "boundary_check_samples": [64, 128, 256],
+  "adaptive_steps": 5,
+  "marking_theta": 0.5,
+  "output_directory": "experiments/results/research"
+}

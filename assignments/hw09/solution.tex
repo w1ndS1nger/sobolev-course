@@ -1,0 +1,96 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业9}
+\author{}
+\date{2026 年 11 月 3 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业9}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+设 $1<p<\infty$。证明 $L^p(\Omega)$ 的每个单位泛函在单位球上唯一取值一，且每个单位向量都有唯一的单位支撑泛函。
+\subsection{解答}
+(1) 设 $\|L\|=1$。为证引理 2.43，先取 $\|w_j\|_p=1$，调整相位使 $L(w_j)\to1$ 且非负。则
+\[
+1\ge\|(w_j+w_k)/2\|_p\ge (L(w_j)+L(w_k))/2\to1 .
+\]
+若 $(w_j)$ 不是 Cauchy 列，则存在 $\varepsilon>0$ 及 $j_l,k_l\to\infty$ 使 $\|w_{j_l}-w_{k_l}\|_p\ge\varepsilon$。由一致凸性，
+\[
+ \left\|\frac{w_{j_l}+w_{k_l}}2\right\|_p\le1-\delta(\varepsilon),
+\]
+与上式矛盾。因此 $w_j\to w$ 于 $L^p$，且 $\|w\|_p=L(w)=1$。若还有 $\|z\|_p=L(z)=1$，则
+\[
+ 1=L\left(\frac{w+z}2\right)\le\left\|\frac{w+z}2\right\|_p\le1.
+\]
+由严格凸性 $w=z$。
+
+(2) 给定 $\|w\|_p=1$，令
+\[
+L_w(v)=\int_\Omega |w|^{p-2}\overline w\,v ,
+\]
+在 $w=0$ 处令系数为零。该系数的 $L^{p'}$ 范数为一，由 Hölder 不等式及 $L_w(w)=1$ 得 $\|L_w\|=1$。
+
+若另有 $\|L\|=L(w)=1$，则对 $t\in\R$，
+\[
+ h(t):=\|w+tv\|_p-1-t\operatorname{Re}L(v)\ge0=h(0).
+\]
+对 $0<|t|\le1$，由中值定理，
+\[
+ \left|\frac{|w+tv|^p-|w|^p}t\right|
+ \le p(|w|+|v|)^{p-1}|v|\in L^1.
+\]
+故可在积分号下求导，利用 $\|w\|_p=1$ 得
+\[
+ 0=h'(0)=\frac1p\int_\Omega p|w|^{p-2}\operatorname{Re}(\overline w v)
+ -\operatorname{Re}L(v)=\operatorname{Re}(L_w-L)(v).
+\]
+复数情形再将 $v$ 换为 $iv$，即得 $L=L_w$。
+\newpage
+\section{第 2 题}
+\subsection{问题}
+比较 $A=\|u\|_{L_y^2(L_x^3)}$ 与 $B=\|u\|_{L_x^3(L_y^2)}$，其中 $u$ 为 $\R^2$ 上的可测函数。
+\subsection{解答}
+将平方移入，应用 $L_x^{3/2}$ 中的 Minkowski 积分不等式，得
+\[
+B^2=\left\|\int_\R |u(\cdot,y)|^2\,dy\right\|_{3/2}
+\le\int_\R\||u(\cdot,y)|^2\|_{3/2}\,dy=A^2 .
+\]
+故 $B\le A$。取 $I_j=(j,j+1)$，$u_N=\sum_{j=1}^N\mathbf1_{I_j}(x)\mathbf1_{I_j}(y)$，则
+\[
+ A^2=\sum_{j=1}^N|I_j|^{2/3}|I_j|=N,\qquad B^3=\sum_{j=1}^N|I_j|^{3/2}|I_j|=N,\qquad A/B=N^{1/6}\to\infty.
+\]
+故反向估计不成立。
+\section{第 3 题}
+\subsection{问题}
+设 $0<p<\infty$，$\mu_u(t)=|\{x\in\Omega:|u(x)|>t\}|$。证明 $\|u\|_p^p=p\int_0^\infty t^{p-1}\mu_u(t)\,dt$。
+\subsection{解答}
+对 $p>0$，由 Tonelli 定理得引理 2.54，
+\[
+ \|u\|_p^p=\int_\Omega\int_0^{|u(x)|}pt^{p-1}\,dt\,dx
+ =p\int_0^\infty t^{p-1}\int_{\{|u|>t\}}dx\,dt
+ =p\int_0^\infty t^{p-1}\mu_u(t)\,dt.
+\]
+\end{document}

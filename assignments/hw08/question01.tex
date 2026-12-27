@@ -1,0 +1,93 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业8}
+\author{}
+\date{2026 年 10 月 27 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业8 第 1 题}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+说明浅层神经网络的逼近能力，并证明固定紧支撑下谱 Barron 空间的紧嵌入。
+\subsection{解答}
+\subsubsection{一致逼近}
+设 $K\subset\R^d$ 紧，$\sigma(t)=\max(t,0)$。形如
+\[
+a_0+\sum_{j=1}^N a_j\sigma(w_j\cdot x+b_j)
+\]
+的函数在实 $C(K)$ 中稠密。由 Stone--Weierstrass 定理，多项式在 $C(K)$ 中稠密。对任意线性函数 $\ell_i$，展开可得极化恒等式
+\[
+\prod_{i=1}^m\ell_i(x)=\frac1{2^m m!}\sum_{\epsilon\in\{-1,1\}^m}
+\left(\prod_i\epsilon_i\right)\left(\sum_i\epsilon_i\ell_i(x)\right)^m .
+\]
+求和后每个 $\ell_i$ 的次数须为奇数，总次数为 $m$，故各出现一次。取 $\ell_i$ 为坐标函数（可重复），则任意 $m$ 次单项式均为若干 $(w\cdot x)^m$ 的线性组合。在包含 $w\cdot K$ 的闭区间上对 $t^m$ 作分段线性插值。若各段斜率为 $s_0,\ldots,s_l$，内节点为 $t_i$，则插值函数可写成
+\[
+ P(t)=c+s_0t+\sum_{i=1}^l(s_i-s_{i-1})(t-t_i)_+.
+\]
+由 $t=\sigma(t)-\sigma(-t)$，$P(w\cdot x)$ 可由浅层 ReLU 网络表示。令 $h$ 为网格大小，$M=\sup_{x\in K}|w\cdot x|$，则
+\[
+ \sup_{x\in K}|P(w\cdot x)-(w\cdot x)^m|
+ \le \sup_{\substack{s,t\in[-M,M]\\|s-t|\le h}}|s^m-t^m|\to0,
+\]
+其中插值区间取 $[-M,M]$，$M=0$ 时取零函数。由极化恒等式和有限求和即得结论。
+\subsubsection{带权 Fourier 范数与逼近率}
+记 $\widehat f(\xi)=\int e^{-ix\cdot\xi}f(x)\,dx$，$c_d=(2\pi)^{-d}$，$\langle\xi\rangle=(1+|\xi|^2)^{1/2}$。定义谱 Barron 空间 $B^s$ 为 Fourier 变换由函数表示且
+$N_s(f)=\int\langle\xi\rangle^s|\widehat f(\xi)|\,d\xi<\infty$ 的温和分布，$s\ge0$。
+
+若 $f$ 实值且 $N_0(f)>0$，以 $|\widehat f|/N_0(f)$ 为概率密度独立抽取 $\xi_j$。Fourier 反演表明
+\[
+f_N(x)=\frac{c_dN_0(f)}N\sum_{j=1}^N\cos(x\cdot\xi_j+\arg\widehat f(\xi_j))
+\]
+的期望为 $f(x)$。以 $Z_j$ 记第 $j$ 个余弦项乘 $c_dN_0(f)$，则由独立性，
+\[
+\mathbb E|f_N(x)-f(x)|^2
+=\frac1{N^2}\sum_{j=1}^N\operatorname{Var}(Z_j(x))
+\le\frac{c_d^2N_0(f)^2}{N}.
+\]
+对概率测度 $\mu$ 积分，可选出一组频率使
+$\|f_N-f\|_{L^2(\mu)}\le c_d N_0(f)/\sqrt N$。
+\subsubsection{固定支撑的紧性}
+Choulli、Lu 与 Takase 的定理 2.1 断言，当 $0\le s<t$ 时，$B^t_K=\{f\in B^t:\operatorname{supp} f\subset K\}$ 紧嵌入 $B^s$。取 $f_j\in B^t_K$，$N_t(f_j)\le1$。由反演 $\|f_j\|_\infty\le c_d$，故
+\[
+|\widehat f_j(\xi)|\le c_d|K|,\qquad
+|\widehat f_j(\xi)-\widehat f_j(\eta)|\le c_d|\xi-\eta|\int_K|x|\,dx .
+\]
+由 Arzelà--Ascoli 定理及对角线法，可设 $\widehat f_j$ 在每个球上一致收敛。将积分在 $R$ 处分开，
+\[
+\begin{aligned}
+ N_s(f_j-f_k)
+ &\le |B_R|\langle R\rangle^s\|\widehat f_j-\widehat f_k\|_{L^\infty(B_R)}
+ +\langle R\rangle^{s-t}\big(N_t(f_j)+N_t(f_k)\big).
+\end{aligned}
+\]
+先令 $j,k\to\infty$，再令 $R\to\infty$，即得 Cauchy 列。由 $f\mapsto\langle\xi\rangle^s\widehat f$ 等距映满 $L^1$ 知 $B^s$ 完备。若去掉支撑限制，取 $0\ne g\in C_c^\infty(B_1)$，$g_j(x)=g(x-3je_1)$。由
+\[
+ \widehat g_j(\xi)=e^{-3ij\xi_1}\widehat g(\xi),\qquad
+ N_t(g_j)=N_t(g),\qquad
+ c_dN_s(g_j-g_k)\ge\|g_j-g_k\|_\infty=\|g\|_\infty\quad(j\ne k)
+\]
+知 $(g_j)$ 无 $B^s$ 收敛子列。
+\end{document}

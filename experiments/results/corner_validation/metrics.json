@@ -1,0 +1,150 @@
+{
+  "problem": "L-shaped domain [-1,1]^2 minus fourth quadrant; exact r^(2/3) sin(2 theta/3), theta in [0,3pi/2]; f=0; exact nodal Dirichlet trace, generally nonzero.",
+  "limitations": "Not the research f=1 zero-boundary problem. Error quadrature is numerical: degree-four rule plus ten recursive subdivisions of origin-touching subtriangles. Other cells are not subdivided. Estimator omits nonzero Dirichlet-data oscillation and is used as a refinement indicator, not a certified bound.",
+  "initial_mesh_quadrature_sensitivity_depth_to_L2_H1": {
+    "0": [
+      0.01581320424483091,
+      0.17720474948241083
+    ],
+    "6": [
+      0.015847470561199395,
+      0.181324475146533
+    ],
+    "10": [
+      0.01584747058844175,
+      0.1813390607998223
+    ],
+    "14": [
+      0.015847470588444285,
+      0.18133941753757174
+    ]
+  },
+  "marking_theta": 0.5,
+  "records": {
+    "uniform": [
+      {
+        "level": 0,
+        "dofs": 45,
+        "triangles": 118,
+        "l2": 0.01584747058844175,
+        "h1": 0.1813390607998223,
+        "estimator": 0.531314404864857
+      },
+      {
+        "level": 1,
+        "dofs": 202,
+        "triangles": 465,
+        "l2": 0.006857777415841511,
+        "h1": 0.12037860988363415,
+        "estimator": 0.3610368691435736
+      },
+      {
+        "level": 2,
+        "dofs": 885,
+        "triangles": 1893,
+        "l2": 0.0022380161222823815,
+        "h1": 0.06903910921732374,
+        "estimator": 0.2053640138877236
+      },
+      {
+        "level": 3,
+        "dofs": 3613,
+        "triangles": 7473,
+        "l2": 0.0011088581771245927,
+        "h1": 0.049147247357938496,
+        "estimator": 0.14801209299274434
+      },
+      {
+        "level": 4,
+        "dofs": 14711,
+        "triangles": 29917,
+        "l2": 0.0003735881532576368,
+        "h1": 0.028644484622308192,
+        "estimator": 0.08410907816025356
+      }
+    ],
+    "adaptive": [
+      {
+        "level": 0,
+        "dofs": 45,
+        "triangles": 118,
+        "l2": 0.01584747058844175,
+        "h1": 0.1813390607998223,
+        "estimator": 0.531314404864857,
+        "marked": 3
+      },
+      {
+        "level": 1,
+        "dofs": 49,
+        "triangles": 126,
+        "l2": 0.010485089283973952,
+        "h1": 0.1505421443443194,
+        "estimator": 0.45912106199843494,
+        "marked": 7
+      },
+      {
+        "level": 2,
+        "dofs": 64,
+        "triangles": 157,
+        "l2": 0.00635496178875403,
+        "h1": 0.12155871433729286,
+        "estimator": 0.37777851916985544,
+        "marked": 11
+      },
+      {
+        "level": 3,
+        "dofs": 82,
+        "triangles": 195,
+        "l2": 0.004062781193188507,
+        "h1": 0.09919941482657645,
+        "estimator": 0.316648558212446,
+        "marked": 30
+      },
+      {
+        "level": 4,
+        "dofs": 130,
+        "triangles": 295,
+        "l2": 0.0025641639919420905,
+        "h1": 0.0764470707449889,
+        "estimator": 0.2585450583370046,
+        "marked": 55
+      },
+      {
+        "level": 5,
+        "dofs": 208,
+        "triangles": 463,
+        "l2": 0.0013798966726505705,
+        "h1": 0.060870912557903535,
+        "estimator": 0.21141086840603013,
+        "marked": 82
+      },
+      {
+        "level": 6,
+        "dofs": 347,
+        "triangles": 748,
+        "l2": 0.0008894673499509659,
+        "h1": 0.046592644847922984,
+        "estimator": 0.16190658016641327,
+        "marked": 157
+      },
+      {
+        "level": 7,
+        "dofs": 554,
+        "triangles": 1191,
+        "l2": 0.0005238824625059109,
+        "h1": 0.03605707351485915,
+        "estimator": 0.12805448587619647,
+        "marked": 276
+      },
+      {
+        "level": 8,
+        "dofs": 932,
+        "triangles": 1959,
+        "l2": 0.00032728347453963853,
+        "h1": 0.02789468208502151,
+        "estimator": 0.09950518323901754,
+        "marked": 440
+      }
+    ]
+  }
+}

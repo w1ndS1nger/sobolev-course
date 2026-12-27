@@ -1,0 +1,122 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业16}
+\author{}
+\date{2026 年 12 月 15 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业16}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+定理 5.9 式 (14) 后如何选取 $r$？若平衡半径超过锥高，如何处理？
+\subsection{解答}
+设 $\Omega\subset\R^n$ 满足锥条件，锥高为 $\rho>0$。先考虑 $m=1$、$n<p<q<\infty$，记
+\[
+A=\|u\|_{W^{1,p}(\Omega)},\quad B=\|u\|_{L^q(\Omega)},\quad
+a=1-n/p>0,\quad b=n/q>0 .
+\]
+先设 $u$ 光滑且非零。由定理 5.8 证明中的式 (11)，取 $m=1$，有
+\[
+ |u(x)|\le C\left[r^{-n}(\chi_r*|u|)(x)
+ +\big((\chi_r|\cdot|^{1-n})*|\nabla u|\big)(x)\right],\quad 0<r\le\rho .
+\]
+分别用 Hölder 不等式，得到定理 5.9 证明中的式 (14)（域外补零，$\chi_r=\mathbf1_{B_r}$），
+\[
+r^{-n}(\chi_r*|u|)(x)\le C r^{-n/q}B,\qquad
+\big((\chi_r|\cdot|^{1-n})*|\nabla u|\big)(x)\le C r^{1-n/p}A .
+\]
+第一项中，
+$r^{-n}\|\chi_r\|_{q'}=r^{-n}|B_r|^{1/q'}=C r^{-n/q}$。第二项中
+\[
+\begin{aligned}
+ \|\chi_r|\cdot|^{1-n}\|_{p'}^{p'}
+ &=|S^{n-1}|\int_0^r t^{(1-n)p'+n-1}\,dt\\
+ &=\frac{|S^{n-1}|}{n-(n-1)p'}\,r^{n-(n-1)p'}.
+\end{aligned}
+\]
+因 $n-(n-1)p'=(p-n)/(p-1)>0$，故 $\|\chi_r|\cdot|^{1-n}\|_{p'}=Cr^{n/p'-(n-1)}=Cr^{1-n/p}$。
+于是
+\[
+\|u\|_\infty\le C(r^a A+r^{-b}B),\qquad 0<r\le\rho .
+\]
+令 $r^a A=r^{-b}B$，得
+\[
+r_*=(B/A)^{1/(a+b)},\qquad
+r_*^a A=r_*^{-b}B=A^{b/(a+b)}B^{a/(a+b)}.
+\]
+若 $r_*\le\rho$，取 $r=r_*$，则 $\|u\|_\infty\le 2C A^{b/(a+b)}B^{a/(a+b)}$。
+
+若 $r_*>\rho$，取 $r=\rho$。回到式 (11)，将平均项也用 $L^p$ 估计，固定 $r=\rho$ 得
+\[
+ \|u\|_\infty\le C(\rho^{-n/p}\|u\|_p+\rho^{1-n/p}\|\nabla u\|_p)\le C_\rho A.
+\]
+故 $B^q\le\|u\|_\infty^{q-p}\|u\|_p^p\le C_\rho^{q-p}A^q$，从而 $r_*\le C_\rho^{(1-p/q)/(a+b)}=:R$。于是
+\[
+\rho^a A\le r_*^a A,\qquad
+\rho^{-b}B=(r_*/\rho)^b r_*^{-b}B
+\le (R/\rho)^b r_*^{-b}B .
+\]
+因此取 $C'=2C\max\{1,(R/\rho)^b\}$，对任意 $u$ 均有
+\[
+\|u\|_\infty\le C' A^\theta B^{1-\theta},
+\qquad \theta=\frac b{a+b}=\frac{np}{np+(p-n)q}.
+\]
+\medskip
+设 $mp>n$。当 $q>p$ 且 $(m-1)p<n$ 时，令 $P=np/(n-(m-1)p)>n$。由定理 4.12，$\|u\|_{W^{1,P}}\le C\|u\|_{W^{m,p}}$。令 $A_m=\|u\|_{W^{m,p}}$。由 $\|u\|_\infty\le CA_m$ 得 $B^q\le\|u\|_\infty^{q-p}\|u\|_p^p\le C A_m^q$。在式 (11) 的一阶估计中对梯度用指数 $P$，则
+\[
+ \|u\|_\infty\le C(r^{1-n/P}A_m+r^{-n/q}B),\qquad 1-n/P=m-n/p .
+\]
+取 $r=\min\{\rho,(B/A_m)^{1/(m-n/p+n/q)}\}$，同理得
+\[
+\theta=\frac{n/q}{m-n/p+n/q}=\frac{np}{np+(mp-n)q}.
+\]
+
+当 $1\le q\le p$ 且 $u\in L^q$ 时，定理 5.8 给出 $\|u\|_\infty\le C\|u\|_{m,p}^{d}\|u\|_p^{1-d}$，$d=n/(mp)$。由 $\int|u|^p\le\|u\|_\infty^{p-q}\|u\|_q^q$，若 $u\ne0$，则
+\[
+\|u\|_\infty^{d+(1-d)q/p}\le C\|u\|_{m,p}^d\|u\|_q^{(1-d)q/p}.
+\]
+故 $\theta=d/(d+(1-d)q/p)=np/(np+(mp-n)q)$。
+对一般 $u$，当 $q>p$ 时由定理 4.12，$W^{m,p}$ 收敛蕴含 $L^q$ 及 $L^\infty$ 收敛，故可用光滑逼近取极限。$q\le p$ 时上面的推导已直接适用于 $W^{m,p}\cap L^q$。
+\section{第 2 题}
+\subsection{问题}
+设 $1\le p\le q\le\infty$。估计 $\|\chi_r*|D^\alpha u|\|_q$ 并确定半径的幂次。
+\subsection{解答}
+将 $|D^\alpha u|$ 在域外补零。令 $1/s=1+1/q-1/p$，由推论 2.25，
+\[
+\begin{aligned}
+ \|\chi_r*|D^\alpha u|\|_q
+ &\le\|\chi_r\|_s\|D^\alpha u\|_p\\
+ &=|B_r|^{1/s}\|D^\alpha u\|_p
+ =C r^{n-n/p+n/q}\|D^\alpha u\|_p.
+\end{aligned}
+\]
+当 $s<\infty$ 时，$\|\chi_r\|_s=(\int_{B_r}1\,dx)^{1/s}=|B_1|^{1/s}r^{n/s}$。$s=\infty$ 时 $\|\chi_r\|_\infty=1$。故
+\[
+ r^{|\alpha|-n}\|\chi_r*|D^\alpha u|\|_q
+ \le C r^{|\alpha|-n+n/s}\|D^\alpha u\|_p
+ =C r^{|\alpha|-n/p+n/q}\|D^\alpha u\|_p .
+\]
+\end{document}

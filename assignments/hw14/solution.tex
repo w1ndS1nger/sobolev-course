@@ -1,0 +1,114 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\weakstar}{\overset{*}{\rightharpoonup}}
+\newtheorem{proposition}{命题}[section]
+\renewcommand{\proofname}{证明}
+\usepackage{graphicx}
+\title{作业14}
+\author{}
+\date{2026 年 12 月 8 日}
+\ctexset{
+  section={beforeskip=1.1em,afterskip=.5em},
+  subsection={beforeskip=.65em,afterskip=.3em}}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+  {\Large\bfseries\@title\par}
+  \ifx\@date\@empty\else\smallskip{\small\@date\par}\fi
+\end{center}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={作业14}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\section{第 1 题}
+\subsection{问题}
+设 $\Omega=(-1,1)^2\cap\{x_1<0\ \text{或}\ x_2<0\}$，$2<p<\infty$。画出区域并证明 $W^{1,p}(\Omega)\hookrightarrow C^{0,1-2/p}(\overline\Omega)$。
+\subsection{解答}
+\begin{center}\includegraphics[width=.39\linewidth]{domain.pdf}\\
+\small 图 1\quad 凹角两侧的点可经公共方块中的点 $z$ 连接。\end{center}
+
+记 $A=(-1,1)\times(-1,0)$，$B=(-1,0)\times(-1,1)$，则 $\Omega=A\cup B$。依照引理 4.28 的平均方法，先设 $u$ 光滑。若 $x,y$ 在同一矩形内，$0<d=|x-y|<1$，可逐坐标选取长度 $d$ 的闭区间包含两坐标值，并仍位于对应开区间内，得到边长 $d$ 的正方形 $Q$。记 $u_Q=|Q|^{-1}\int_Q u$。对 $a=x,y$，由线段积分及换元 $\xi=a+t(z-a)$，
+\[
+\begin{aligned}
+|u(a)-u_Q|&\le d^{-2}\int_Q\int_0^1|\nabla u(a+t(z-a))|\,|z-a|\,dt\,dz\\
+&\le\frac{\sqrt2}{d}\int_0^1t^{-2}\int_{a+t(Q-a)}|\nabla u(\xi)|\,d\xi\,dt\\
+&\le\sqrt2\,d^{1-2/p}\|\nabla u\|_{L^p(Q)}\int_0^1t^{-2/p}\,dt .
+\end{aligned}
+\]
+第三步由 Hölder 不等式及 $|a+t(Q-a)|=(td)^2$ 得到。因 $p>2$，$\int_0^1t^{-2/p}\,dt=p/(p-2)$。记 $\lambda=1-2/p$，则
+\[
+ |u(x)-u(y)|\le |u(x)-u_Q|+|u(y)-u_Q|\le C_p d^\lambda\|\nabla u\|_p.
+\]
+若 $d\ge1$，取 $x_j=x+j(y-x)/4$。矩形直径为 $\sqrt5$，故 $|x_j-x_{j-1}|=d/4<1$。逐段相加仅多出因子 $4(d/4)^\lambda/d^\lambda=4^{1-\lambda}$。
+若两点不在同一矩形内，交换次序后可写 $x=(a,b)$、$y=(c,e)$，其中 $a,e<0$，$b,c\ge0$。取 $z=(a,e)\in A\cap B$，则 $x,z\in B$，$z,y\in A$，且 $|x-z|^2+|z-y|^2=|x-y|^2$。由矩形内的估计得
+\[
+|u(x)-u(y)|\le C_p\|\nabla u\|_p(|x-z|^\lambda+|z-y|^\lambda)
+\le2C_p\|\nabla u\|_p|x-y|^\lambda .
+\]
+记 $u_\Omega=|\Omega|^{-1}\int_\Omega u$。对 $y$ 积分，再用 Hölder 不等式，得
+\[
+|u(x)|\le |u_\Omega|+\frac1{|\Omega|}\int_\Omega |u(x)-u(y)|\,dy
+\le |\Omega|^{-1/p}\|u\|_p+2C_p(\operatorname{diam}\Omega)^\lambda\|\nabla u\|_p.
+\]
+取 $u_j\in C^\infty(\Omega)\cap W^{1,p}(\Omega)$ 使 $u_j\to u$ 于 $W^{1,p}$。每个 $u_j$ 一致连续，可延拓到 $\overline\Omega$。对 $u_j-u_k$ 有
+\[
+ \|u_j-u_k\|_{C^{0,\lambda}(\overline\Omega)}
+ \le C_p\|u_j-u_k\|_{W^{1,p}(\Omega)}\to0.
+\]
+记 Hölder 范数下的极限为 $v$。因 $\|u_j-v\|_p\le|\Omega|^{1/p}\|u_j-v\|_\infty\to0$，故 $v=u$ a.e.，且 $\|v\|_{C^{0,\lambda}}\le C_p\|u\|_{W^{1,p}}$。
+\section{第 2 题}
+\subsection{问题}
+对实值 $u$ 求 $|u|^s$ 的导数，并说明它在 Sobolev 不等式中的作用。
+\subsection{解答}
+设 $s>1$，$u\in W^{1,p}_{\rm loc}\cap L^\infty_{\rm loc}$，$1\le p<\infty$。在任一内紧子域上，将 $F(t)=|t|^s$ 在包含 $u$ 本质值域的有界区间外截断为 $C^1$ 函数，使 $|F'|\le M$。取光滑 $u_j\to u$ 于 $W^{1,p}$，且 $u_j\to u$ a.e.，则
+\[
+\begin{aligned}
+ \|F(u_j)-F(u)\|_p&\le M\|u_j-u\|_p,\\
+ \|\nabla F(u_j)-F'(u)\nabla u\|_p
+ &\le M\|\nabla u_j-\nabla u\|_p
+ +\|(F'(u_j)-F'(u))\nabla u\|_p .
+\end{aligned}
+\]
+末项中被积函数的 $p$ 次幂由 $(2M)^p|\nabla u|^p$ 控制，故两式右端均趋于零。于是
+\[
+ \nabla |u|^s=s|u|^{s-1}\operatorname{sgn}(u)\nabla u.
+\]
+若 $1<s\le p$，可去掉局部有界的假设。对 $T_k u=\max(-k,\min(u,k))$ 用上式，因
+\[
+ \||u|^{s-1}\nabla u\|_{p/s}\le\|u\|_p^{s-1}\|\nabla u\|_p,
+\]
+由 $\nabla T_k u=\mathbf1_{\{|u|<k\}}\nabla u$ 及控制收敛可在局部 $L^{p/s}$ 中令 $k\to\infty$。
+
+$s=1$ 时取 $F_\varepsilon(t)=\sqrt{t^2+\varepsilon^2}-\varepsilon$，则 $|F_\varepsilon'|\le1$ 且 $F_\varepsilon'(t)\to\operatorname{sgn}t$（规定 $\operatorname{sgn}0=0$），故 $\nabla|u|=\operatorname{sgn}(u)\nabla u$。$0<s<1$ 时，即使 $u(x)=x$，也要 $p(1-s)<1$ 才有 $(|x|^s)'\in L^p_{\rm loc}(\R)$。
+
+\medskip
+设 $u\in C_c^\infty(\R^n)$，$1<p<n$，$p^*=np/(n-p)$。对 $s>1$，由 $W^{1,1}$ 的齐次 Sobolev 不等式和 Hölder 不等式，
+\[
+\begin{aligned}
+ \|u\|_{sn/(n-1)}^s&=\big\||u|^s\big\|_{n/(n-1)}
+ \le C_n\|\nabla |u|^s\|_1\\
+ &=C_ns\int |u|^{s-1}|\nabla u|
+ \le C_ns\|u\|_{(s-1)p'}^{s-1}\|\nabla u\|_p.
+\end{aligned}
+\]
+令两端 $u$ 的可积指数相同，即取
+\[
+\frac{sn}{n-1}=\frac{(s-1)p}{p-1}
+\quad\Longleftrightarrow\quad
+s(n-p)=p(n-1).
+\]
+于是 $s=p(n-1)/(n-p)>1$，两边的指数都是 $p^*$。代回得
+\[
+ \|u\|_{p^*}^s\le C_ns\|u\|_{p^*}^{s-1}\|\nabla u\|_p
+ \quad\Longrightarrow\quad \|u\|_{p^*}\le C_{n,p}\|\nabla u\|_p.
+\]
+\end{document}
